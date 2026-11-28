@@ -38,9 +38,10 @@ owner before treating them as fixed. Record decisions in `docs/decisions/` (ADR 
 What exists so far: the Gradle skeleton, a minimal `core/model` + `core/data` (trackers and
 data points in plain Room), the ADX receiver in `integration/adx`, and the first step of
 routines in `feature/routines` (see "Routines & reminders"). There is **no vault,
-no crypto and no sync yet** — `docs/crypto.md` doesn't exist yet; write it before
-`core/crypto`. `VaultLock` is a stub that is unlocked unless locked through the debug
-backdoor. Hilt and SQLCipher are not wired yet (manual wiring in `KladdeApp`). The privacy
+no crypto and no sync yet** — `docs/crypto.md` (draft, format 1) and ADR 0003 describe the first
+step, encryption at rest with "unlock once per phone start" (decided 2026-11-28: device key usable
+without user auth after the first unlock since boot, "A1"; auth-bound A2/A3 come with auto-lock); `core/crypto` follows them. `VaultLock` is a stub that is unlocked unless locked through the debug
+backdoor. SQLCipher is not wired yet; Hilt is deferred (ADR 0003: manual wiring in `KladdeApp` stays). The privacy
 policy is live on GitHub Pages (see "Privacy & legal"). Known gaps: no revoke screen for ADX
 senders (`AdxReceiver.revoke` exists), and the entry list shows the sender's package name
 instead of its label.
