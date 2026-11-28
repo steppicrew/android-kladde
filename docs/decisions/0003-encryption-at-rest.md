@@ -26,8 +26,11 @@ auto-lock step adds to it without re-encrypting anything. Spec: [crypto.md](../c
   | `net.zetetic:sqlcipher-android` | 4.20.0 | BSD-style (SQLCipher Community) | Encrypted SQLite under Room |
   | `com.goterl:lazysodium-android` (libsodium inside) | 5.2.0 | MPL-2.0 (libsodium: ISC) | Argon2id, XChaCha20-Poly1305, KDF, sealed boxes |
   | `com.goterl:lazysodium-java` (tests only) | 5.2.0 | MPL-2.0 | The same calls on the JVM for `core/crypto` tests |
-  | `net.java.dev.jna:jna` (pulled in by Lazysodium) | 5.19.1 | Apache-2.0 / LGPL-2.1 | Native calls into libsodium |
+  | `net.java.dev.jna:jna` (pulled in by Lazysodium) | 5.17.0 (Lazysodium's) | Apache-2.0 / LGPL-2.1 | Native calls into libsodium |
+  | `org.jetbrains.kotlinx:kotlinx-serialization-json` | 1.9.0 | Apache-2.0 | The vault header as JSON, readable by other clients |
 
+  lazysodium-java 5.2 is built for Java 21; only the tests use it (they run on JDK 21), the
+  module itself stays at Java 17.
   `core/crypto` stays free of Android: it uses a small interface of the libsodium calls it needs,
   backed by lazysodium-java in tests and lazysodium-android in the app.
   Considered: `ionspin` Kotlin-multiplatform libsodium (Apache-2.0), attractive for other clients

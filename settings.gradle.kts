@@ -32,6 +32,7 @@ includeBuild(adxDir)
 
 include(":app")
 include(":core:model")
+include(":core:crypto")
 include(":core:data")
 include(":integration:adx")
 include(":feature:routines")

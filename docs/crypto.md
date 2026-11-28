@@ -24,7 +24,7 @@ All from libsodium (via Lazysodium), never hand-made. Android Keystore wraps the
 | Key wrapping, payloads | `crypto_aead_xchacha20poly1305_ietf` (24-byte random nonce) |
 | Subkeys from VK or the recovery key | `crypto_kdf_derive_from_key` (BLAKE2b) |
 | Vault key pair, writes while locked | `crypto_box_keypair`, `crypto_box_seal` (X25519) |
-| Recovery key checksum | `crypto_generichash` (BLAKE2b) |
+| Recovery key check characters | `crypto_generichash` (BLAKE2b), 32 bytes, first 20 bits |
 | Device slot | Android Keystore AES-256-GCM key, non-exportable, StrongBox if present |
 
 ## Keys
@@ -54,16 +54,17 @@ Written atomically (temp file + rename). Everything in it is either public or en
   "createdAt": "<ISO-8601 instant>",
   "slots": [
     { "type": "passphrase", "kdf": "argon2id13", "salt": "…", "ops": 3, "mem": 67108864,
-      "nonce": "…", "wrapped": "…" },
-    { "type": "recovery", "check": "…", "nonce": "…", "wrapped": "…" }
+      "wrapped": { "nonce": "…", "cipher": "…" } },
+    { "type": "recovery", "wrapped": { "nonce": "…", "cipher": "…" } }
   ],
   "boxPublicKey": "…",
-  "boxSecretKey": { "nonce": "…", "sealed": "…" }
+  "boxSecretKey": { "nonce": "…", "cipher": "…" }
 }
 ```
 
 The **device slot** is not in the header (it means nothing on another device):
-`noBackupFilesDir/vault/device.json` = `{ "format": 1, "vaultId", "keystoreAlias", "iv", "wrapped" }`.
+`noBackupFilesDir/vault/device.json` = `{ "format": 1, "vaultId", "keystoreAlias", "iv", "cipher" }`.
+`cipher` (in every `{nonce, cipher}`) is the ciphertext with its 16-byte tag appended.
 Sync (later) uploads the header only.
 
 ### Associated data
@@ -80,7 +81,9 @@ Records (pending completions, sync ops) use the same scheme with their type and 
 
 ## Slots
 
-- **Passphrase:** `wrapped = AEAD(KEK_pass, nonce, VK, AD slot/passphrase)`. Argon2id starts at
+- **Passphrase:** `wrapped = AEAD(KEK_pass, nonce, VK, AD slot/passphrase)`. The passphrase is
+  normalized to Unicode NFC, then UTF-8, so the same text typed on another keyboard or platform
+  gives the same bytes. Argon2id starts at
   `ops 3, mem 64 MiB` (above OWASP's minimum, below libsodium's MODERATE, which needs 256 MiB and
   risks being killed on small phones); the parameters live in the slot, so stronger ones can be
   set later and are rewritten on the next unlock. Minimum passphrase length 8; the setup screen
@@ -88,7 +91,8 @@ Records (pending completions, sync ops) use the same scheme with their type and 
   exception, never logged.
 - **Recovery:** RK is shown as 52 base32 characters (RFC 4648 alphabet, no padding) in groups of
   four, plus one group of four check characters = first 20 bits of `generichash(RK)`, so typos are
-  caught before any decryption. `check` in the slot is that hash, not the key.
+  caught before any decryption. Reading it accepts lower case, any spacing or dashes, and `0`/`1`/`8`
+  for `O`/`I`/`B`. Nothing about RK is stored; a wrong but well-formed key fails at the AEAD.
 - **Device:** VK wrapped with the Keystore key. In format 1 the key needs **no** user
   authentication (ADR 0003, A1): it is usable once the phone was unlocked after boot, as the file
   lives in credential-encrypted storage, so a process restarted by an alarm gets VK back. Opening
@@ -136,9 +140,11 @@ Kept as small as possible and listed here so nothing joins silently:
 
 ## Tests
 
-- Known-answer: libsodium's own Argon2id and XChaCha20-Poly1305 vectors (IETF draft
-  `draft-irtf-cfrg-xchacha`, A.3.1) through our binding, and fixed-input vectors for every format
-  above (header, slots, recovery key text), so a format change can't happen unnoticed.
+- Known-answer: libsodium's own Argon2id vectors (`test/default/pwhash_argon2id.c`) and the
+  XChaCha20-Poly1305 vector of `draft-irtf-cfrg-xchacha-03` A.3.1 through our binding
+  (`SodiumVectorsTest`); format 1 frozen with fixed "random" bytes (`FormatVectorTest`: header,
+  recovery key text, DB key), the recovery text and DB key cross-checked with Python's base32 and
+  BLAKE2b.
 - Round trip: create → unlock with each slot → same VK; change passphrase; new device slot.
 - Tamper: any changed byte of nonce, ciphertext, AD, vault ID or slot type fails; a slot copied
   into another vault fails; wrong passphrase and mistyped recovery key give `Result` failures.
