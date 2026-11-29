@@ -36,12 +36,17 @@ Early concept / pre-MVP. Items marked **(proposed)** are not final; check with t
 owner before treating them as fixed. Record decisions in `docs/decisions/` (ADR style).
 
 What exists so far: the Gradle skeleton, a minimal `core/model` + `core/data` (trackers and
-data points in plain Room), the ADX receiver in `integration/adx`, and the first step of
-routines in `feature/routines` (see "Routines & reminders"). There is **no vault,
-no crypto and no sync yet** — `docs/crypto.md` (draft, format 1) and ADR 0003 describe the first
-step, encryption at rest with "unlock once per phone start" (decided 2026-11-28: device key usable
-without user auth after the first unlock since boot, "A1"; auth-bound A2/A3 come with auto-lock); `core/crypto` follows them. `VaultLock` is a stub that is unlocked unless locked through the debug
-backdoor. SQLCipher is not wired yet; Hilt is deferred (ADR 0003: manual wiring in `KladdeApp` stays). The privacy
+data points in Room), the ADX receiver in `integration/adx`, routines in `feature/routines` (see
+"Routines & reminders") and **encryption at rest** (built 2026-11-29, `docs/crypto.md` format 1,
+ADR 0003): `core/crypto` (vault key, passphrase and recovery slots, pure Kotlin on a `Sodium`
+interface; the Lazysodium adapter in `core/crypto/src/lazysodium` is compiled into the tests and the
+app), `AppVault` + `DeviceKey` + `Gate` + setup/unlock screens in `app/…/vault`, and SQLCipher in
+`core/data` (`DatabaseEncryption` encrypts the old plain file on the first start after setup). The
+device key needs no user auth ("A1"), so every process opens the vault itself; the app asks for
+fingerprint / screen lock / passphrase once per phone start. `AppVault.State`: `NONE` (no vault yet,
+plain database, setup screen), `LOCKED` (device slot lost: the database is not opened, receivers
+and ADX back off), `UNLOCKED`. Auth-bound A2/A3 come with auto-lock. **No sync yet.** Hilt is
+deferred (ADR 0003: manual wiring in `KladdeApp` stays). The privacy
 policy is live on GitHub Pages (see "Privacy & legal"). Known gaps: no revoke screen for ADX
 senders (`AdxReceiver.revoke` exists), and the entry list shows the sender's package name
 instead of its label.
@@ -184,7 +189,8 @@ empty RRULE).
   with Erledigt / Auslassen (checkable only) / "In 10 Min."; tapping it opens the routines tab.
   The sound is picked in the form for all reminders (`ReminderSound`: Android fixes a channel's
   sound, so a new choice makes a new channel). Deleting anything asks first (`DeleteButton`).
-  Not yet: nagging, quiet hours, pending completions from a locked vault (no vault yet).
+  Not yet: nagging, quiet hours, pending completions from a locked vault (a reminder or button
+  while `LOCKED` is dropped; the alarms are set again on unlock).
   Views (2026-11-26): Liste (four weeks from a day, days with something on them, "Mehr anzeigen"),
   Woche (the day before + 6) and Monat (grid with a dot per occurrence, paused days shaded, the
   chosen day listed below, swipe to turn); chosen at the top and kept; the title picks any date.
@@ -353,7 +359,8 @@ Nextcloud via DAVx⁵).
   calendar app and turn that into a "move" in the app.
 ## Encryption (must-read before touching `core/crypto` or `core/sync`)
 
-Full spec goes in `docs/crypto.md`. Summary of the intended design:
+Full spec: `docs/crypto.md` (format 1 built; the device slot and DB parts are in use, sealed
+pending records and sync are not). Summary of the design:
 
 - **Vault key (VK):** random 256-bit key that encrypts all user data.
 - **Passphrase:** the user's vault passphrase → Argon2id (parameters stored with the
@@ -486,8 +493,21 @@ Put new local configuration in `.env` + `.env.sample`, not in shell exports or
 ./gw test                                            # all unit tests
 ./gw :core:model:test                                # pure JVM module
 ./gw :integration:adx:testDebugUnitTest --tests '*KladdeAdxStoreTest*'   # one class
-./gw connectedAndroidTest                            # instrumented tests (device/emulator)
 ./gw ktlintCheck detekt                              # lint
+```
+
+Instrumented tests (SQLCipher, Keystore, libsodium on Android) run **on the emulator only, by hand**:
+never `connectedAndroidTest` while the owner's phone is attached; it ignores `ANDROID_SERIAL` and
+uninstalls the debug app (lost the owner's data on 2026-11-29). Boot `Kladde_API36` (see
+`scripts/play-screenshots.sh`), then:
+
+```bash
+./gw :app:assembleDebug :app:assembleDebugAndroidTest :core:data:assembleDebugAndroidTest
+adb -s emulator-5580 install -r app/build/outputs/apk/debug/app-debug.apk
+adb -s emulator-5580 install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+adb -s emulator-5580 install -r core/data/build/outputs/apk/androidTest/debug/data-debug-androidTest.apk
+adb -s emulator-5580 shell am instrument -w de.steppicrew.kladde.debug.test/androidx.test.runner.AndroidJUnitRunner
+adb -s emulator-5580 shell am instrument -w de.steppicrew.kladde.data.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
 Release (settings in `.env`, see `.env.sample`): the upload key is
@@ -511,7 +531,7 @@ read only in `src/debug` (the `src/release` twin is a no-op). Logs use tag `Klad
 
 ```bash
 adb shell am start -n de.steppicrew.kladde.debug/de.steppicrew.kladde.MainActivity -e cmd lock
-# cmd: lock | unlock | status | tab:entries | tab:routines
+# cmd: lock (drop the vault key, as a lost device slot) | gate (ask again) | status | tab:entries | tab:routines
 adb logcat -d -s Kladde AdxReceiver
 ```
 

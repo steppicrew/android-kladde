@@ -1,6 +1,6 @@
 # Kladde crypto specification
 
-Status: **draft** (format version 1, not built yet). Decisions: [ADR 0003](decisions/0003-encryption-at-rest.md).
+Status: format version 1, **built** (2026-11-29: `core/crypto`, `app/…/vault`, SQLCipher in `core/data`). Decisions: [ADR 0003](decisions/0003-encryption-at-rest.md).
 Read this before touching `core/crypto`, `core/data`'s database setup or `core/sync`.
 
 ## Goals and limits
@@ -63,7 +63,8 @@ Written atomically (temp file + rename). Everything in it is either public or en
 ```
 
 The **device slot** is not in the header (it means nothing on another device):
-`noBackupFilesDir/vault/device.json` = `{ "format": 1, "vaultId", "keystoreAlias", "iv", "cipher" }`.
+`noBackupFilesDir/vault/device.json` = `{ "format": 1, "vaultId", "keystoreAlias", "iv", "cipher" }`
+(`DeviceSlot`): AES-256-GCM with a 12-byte IV the Keystore picks and AD `slot/device`.
 `cipher` (in every `{nonce, cipher}`) is the ciphertext with its 16-byte tag appended.
 Sync (later) uploads the header only.
 
@@ -74,7 +75,7 @@ into another slot, vault or format:
 
 ```
 AD = "kladde/1/" + <purpose> + "/" + vaultId
-purpose: slot/passphrase | slot/recovery | boxsk | record/<type>/<objectId>
+purpose: slot/passphrase | slot/recovery | slot/device | boxsk | record/<type>/<objectId>
 ```
 
 Records (pending completions, sync ops) use the same scheme with their type and object ID.
@@ -96,10 +97,13 @@ Records (pending completions, sync ops) use the same scheme with their type and 
 - **Device:** VK wrapped with the Keystore key. In format 1 the key needs **no** user
   authentication (ADR 0003, A1): it is usable once the phone was unlocked after boot, as the file
   lives in credential-encrypted storage, so a process restarted by an alarm gets VK back. Opening
-  Kladde asks for fingerprint / device PIN / passphrase as a gate. The auto-lock step makes the
-  key auth-bound (A2/A3); the format is the same either way. It is invalidated by Android
-  (new fingerprint enrolled, screen lock removed, device reset) → the app asks for the passphrase
-  or recovery key and makes a new device slot. Biometrics are never the only way in.
+  Kladde asks for fingerprint / screen lock (platform `BiometricPrompt`, Android 11+, only with a
+  screen lock) or the passphrase as a gate, once per phone start (`Settings.Global.BOOT_COUNT`,
+  `Gate`). The auto-lock step makes the key auth-bound (A2/A3); the format is the same either way.
+  If the slot can't be opened (device reset, Keystore cleared; an auth-bound key would also be
+  invalidated by a new fingerprint or a removed screen lock), the app asks for the passphrase or
+  recovery key and makes a new device slot; after the recovery key it asks for a new passphrase.
+  Biometrics are never the only way in.
 
 Changing the passphrase rewraps VK into a new passphrase slot; VK itself never changes in
 format 1, so nothing else has to be re-encrypted. (Rotating VK after a compromise is a later
@@ -111,8 +115,8 @@ format.)
   `SupportOpenHelperFactory`. The key is passed as a **raw key** (`x'<64 hex>'`), so SQLCipher's
   own PBKDF2 is skipped: the key is already strong. SQLCipher 4 defaults otherwise
   (AES-256-CBC + HMAC-SHA512 per page, 4096-byte pages).
-- **Migration of the existing plain `kladde.db`** on the first unlock after setup, before Room opens
-  it: `ATTACH 'kladde.enc.db' AS enc KEY "x'…'"`, `SELECT sqlcipher_export('enc')`, copy
+- **Migration of the existing plain `kladde.db`** on the first start after setup (setup restarts the
+  process, as the plain database is open), before Room opens it (`DatabaseEncryption`): `ATTACH 'kladde.enc.db' AS enc KEY "x'…'"`, `SELECT sqlcipher_export('enc')`, copy
   `user_version`, `DETACH`; open the new file and compare row counts per table; only then delete
   the plain file and rename. Interrupted at any point → the plain file is still there and the
   step runs again. Deleting doesn't wipe flash, so pieces of the old plaintext may stay on the chip
