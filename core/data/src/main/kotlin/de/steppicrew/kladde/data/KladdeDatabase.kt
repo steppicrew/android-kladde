@@ -7,8 +7,9 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
+import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
 
-/** Plain Room for now; moves onto SQLCipher with the vault key once core/crypto exists. */
+/** Room on SQLCipher once a vault exists, plain before (docs/crypto.md, "Database"). */
 @Database(
     entities = [
         TrackerEntity::class,
@@ -68,8 +69,24 @@ abstract class KladdeDatabase : RoomDatabase() {
     internal abstract fun groups(): RoutineGroupDao
 
     companion object {
-        fun open(context: Context): KladdeDatabase =
-            Room.databaseBuilder(context, KladdeDatabase::class.java, "kladde.db").addMigrations(MIGRATION_14_15).build()
+        const val NAME = "kladde.db"
+
+        /**
+         * The database, encrypted with [key] (the vault's database key) or plain without one. A
+         * plain file is encrypted first when a key is given ([DatabaseEncryption]).
+         */
+        fun open(
+            context: Context,
+            key: ByteArray? = null,
+        ): KladdeDatabase {
+            val builder = Room.databaseBuilder(context, KladdeDatabase::class.java, NAME).addMigrations(MIGRATION_14_15)
+            if (key != null) {
+                DatabaseEncryption.migrate(context, NAME, key)
+                DatabaseEncryption.loaded
+                builder.openHelperFactory(SupportOpenHelperFactory(DatabaseEncryption.rawKey(key)))
+            }
+            return builder.build()
+        }
 
         /** For tests. */
         fun inMemory(context: Context): KladdeDatabase =
