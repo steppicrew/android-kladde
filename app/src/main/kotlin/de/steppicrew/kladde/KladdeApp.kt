@@ -15,17 +15,31 @@ import de.steppicrew.kladde.data.SubTypeLabelRepository
 import de.steppicrew.kladde.data.TrackerRepository
 import de.steppicrew.kladde.routines.Reminders
 import de.steppicrew.kladde.routines.RoutinesHost
+import de.steppicrew.kladde.vault.AppVault
+import de.steppicrew.kladde.vault.Gate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 /** Wires the app by hand until DI is set up. */
 class KladdeApp :
     Application(),
     KladdeAdxHost,
     RoutinesHost {
-    val vault = StubVault()
-    private val database by lazy { KladdeDatabase.open(this) }
+    val vault by lazy { AppVault(this) }
+    val gate by lazy { Gate(this) }
+
+    /** Encrypted once a vault exists; opening it while locked throws (receivers check first). */
+    private val database by lazy {
+        val key = vault.databaseKey()
+        try {
+            KladdeDatabase.open(this, key)
+        } finally {
+            key?.fill(0)
+        }
+    }
     override val vaultLock get() = vault
     override val trackerRepository by lazy { TrackerRepository(database) }
     val dataPointRepository by lazy { DataPointRepository(database) }
@@ -44,8 +58,14 @@ class KladdeApp :
         val labelNotifications = LabelNotifications(this)
         AdxReceiver.init(
             this,
-            KladdeAdxStore(vault, trackerRepository, dataPointRepository, subTypeLabelRepository, listener = labelNotifications),
+            DeferredAdxStore(vault) {
+                KladdeAdxStore(vault, trackerRepository, dataPointRepository, subTypeLabelRepository, listener = labelNotifications)
+            },
         )
-        reminders.watch(scope)
+        // Locked only after a lost device slot: the alarms follow once the user unlocks.
+        scope.launch {
+            vault.state.first { it != AppVault.State.LOCKED }
+            reminders.watch(scope)
+        }
     }
 }

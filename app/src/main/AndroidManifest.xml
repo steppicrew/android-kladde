@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The in-app gate asks for fingerprint or screen lock (ADR 0003); a normal permission. -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <application
         android:name=".KladdeApp"
         android:allowBackup="false"

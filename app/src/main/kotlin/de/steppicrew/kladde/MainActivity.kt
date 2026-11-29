@@ -1,7 +1,13 @@
 package de.steppicrew.kladde
 
+import android.app.KeyguardManager
+import android.content.ComponentName
 import android.content.Intent
+import android.hardware.biometrics.BiometricManager.Authenticators
+import android.hardware.biometrics.BiometricPrompt
+import android.os.Build
 import android.os.Bundle
+import android.os.CancellationSignal
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Arrangement
@@ -24,8 +30,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -43,6 +51,10 @@ import de.steppicrew.kladde.model.SubTypeLabel
 import de.steppicrew.kladde.model.Tracker
 import de.steppicrew.kladde.routines.Reminders
 import de.steppicrew.kladde.routines.RoutinesScreen
+import de.steppicrew.kladde.vault.AppVault
+import de.steppicrew.kladde.vault.NewPassphraseScreen
+import de.steppicrew.kladde.vault.SetupScreen
+import de.steppicrew.kladde.vault.UnlockScreen
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -68,55 +80,108 @@ class MainActivity : ComponentActivity() {
         val app = application as KladdeApp
         requestedTab.value = DebugCommand.handle(app, intent) ?: shownByReminder(intent)
         setContent {
-            val unlocked by app.vault.state.collectAsStateWithLifecycle()
+            val state by app.vault.state.collectAsStateWithLifecycle()
+            val needsNewPassphrase by app.vault.needsNewPassphrase.collectAsStateWithLifecycle()
+            var gateOpen by remember { mutableStateOf(app.gate.passed) }
+            val pass = {
+                app.gate.pass()
+                gateOpen = true
+            }
             MaterialTheme {
                 // Edge-to-edge is forced from SDK 35; keep content clear of the system bars.
                 Surface(Modifier.fillMaxSize().safeDrawingPadding()) {
-                    if (!unlocked) {
-                        Message(stringResource(R.string.locked_state))
-                    } else {
-                        val trackers by app.trackerRepository.observeAll().collectAsStateWithLifecycle(emptyList())
-                        val points by app.dataPointRepository.observeRecent(RECENT).collectAsStateWithLifecycle(emptyList())
-                        val labels by app.subTypeLabelRepository.observeAll().collectAsStateWithLifecycle(emptyList())
-                        val open by app.subTypeLabelRepository.observeOpen().collectAsStateWithLifecycle(emptyList())
-                        val done by app.routineHistoryRepository.observeRecentDone(RECENT).collectAsStateWithLifecycle(emptyList())
-                        val routines by app.routineRepository.observeAll().collectAsStateWithLifecycle(emptyList())
-                        var tab by rememberSaveable { mutableStateOf(MainTab.ENTRIES) }
-                        requestedTab.value?.let {
-                            tab = it
-                            requestedTab.value = null
-                        }
-                        Column {
-                            PrimaryTabRow(selectedTabIndex = tab.ordinal) {
-                                Tab(
-                                    tab == MainTab.ENTRIES,
-                                    onClick = { tab = MainTab.ENTRIES },
-                                    text = { Text(stringResource(R.string.tab_entries)) },
-                                )
-                                Tab(
-                                    tab == MainTab.ROUTINES,
-                                    onClick = { tab = MainTab.ROUTINES },
-                                    text = { Text(stringResource(R.string.tab_routines)) },
-                                )
+                    when {
+                        state == AppVault.State.NONE ->
+                            SetupScreen(app.vault::create) {
+                                // The passphrase was just typed: no gate right after the restart.
+                                app.gate.pass()
+                                restart()
                             }
-                            when (tab) {
-                                MainTab.ENTRIES -> {
-                                    OpenLabels(open.size) { startActivity(LabelsActivity.intent(this@MainActivity)) }
-                                    RecentEntries(trackers, points, labels, done, routines.associate { it.id to it.title })
-                                }
-                                MainTab.ROUTINES ->
-                                    RoutinesScreen(
-                                        app.routineRepository,
-                                        app.routinePauseRepository,
-                                        app.routineExtraRepository,
-                                        app.reminders,
-                                    )
-                            }
+                        state == AppVault.State.LOCKED -> UnlockScreen(app.vault, locked = true, deviceUnlock = null, onOpened = pass)
+                        needsNewPassphrase -> NewPassphraseScreen(app.vault)
+                        !gateOpen -> {
+                            val device = deviceUnlock(pass)
+                            // Straight to the fingerprint or screen lock; the passphrase stays below it.
+                            LaunchedEffect(Unit) { device?.invoke() }
+                            UnlockScreen(app.vault, locked = false, device, onOpened = pass)
                         }
+                        else -> MainScreen(app)
                     }
                 }
             }
         }
+    }
+
+    /** The entries and routines tabs, once the vault is open. */
+    @Composable
+    private fun MainScreen(app: KladdeApp) {
+        val trackers by app.trackerRepository.observeAll().collectAsStateWithLifecycle(emptyList())
+        val points by app.dataPointRepository.observeRecent(RECENT).collectAsStateWithLifecycle(emptyList())
+        val labels by app.subTypeLabelRepository.observeAll().collectAsStateWithLifecycle(emptyList())
+        val open by app.subTypeLabelRepository.observeOpen().collectAsStateWithLifecycle(emptyList())
+        val done by app.routineHistoryRepository.observeRecentDone(RECENT).collectAsStateWithLifecycle(emptyList())
+        val routines by app.routineRepository.observeAll().collectAsStateWithLifecycle(emptyList())
+        var tab by rememberSaveable { mutableStateOf(MainTab.ENTRIES) }
+        requestedTab.value?.let {
+            tab = it
+            requestedTab.value = null
+        }
+        Column {
+            PrimaryTabRow(selectedTabIndex = tab.ordinal) {
+                Tab(
+                    tab == MainTab.ENTRIES,
+                    onClick = { tab = MainTab.ENTRIES },
+                    text = { Text(stringResource(R.string.tab_entries)) },
+                )
+                Tab(
+                    tab == MainTab.ROUTINES,
+                    onClick = { tab = MainTab.ROUTINES },
+                    text = { Text(stringResource(R.string.tab_routines)) },
+                )
+            }
+            when (tab) {
+                MainTab.ENTRIES -> {
+                    OpenLabels(open.size) { startActivity(LabelsActivity.intent(this@MainActivity)) }
+                    RecentEntries(trackers, points, labels, done, routines.associate { it.id to it.title })
+                }
+                MainTab.ROUTINES ->
+                    RoutinesScreen(
+                        app.routineRepository,
+                        app.routinePauseRepository,
+                        app.routineExtraRepository,
+                        app.reminders,
+                    )
+            }
+        }
+    }
+
+    /**
+     * Fingerprint or screen lock for the gate, or null where there is none (no screen lock, or
+     * Android before 11, which can't offer both in one prompt): then the passphrase opens it.
+     */
+    private fun deviceUnlock(onPassed: () -> Unit): (() -> Unit)? {
+        val keyguard = getSystemService(KeyguardManager::class.java)
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || !keyguard.isDeviceSecure) return null
+        return {
+            BiometricPrompt
+                .Builder(this)
+                .setTitle(getString(R.string.vault_unlock_title))
+                .setAllowedAuthenticators(Authenticators.BIOMETRIC_WEAK or Authenticators.DEVICE_CREDENTIAL)
+                .build()
+                .authenticate(
+                    CancellationSignal(),
+                    mainExecutor,
+                    object : BiometricPrompt.AuthenticationCallback() {
+                        override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) = onPassed()
+                    },
+                )
+        }
+    }
+
+    /** After setup: a new process, whose first database access encrypts the plain database. */
+    private fun restart() {
+        startActivity(Intent.makeRestartActivityTask(ComponentName(this, MainActivity::class.java)))
+        Runtime.getRuntime().exit(0)
     }
 
     override fun onNewIntent(intent: Intent) {

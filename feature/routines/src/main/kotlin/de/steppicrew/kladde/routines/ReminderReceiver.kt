@@ -25,6 +25,8 @@ class ReminderReceiver : BroadcastReceiver() {
     ) {
         val key = OccurrenceKey.from(intent) ?: return
         val host = context.applicationContext as RoutinesHost
+        // Only with a lost device slot (ADR 0003, A1); the alarm is set again on the next unlock.
+        if (!host.vaultLock.isUnlocked) return
         val action = intent.action
         val pending = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
@@ -84,6 +86,7 @@ class RescheduleReceiver : BroadcastReceiver() {
         intent: Intent,
     ) {
         val host = context.applicationContext as RoutinesHost
+        if (!host.vaultLock.isUnlocked) return
         val pending = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
             try {

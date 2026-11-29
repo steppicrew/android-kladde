@@ -6,7 +6,8 @@ import android.util.Log
 
 /**
  * Debug builds only: `adb shell am start -n de.steppicrew.kladde.debug/de.steppicrew.kladde.MainActivity -e cmd <cmd>`.
- * Commands: lock, unlock, status, tab:entries, tab:routines, demo:de / demo:en (made-up data for
+ * Commands: lock (drops the vault key, as a lost device slot would), gate (asks for the gate again),
+ * status, tab:entries, tab:routines, demo:de / demo:en (made-up data for
  * screenshots, only into an empty app), view:list / view:week / view:month (the routines view, read
  * when the screen opens: start with -S). Logs under tag "Kladde" without any user content. Returns
  * the tab to show, if the command named one.
@@ -23,7 +24,7 @@ object DebugCommand {
         val tab = MainTab.entries.firstOrNull { cmd == "tab:${it.name.lowercase()}" }
         when (cmd) {
             "lock" -> app.vault.lock()
-            "unlock" -> app.vault.unlock()
+            "gate" -> app.gate.close()
             "status" -> Unit
             "demo:de", "demo:en" -> DemoData.fill(app, german = cmd == "demo:de")
             "view:list", "view:week", "view:month" ->
@@ -34,7 +35,7 @@ object DebugCommand {
                     .commit()
             else -> if (tab == null) Log.w(TAG, "unknown cmd $cmd")
         }
-        Log.i(TAG, "cmd $cmd: vault ${if (app.vault.isUnlocked) "unlocked" else "locked"}")
+        Log.i(TAG, "cmd $cmd: vault ${app.vault.state.value}, gate ${if (app.gate.passed) "passed" else "closed"}")
         return tab
     }
 }

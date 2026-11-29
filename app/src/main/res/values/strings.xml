@@ -2,9 +2,33 @@
 <resources>
     <string name="app_name">Kladde</string>
     <string name="empty_state">Nothing logged yet.</string>
-    <string name="locked_state">Kladde is locked.</string>
     <string name="source_app">via %1$s</string>
     <string name="tab_entries">Entries</string>
     <string name="tab_routines">Routines</string>
     <string name="done_entry">Done: %1$s</string>
+    <string name="vault_setup_title">Encrypt your data</string>
+    <string name="vault_setup_text">From now on, Kladde keeps everything on this phone encrypted. Choose a passphrase: a short sentence is easy to remember and hard to guess. You need it if this phone loses its key for Kladde, and on another phone.</string>
+    <string name="vault_passphrase">Passphrase</string>
+    <string name="vault_passphrase_repeat">Passphrase again</string>
+    <string name="vault_passphrase_short">At least %1$d characters</string>
+    <string name="vault_passphrase_mismatch">The two don\'t match</string>
+    <string name="vault_create">Encrypt</string>
+    <string name="vault_working">One moment…</string>
+    <string name="vault_recovery_title">Your recovery key</string>
+    <string name="vault_recovery_text">Write it down and keep it somewhere safe, away from the phone. It opens Kladde if you forget the passphrase, and it is shown only now. Without the passphrase and the recovery key, nobody can get your data back.</string>
+    <string name="vault_recovery_written">I wrote it down</string>
+    <string name="vault_done">Done: restart Kladde</string>
+    <string name="vault_unlock_title">Unlock Kladde</string>
+    <string name="vault_locked_text">This phone\'s key for Kladde is gone, for example after the phone was reset. Enter your passphrase or your recovery key.</string>
+    <string name="vault_unlock">Unlock</string>
+    <string name="vault_device_unlock">Fingerprint or screen lock</string>
+    <string name="vault_use_recovery">Use the recovery key</string>
+    <string name="vault_use_passphrase">Use the passphrase</string>
+    <string name="vault_recovery_key">Recovery key</string>
+    <string name="vault_wrong_passphrase">Wrong passphrase</string>
+    <string name="vault_mistyped_recovery">That key has a typo: check each group</string>
+    <string name="vault_wrong_recovery">This is not the recovery key of this Kladde</string>
+    <string name="vault_failed">Kladde could not be opened</string>
+    <string name="vault_new_passphrase_title">Choose a new passphrase</string>
+    <string name="vault_save">Save</string>
 </resources>
