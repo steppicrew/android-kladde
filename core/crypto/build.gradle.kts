@@ -17,6 +17,12 @@ kotlin {
     }
 }
 
+// The Lazysodium adapter is shared with the app (which compiles it against lazysodium-android);
+// here only the tests use it, so it stays out of the module's own classes.
+sourceSets.named("test") {
+    kotlin.srcDir("src/lazysodium/kotlin")
+}
+
 dependencies {
     implementation(libs.serialization.json)
     testImplementation(libs.junit)

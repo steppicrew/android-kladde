@@ -59,6 +59,12 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "0.1.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    // core/crypto's Lazysodium adapter, compiled here against lazysodium-android.
+    sourceSets.getByName("main") {
+        kotlin.directories.add("$rootDir/core/crypto/src/lazysodium/kotlin")
     }
 
     signingConfigs {
@@ -102,6 +108,10 @@ kotlin {
 dependencies {
     implementation(project(":integration:adx"))
     implementation(project(":feature:routines"))
+    implementation(project(":core:crypto"))
+    // Lazysodium pulls in JNA's desktop jar; Android needs JNA's aar with its native part.
+    implementation(libs.lazysodium.android) { exclude(group = "net.java.dev.jna") }
+    implementation(variantOf(libs.jna) { artifactType("aar") })
     coreLibraryDesugaring(libs.desugar.jdk.libs)
 
     implementation(platform(libs.compose.bom))
@@ -111,4 +121,8 @@ dependencies {
     implementation(libs.activity.compose)
     implementation(libs.lifecycle.runtime.compose)
     debugImplementation(libs.compose.ui.tooling)
+
+    androidTestImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.ext.junit)
 }
