@@ -128,4 +128,10 @@
     <string name="routines_remind_sound">Ton:</string>
     <string name="routines_remind_silent">Lautlos</string>
     <string name="routines_remind_sound_hint">Für alle Erinnerungen</string>
+    <string name="routines_calendar">Im Kalender zeigen</string>
+    <string name="routines_calendar_hint">In einem eigenen Kalender von Kladde auf diesem Telefon, den Kalender-Apps anzeigen. Dort ist er nicht verschlüsselt: Apps mit Zugriff auf Kalender können ihn lesen. Mit keinem Konto synchronisiert.</string>
+    <string name="routines_calendar_title">Titel im Kalender</string>
+    <string name="routines_calendar_title_hint">Leer für den Namen, oder z. B. „Termin“, damit der Name nicht im Kalender steht</string>
+    <string name="routines_calendar_refused">Ohne Zugriff auf Kalender kann Kladde ihn nicht eintragen.</string>
+    <string name="routines_calendar_allow">Zugriff erlauben</string>
 </resources>

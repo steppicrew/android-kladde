@@ -2,7 +2,7 @@
 
 # Kladde · Privacy policy
 
-*Last updated: 2026-11-29*
+*Last updated: 2026-11-30*
 
 Kladde is a private diary and personal data tracker. What you record in it stays on your device.
 
@@ -12,7 +12,7 @@ The app has no internet permission at all. This is not just a promise: Android i
 
 ## What is stored, and where
 
-Your trackers and the entries you record, which can include health data such as blood pressure, are stored only in the app's private storage on your device. Android keeps other apps out of it. On top of your device's storage encryption, Kladde encrypts its database itself, with a key that can be unlocked only with your passphrase, your recovery key, or a key held in your device's secure hardware that cannot be copied off it. So that reminders keep working, Kladde uses that hardware key on its own once you have unlocked your phone after starting it. Your passphrase and recovery key are never stored or sent anywhere. When you open Kladde with your fingerprint or screen lock, Android only tells Kladde whether that succeeded. Android backup to the cloud is turned off for the app, so nothing is copied to an online backup.
+Your trackers and the entries you record, which can include health data such as blood pressure, are stored only in the app's private storage on your device, apart from routines you choose to show in your calendar (see below). Android keeps other apps out of it. On top of your device's storage encryption, Kladde encrypts its database itself, with a key that can be unlocked only with your passphrase, your recovery key, or a key held in your device's secure hardware that cannot be copied off it. So that reminders keep working, Kladde uses that hardware key on its own once you have unlocked your phone after starting it. Your passphrase and recovery key are never stored or sent anywhere. When you open Kladde with your fingerprint or screen lock, Android only tells Kladde whether that succeeded. Android backup to the cloud is turned off for the app, so nothing is copied to an online backup.
 
 ## Data from other apps
 
@@ -22,13 +22,17 @@ You can let other apps on your device log entries into Kladde, for example a dri
 
 If you turn on a reminder for a routine, Kladde shows a notification with the routine's name at its time, also on the lock screen, with buttons to tick it off. For this the app asks Android for an alarm, which comes on the minute if you allow exact alarms. This too happens on your device only.
 
+## Calendar
+
+If you turn on “Show in calendar” for a routine, Kladde asks for access to calendars and puts that routine's dates and times, under its name or a title you choose, into a calendar of its own on your device, from a week ago to eight weeks ahead. Calendar apps show it, and apps you allowed to read calendars can read it: it is not encrypted there. Kladde doesn't sync this calendar to any account and reads no other calendar. Turning the switch off for every routine deletes Kladde's calendar.
+
 ## No sharing
 
 Your data is never shared with anyone, including the developer. The app contains no third-party code that receives it.
 
 ## You stay in control
 
-Uninstalling the app, or clearing its storage in Android's settings, deletes everything it holds.
+Uninstalling the app, or clearing its storage in Android's settings, deletes everything it holds. Android may keep Kladde's calendar after uninstalling, so turn “Show in calendar” off first.
 
 ## Changes
 

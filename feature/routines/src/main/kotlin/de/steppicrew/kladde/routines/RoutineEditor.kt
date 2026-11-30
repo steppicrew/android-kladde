@@ -68,6 +68,7 @@ internal fun RoutineEditor(
             )
             ScheduleCards(draft, today, openedAt) { draft = it }
             ZoneAndTicking(draft, onPickZone = { pickZone = true }) { draft = it }
+            CalendarFields(draft) { draft = it }
             GroupFields(draft, groupChoices) { draft = it }
             BlockerFields(draft, blockerChoices) { draft = it }
         }
@@ -174,6 +175,8 @@ private val DraftSaver =
                 it.blockers.toList(),
                 it.groups.toList(),
                 it.remindBefore,
+                it.inCalendar,
+                it.calendarTitle,
             )
         },
         restore = { values ->
@@ -187,6 +190,8 @@ private val DraftSaver =
                 blockers = (values[5] as List<String>).toSet(),
                 groups = (values[6] as List<String>).toSet(),
                 remindBefore = values[7] as Int?,
+                inCalendar = values[8] as Boolean,
+                calendarTitle = values[9] as String,
             )
         },
     )

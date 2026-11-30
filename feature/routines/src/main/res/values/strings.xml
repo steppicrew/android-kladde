@@ -128,4 +128,10 @@
     <string name="routines_remind_sound">Sound:</string>
     <string name="routines_remind_silent">Silent</string>
     <string name="routines_remind_sound_hint">For all reminders</string>
+    <string name="routines_calendar">Show in calendar</string>
+    <string name="routines_calendar_hint">In a calendar of Kladde\'s own on this phone, which calendar apps show. It isn\'t encrypted there: apps allowed to read calendars can read it. Not synced to any account.</string>
+    <string name="routines_calendar_title">Title in the calendar</string>
+    <string name="routines_calendar_title_hint">Empty for the name, or e.g. “Appointment” to keep the name out of the calendar</string>
+    <string name="routines_calendar_refused">Without access to calendars Kladde can\'t add it.</string>
+    <string name="routines_calendar_allow">Allow access</string>
 </resources>

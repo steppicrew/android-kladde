@@ -51,7 +51,16 @@ class Reminders(
         set(value) = prefs.edit().putBoolean(KEY_EXACT_DISMISSED, value).apply()
 
     /** Sets the alarms again whenever something about routines changes, as long as [scope] lives. */
-    fun watch(scope: CoroutineScope) {
+    fun watch(scope: CoroutineScope) = onChange(scope) { reschedule() }
+
+    /**
+     * Runs [action] whenever something about routines changes, once for a burst of changes such as
+     * a routine saved with its rules, and once at the start.
+     */
+    fun onChange(
+        scope: CoroutineScope,
+        action: suspend () -> Unit,
+    ) {
         val today = LocalDate.now()
         scope.launch {
             merge(
@@ -62,9 +71,8 @@ class Reminders(
                 pauses.observeAll().map {},
                 extras.observeAll().map {},
             ).collectLatest {
-                // One reschedule for a burst of changes, such as a routine saved with its rules.
                 delay(SETTLE_MS)
-                reschedule()
+                action()
             }
         }
     }

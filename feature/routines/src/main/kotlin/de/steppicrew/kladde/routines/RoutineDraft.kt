@@ -24,6 +24,10 @@ internal data class RoutineDraft(
     val groups: Set<String> = emptySet(),
     /** Minutes before the time a reminder comes; null for none ([Routine.remindBefore]). */
     val remindBefore: Int? = null,
+    /** Copied into the phone's calendar ([Routine.inCalendar]). */
+    val inCalendar: Boolean = false,
+    /** Its title there; blank for the routine's name. */
+    val calendarTitle: String = "",
 ) {
     /** Whether a card starts on the same day as another one. */
     fun sharesDay(card: ScheduleDraft): Boolean = schedules.count { it.validFrom == card.validFrom } > 1
@@ -94,6 +98,8 @@ internal data class RoutineDraft(
             timeZone = timeZone?.takeIf { hasTime }?.let(ZoneId::of),
             // Likewise for a reminder.
             remindBefore = remindBefore?.takeIf { hasTime }?.let { Duration.ofMinutes(it.toLong()) },
+            inCalendar = inCalendar,
+            calendarTitle = calendarTitle.trim().ifEmpty { null },
         )
     }
 
@@ -113,6 +119,8 @@ internal data class RoutineDraft(
             timeZone = routine.timeZone?.id,
             groups = routine.groups,
             remindBefore = routine.remindBefore?.toMinutes()?.toInt(),
+            inCalendar = routine.inCalendar,
+            calendarTitle = routine.calendarTitle.orEmpty(),
             blockers = rules.filter { it.routineId == routine.id }.mapTo(HashSet()) { it.blockerId },
         )
     }

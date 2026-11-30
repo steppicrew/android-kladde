@@ -13,6 +13,7 @@ import de.steppicrew.kladde.data.RoutinePauseRepository
 import de.steppicrew.kladde.data.RoutineRepository
 import de.steppicrew.kladde.data.SubTypeLabelRepository
 import de.steppicrew.kladde.data.TrackerRepository
+import de.steppicrew.kladde.routines.CalendarMirror
 import de.steppicrew.kladde.routines.Reminders
 import de.steppicrew.kladde.routines.RoutinesHost
 import de.steppicrew.kladde.vault.AppVault
@@ -49,6 +50,7 @@ class KladdeApp :
     override val routineExtraRepository by lazy { RoutineExtraRepository(database) }
     val routineHistoryRepository by lazy { RoutineHistoryRepository(database) }
     override val reminders by lazy { Reminders(this, routineRepository, routinePauseRepository, routineExtraRepository) }
+    override val calendarMirror by lazy { CalendarMirror(this, reminders) }
 
     /** Lives as long as the process: keeps the reminder alarms in step with the routines. */
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -62,10 +64,11 @@ class KladdeApp :
                 KladdeAdxStore(vault, trackerRepository, dataPointRepository, subTypeLabelRepository, listener = labelNotifications)
             },
         )
-        // Locked only after a lost device slot: the alarms follow once the user unlocks.
+        // Locked only after a lost device slot: the alarms and calendar follow once the user unlocks.
         scope.launch {
             vault.state.first { it != AppVault.State.LOCKED }
             reminders.watch(scope)
+            calendarMirror.watch(scope)
         }
     }
 }

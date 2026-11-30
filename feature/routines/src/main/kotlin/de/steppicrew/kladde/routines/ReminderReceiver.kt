@@ -79,7 +79,10 @@ class ReminderReceiver : BroadcastReceiver() {
     }
 }
 
-/** Sets the alarms again after a reboot, an app update, a change of clock or zone, or of the exact-alarm permission. */
+/**
+ * Sets the alarms and writes the calendar again after a reboot, an app update, a change of clock or
+ * zone, or of the exact-alarm permission.
+ */
 class RescheduleReceiver : BroadcastReceiver() {
     override fun onReceive(
         context: Context,
@@ -91,6 +94,8 @@ class RescheduleReceiver : BroadcastReceiver() {
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 host.reminders.reschedule()
+                // A floating routine's events are written in the device's zone.
+                host.calendarMirror.sync()
             } finally {
                 pending.finish()
             }

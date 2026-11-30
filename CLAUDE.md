@@ -153,7 +153,7 @@ empty RRULE).
   ticking off (`checkable`) is a switch per routine. A non-checkable routine just happens and
   is never missed. Anything can be a condition for anything.
 - The owner found the ADX label work too complicated: keep routines simple in what the user
-  sees. Out of the first version: linked trackers, calendar mirror, streaks and statistics,
+  sees. Out of the first version: linked trackers, streaks and statistics,
   `TIME_OVERLAP`/`SHIFT`/offsets/tags in block rules.
 - Built so far: `Routine` + `Recurrence` (every day / weekdays / every N days, stored as an
   RRULE subset), `BlockRule`, `OccurrenceOverride`, `RoutinePause` and `RoutinePlan`
@@ -334,7 +334,20 @@ spec's "a locked Kladde encrypts on arrival" sentence.
 
 Known metadata outside the vault: ADX's consent store (plain SQLite) holds sender package
 names, labels and the stream → tracker mapping. It must stay readable while locked.
-## Calendar mirror (optional, proposed)
+## Calendar mirror
+
+**Built (2026-11-30, decided with the owner):** a calendar of Kladde's own on the phone
+(`ACCOUNT_TYPE_LOCAL`, account = the app label, "[D] Kladde" in debug; read-only in calendar apps), one way, per routine
+("Im Kalender zeigen", off by default) with an optional calendar title (blank = the routine's
+name, `Routine.calendarTitle`, DB 17). `calendarEvents` in `core/model` derives the events (no
+event for cancelled / paused / blocked days; keyed `routineId/originalDate` in `SYNC_DATA1`);
+`CalendarMirror` in `feature/routines` writes a week back to 8 weeks ahead after every change
+(`Reminders.onChange`), boot and zone change, diffing against what is stored; with no routine
+chosen it deletes the calendar. Timed events last 30 min (routines have no length), all-day
+without a time, no alarms (Kladde's own reminders stay). The permission is asked for when the
+switch is turned on. Not built: a user-picked synced calendar, generic-title-for-all, two-way.
+
+The design notes below are the original target.
 
 Routine occurrences can be mirrored into the Android calendar (via `CalendarContract`),
 so they show up in any calendar app and in calendars synced elsewhere (Google, or
@@ -426,7 +439,8 @@ Privacy policy (linked from Play): https://steppicrew.github.io/android-kladde/
 - Every sentence is a claim about current behaviour — **change the text in the same commit
   as the behaviour.** It currently promises: no `INTERNET` permission, no analytics /
   crash reporting / ads, data only in app-private storage, cloud backup off
-  (`allowBackup="false"`), reminders show the routine's name, also on the lock screen, ADX senders write-only and approved per app + cert, new entry
+  (`allowBackup="false"`), reminders show the routine's name, also on the lock screen, chosen
+  routines go unencrypted into a local Kladde calendar (no account, no other calendar read), ADX senders write-only and approved per app + cert, new entry
   types asked about in the app and by a notification without details on the lock screen. Adding
   sync, export, a revoke screen or at-rest encryption means updating it.
 - Play Console declarations must match the shipped build — **remind the owner to update
@@ -564,7 +578,7 @@ End-to-end tests against ADX use the sample sender from `../android-apx`
   per-device setting?) — avoid duplicate notifications.
 - Block rules: should events from the user's *calendar* (read-only) also be able to block
   routines? Useful, but needs calendar read permission and a matching rule (calendar/keyword).
-- Calendar mirror: in v1 or later? Two-way edits worth the complexity?
+- Calendar mirror: two-way edits worth the complexity? A synced calendar as a target?
 - Hosted sync backend: hosting location (EU/Germany), stack, billing.
 - ADX has no licence file yet — needs one compatible with Kladde's licence before an
   F-Droid build can include it.

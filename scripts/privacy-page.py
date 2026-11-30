@@ -40,6 +40,7 @@ SECTIONS = [
     "storage",
     "other_apps",
     "reminders",
+    "calendar",
     "sharing",
     "control",
     "changes",

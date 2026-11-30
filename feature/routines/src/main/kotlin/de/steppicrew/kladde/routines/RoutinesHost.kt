@@ -13,4 +13,5 @@ interface RoutinesHost {
     val routinePauseRepository: RoutinePauseRepository
     val routineExtraRepository: RoutineExtraRepository
     val reminders: Reminders
+    val calendarMirror: CalendarMirror
 }

@@ -5,6 +5,10 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Routines copied into a calendar of Kladde's own on the phone (CalendarMirror); asked for
+         when the user turns it on for a routine. -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
 
     <application>
         <!-- Reminder alarms and the buttons on their notifications; only the app's own intents reach it. -->

@@ -3,6 +3,7 @@ package de.steppicrew.kladde
 import android.content.Context
 import android.content.Intent
 import android.util.Log
+import kotlinx.coroutines.flow.first
 
 /**
  * Debug builds only: `adb shell am start -n de.steppicrew.kladde.debug/de.steppicrew.kladde.MainActivity -e cmd <cmd>`.
@@ -25,7 +26,17 @@ object DebugCommand {
         when (cmd) {
             "lock" -> app.vault.lock()
             "gate" -> app.gate.close()
-            "status" -> Unit
+            "status" ->
+                // Counts only: no names leave the app.
+                kotlinx.coroutines.runBlocking {
+                    val routines = app.routineRepository.observeAll().first()
+                    Log.i(
+                        TAG,
+                        "status: ${routines.size} routines, ${routines.count {
+                            it.inCalendar
+                        }} in the calendar, calendar allowed ${app.calendarMirror.isAllowed}",
+                    )
+                }
             "demo:de", "demo:en" -> DemoData.fill(app, german = cmd == "demo:de")
             "view:list", "view:week", "view:month" ->
                 app

@@ -205,6 +205,18 @@ class RoutineFormTest {
     }
 
     @Test
+    fun `the calendar switch and title are kept through the form, a blank title is the name`() {
+        val form = RoutineDraft("Eileen", listOf(thursdays), inCalendar = true, calendarTitle = " Termin ")
+        val eileen = form.toRoutine("r1", now)!!
+
+        assertTrue(eileen.inCalendar)
+        assertEquals("Termin", eileen.calendarTitle)
+        assertEquals(form.copy(calendarTitle = "Termin"), RoutineDraft.of(eileen))
+        assertEquals("Eileen", form.copy(calendarTitle = " ").toRoutine("r1", now)!!.calendarName)
+        assertFalse(RoutineDraft.new(today).inCalendar)
+    }
+
+    @Test
     fun `a zone binds only a routine with a time`() {
         assertNull(RoutineDraft("Call", listOf(ScheduleDraft(today)), timeZone = "Europe/Berlin").toRoutine("r1", now)!!.timeZone)
     }
