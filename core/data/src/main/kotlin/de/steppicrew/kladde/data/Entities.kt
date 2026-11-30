@@ -94,6 +94,10 @@ internal data class RoutineEntity(
     @ColumnInfo(name = "time_zone") val timeZone: String? = null,
     /** Minutes before its time a reminder comes; null for no reminder. */
     @ColumnInfo(name = "remind_before") val remindBefore: Int? = null,
+    /** Copied into the phone's calendar. */
+    @ColumnInfo(name = "in_calendar", defaultValue = "0") val inCalendar: Boolean = false,
+    /** The title in the calendar; null for the routine's own. */
+    @ColumnInfo(name = "calendar_title") val calendarTitle: String? = null,
 )
 
 /** Done or skipped for one occurrence; the date is ISO yyyy-MM-dd, so text order is date order. */

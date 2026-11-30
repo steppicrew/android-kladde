@@ -272,6 +272,20 @@ class MigrationTest {
         }
     }
 
+    @Test
+    fun `16 to 17 keeps routines, not in the calendar`() {
+        helper.createDatabase(DB, 16).use { db ->
+            db.execSQL(
+                "INSERT INTO routines (id, title, rrule, start_date, time, checkable, created_at, ignores_pauses, remind_before) " +
+                    "VALUES ('r1', 'Sport', 'FREQ=DAILY', '2026-11-25', '18:00', 1, 0, 0, 15)",
+            )
+        }
+
+        helper.runMigrationsAndValidate(DB, 17, true).use { db ->
+            assertEquals(listOf("Sport|15|0|null"), db.rows("SELECT title, remind_before, in_calendar, calendar_title FROM routines"))
+        }
+    }
+
     private fun androidx.sqlite.db.SupportSQLiteDatabase.rows(sql: String): List<String> =
         query(sql).use { cursor ->
             generateSequence {

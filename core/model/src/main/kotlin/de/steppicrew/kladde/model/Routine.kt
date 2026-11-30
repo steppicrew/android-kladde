@@ -56,7 +56,14 @@ data class Routine(
     val groups: Set<String> = emptySet(),
     /** How long before its time a reminder comes (zero: at the time); null for no reminder. Needs a time. */
     val remindBefore: Duration? = null,
+    /** Copied into the phone's calendar (one way, see [calendarEvents]); off unless the user turns it on. */
+    val inCalendar: Boolean = false,
+    /** The title its calendar events get in place of [title], e.g. a vaguer one; null or blank for [title]. */
+    val calendarTitle: String? = null,
 ) {
+    /** The title in the phone's calendar. */
+    val calendarName: String get() = calendarTitle?.takeIf { it.isNotBlank() }?.trim() ?: title
+
     private val base get() = ScheduleVersion(startDate, recurrence, time)
 
     /** The base schedule and its changes, by start date. */

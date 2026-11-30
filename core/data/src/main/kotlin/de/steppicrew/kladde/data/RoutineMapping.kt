@@ -29,6 +29,8 @@ internal fun RoutineEntity.toModel(
             ignoresPauses = ignoresPauses,
             groups = groups,
             remindBefore = remindBefore?.let { Duration.ofMinutes(it.toLong()) },
+            inCalendar = inCalendar,
+            calendarTitle = calendarTitle,
             // A zone this device doesn't know falls back to floating time rather than losing the routine.
             timeZone = timeZone?.let { runCatching { ZoneId.of(it) }.getOrNull() },
             changes =
@@ -56,6 +58,8 @@ internal fun Routine.toEntity() =
         ignoresPauses = ignoresPauses,
         timeZone = timeZone?.id,
         remindBefore = remindBefore?.toMinutes()?.toInt(),
+        inCalendar = inCalendar,
+        calendarTitle = calendarTitle?.takeIf { it.isNotBlank() }?.trim(),
     )
 
 internal fun RoutineCompletionEntity.toModel() =

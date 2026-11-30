@@ -107,6 +107,15 @@ class RoutineRepositoryTest {
     }
 
     @Test
+    fun `a routine copied into the calendar keeps its calendar title, a blank one is none`() {
+        routines.save(sport.copy(inCalendar = true, calendarTitle = " Termin "))
+        assertEquals(true to "Termin", all().single().let { it.inCalendar to it.calendarTitle })
+
+        routines.save(sport.copy(inCalendar = true, calendarTitle = " "))
+        assertEquals(null, all().single().calendarTitle)
+    }
+
+    @Test
     fun `the latest things done come first, by when they were done, without skipped ones`() {
         routines.save(sport)
         val early = Instant.parse("2026-11-25T06:00:00Z")
