@@ -337,7 +337,7 @@ names, labels and the stream → tracker mapping. It must stay readable while lo
 ## Calendar mirror
 
 **Built (2026-11-30, decided with the owner):** a calendar of Kladde's own on the phone
-(`ACCOUNT_TYPE_LOCAL`, account = the app label, "[D] Kladde" in debug; read-only in calendar apps), one way, per routine
+(`ACCOUNT_TYPE_LOCAL`, account = package name, read-only in calendar apps), one way, per routine
 ("Im Kalender zeigen", off by default) with an optional calendar title (blank = the routine's
 name, `Routine.calendarTitle`, DB 17). `calendarEvents` in `core/model` derives the events (no
 event for cancelled / paused / blocked days; keyed `routineId/originalDate` in `SYNC_DATA1`);
