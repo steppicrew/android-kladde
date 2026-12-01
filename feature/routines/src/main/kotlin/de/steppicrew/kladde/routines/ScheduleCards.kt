@@ -194,7 +194,7 @@ private fun scheduleSummary(card: ScheduleDraft): String {
 }
 
 @Composable
-private fun repeatText(card: ScheduleDraft): String {
+internal fun repeatText(card: ScheduleDraft): String {
     val days = card.days.sorted().joinToString(", ") { it.getDisplayName(TextStyle.SHORT, java.util.Locale.getDefault()) }
     val last = stringResource(R.string.routines_last_day)
     val lastNth = stringResource(R.string.routines_nth_last)

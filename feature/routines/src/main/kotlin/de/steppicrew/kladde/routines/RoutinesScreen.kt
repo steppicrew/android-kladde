@@ -48,7 +48,6 @@ fun RoutinesScreen(
     val overrides by repository.observeOverrides().collectAsStateWithLifecycle(emptyList())
     val pauses by pauseRepository.observeAll().collectAsStateWithLifecycle(emptyList())
     val extras by extraRepository.observeAll().collectAsStateWithLifecycle(emptyList())
-    var menuFor by remember { mutableStateOf<Occurrence?>(null) }
     val scope = rememberCoroutineScope()
 
     fun io(block: () -> Unit) = scope.launch(Dispatchers.IO) { block() }
@@ -57,48 +56,79 @@ fun RoutinesScreen(
     var editing by rememberSaveable { mutableStateOf<String?>(null) }
     // The event the form was opened at: a schedule change applies from its day on.
     var editingFrom by rememberSaveable { mutableStateOf<String?>(null) }
+    var page by rememberSaveable { mutableStateOf(Page.VIEWS) }
     val current = editing
-    if (current != null) {
-        EditRoutine(current, today, editingFrom?.let(LocalDate::parse) ?: today, routines, rules, repository, ::io) { editing = null }
-        return
+    when {
+        current != null ->
+            EditRoutine(current, today, editingFrom?.let(LocalDate::parse) ?: today, routines, rules, repository, ::io) { editing = null }
+        page == Page.ALL ->
+            AllRoutines(routines, today, onOpen = { id ->
+                editing = id
+                editingFrom = null
+            }) { page = Page.VIEWS }
+        page == Page.PAUSES ->
+            PausesScreen(
+                pauses,
+                routines,
+                today,
+                onSave = { io { pauseRepository.save(it) } },
+                onDelete = { io { pauseRepository.delete(it) } },
+            ) { page = Page.VIEWS }
+        else ->
+            Views(
+                today,
+                hasRoutines = loaded?.isEmpty() != true,
+                plan = { range -> rememberPlan(repository, range, routines, rules, overrides, pauses, extras) },
+                activePause = pauses.firstOrNull { it.isOn(today) },
+                repository,
+                extraRepository,
+                hints = { ReminderHints(reminders, routines.any(Routine::reminds)) },
+                io = ::io,
+                onPage = { page = it },
+            ) { routine, from ->
+                editing = routine
+                editingFrom = from
+            }
     }
-    var showPauses by rememberSaveable { mutableStateOf(false) }
-    if (showPauses) {
-        PausesScreen(
-            pauses,
-            routines,
-            today,
-            onSave = { io { pauseRepository.save(it) } },
-            onDelete = { io { pauseRepository.delete(it) } },
-        ) {
-            showPauses = false
-        }
-        return
-    }
+}
+
+/** Besides the views: all routines, or the pauses. */
+private enum class Page { VIEWS, ALL, PAUSES }
+
+/** The list, week or month, with the menu for an occurrence; [onEdit] opens a routine's form ("" a new one). */
+@Composable
+private fun Views(
+    today: LocalDate,
+    hasRoutines: Boolean,
+    plan: @Composable (ClosedRange<LocalDate>) -> RoutinePlan,
+    activePause: RoutinePause?,
+    repository: RoutineRepository,
+    extraRepository: RoutineExtraRepository,
+    hints: @Composable () -> Unit,
+    io: (() -> Unit) -> Unit,
+    onPage: (Page) -> Unit,
+    onEdit: (routineId: String, from: String?) -> Unit,
+) {
+    var menuFor by remember { mutableStateOf<Occurrence?>(null) }
     RoutineViews(
-        plan = { range -> rememberPlan(repository, range, routines, rules, overrides, pauses, extras) },
+        plan = plan,
         today = today,
-        hasRoutines = loaded?.isEmpty() != true,
-        activePause = pauses.firstOrNull { it.isOn(today) },
+        hasRoutines = hasRoutines,
+        activePause = activePause,
         callbacks =
             RowCallbacks(
                 onAction = { occurrence, action -> io { repository.act(occurrence, action) } },
                 onDoneAt = { occurrence, time -> io { repository.doneAt(occurrence, time) } },
                 onOpen = { menuFor = it },
             ),
-        onPauses = { showPauses = true },
-        onAdd = {
-            editing = ""
-            editingFrom = null
-        },
-        hints = { ReminderHints(reminders, routines.any(Routine::reminds)) },
+        onPauses = { onPage(Page.PAUSES) },
+        onAll = { onPage(Page.ALL) },
+        onAdd = { onEdit("", null) },
+        hints = hints,
     )
     menuFor?.let { occurrence ->
-        val onEdit = {
-            editing = occurrence.routine.id
-            editingFrom = occurrence.originalDate.toString()
-        }
-        ChangeOccurrence(occurrence, repository, extraRepository, ::io, onEdit) { menuFor = null }
+        val onChange = { onEdit(occurrence.routine.id, occurrence.originalDate.toString()) }
+        ChangeOccurrence(occurrence, repository, extraRepository, io, onChange) { menuFor = null }
     }
 }
 

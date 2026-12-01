@@ -72,6 +72,7 @@ internal fun RoutineViews(
     activePause: RoutinePause?,
     callbacks: RowCallbacks,
     onPauses: () -> Unit,
+    onAll: () -> Unit,
     onAdd: () -> Unit,
     hints: @Composable () -> Unit = {},
 ) {
@@ -104,7 +105,7 @@ internal fun RoutineViews(
             )
             Column(Modifier.padding(horizontal = 16.dp)) {
                 hints()
-                PauseBar(activePause, onPauses)
+                PauseBar(activePause, onPauses, onAll)
             }
             when {
                 !hasRoutines -> Text(stringResource(R.string.routines_empty), Modifier.padding(24.dp))
@@ -132,11 +133,12 @@ internal fun RoutineViews(
     }
 }
 
-/** The way to the pauses, and which one is on today. */
+/** The way to all routines and to the pauses, and which pause is on today. */
 @Composable
 private fun PauseBar(
     active: RoutinePause?,
     onPauses: () -> Unit,
+    onAll: () -> Unit,
 ) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(
@@ -144,6 +146,7 @@ private fun PauseBar(
             Modifier.weight(1f),
             style = MaterialTheme.typography.bodyMedium,
         )
+        TextButton(onClick = onAll) { Text(stringResource(R.string.routines_all)) }
         TextButton(onClick = onPauses) { Text(stringResource(R.string.routines_pauses)) }
     }
 }

@@ -134,4 +134,7 @@
     <string name="routines_calendar_title_hint">Empty for the name, or e.g. “Appointment” to keep the name out of the calendar</string>
     <string name="routines_calendar_refused">Without access to calendars Kladde can\'t add it.</string>
     <string name="routines_calendar_allow">Allow access</string>
+    <string name="routines_all">All routines</string>
+    <string name="routines_all_reminder">Reminder</string>
+    <string name="routines_all_calendar">Calendar</string>
 </resources>

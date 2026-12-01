@@ -134,4 +134,7 @@
     <string name="routines_calendar_title_hint">Leer für den Namen, oder z. B. „Termin“, damit der Name nicht im Kalender steht</string>
     <string name="routines_calendar_refused">Ohne Zugriff auf Kalender kann Kladde ihn nicht eintragen.</string>
     <string name="routines_calendar_allow">Zugriff erlauben</string>
+    <string name="routines_all">Alle Routinen</string>
+    <string name="routines_all_reminder">Erinnerung</string>
+    <string name="routines_all_calendar">Kalender</string>
 </resources>
