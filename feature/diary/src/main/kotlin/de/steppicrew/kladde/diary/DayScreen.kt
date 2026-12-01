@@ -30,6 +30,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import de.steppicrew.kladde.data.TrackerRepository
 import de.steppicrew.kladde.model.DataPoint
 import de.steppicrew.kladde.model.Ids
 import de.steppicrew.kladde.model.RATING_MAX
@@ -37,6 +38,8 @@ import de.steppicrew.kladde.model.RATING_MIN
 import de.steppicrew.kladde.model.Tracker
 import de.steppicrew.kladde.model.TrackerRole
 import de.steppicrew.kladde.model.TrackerType
+import de.steppicrew.kladde.model.WEATHER_ROLES
+import de.steppicrew.kladde.model.WEATHER_SKIES
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -88,7 +91,16 @@ fun DayScreen(
     }
     val fields by stores.trackers.observeDayFields().collectAsStateWithLifecycle(emptyList())
     if (managing) {
-        FieldsScreen(fields.filter { it.role == null }, onSave = { tracker -> io { stores.trackers.save(tracker) } }) { managing = false }
+        val weatherNames = WEATHER_ROLES.associateWith { stringResource(weatherName(it)) }
+        FieldsScreen(
+            fields.filter { it.role != TrackerRole.DAY_RATING },
+            onSave = { tracker -> io { stores.trackers.save(tracker) } },
+            onAddWeather =
+                {
+                    io { stores.trackers.addWeather(weatherNames) }
+                    Unit
+                }.takeIf { fields.none { it.role in WEATHER_ROLES } },
+        ) { managing = false }
         return
     }
     DayContent(stores, date, today, fields, onPick = { day -> picked = day.takeIf { it != today }?.toString() }) { managing = true }
@@ -131,10 +143,15 @@ private fun DayContent(
             label = stringResource(R.string.diary_text),
             singleLine = false,
         ) { typed -> io { stores.diary.saveText(date, typed, Instant.now()) } }
-        for (field in fields.filter { it.role == null }) {
+        for (field in fields.filter { it.role != TrackerRole.DAY_RATING }) {
             DayField(field, byTracker[field.id], date.toString()) { set(field, it) }
         }
-        if (fields.none { it.role == null }) Text(stringResource(R.string.diary_no_fields), style = MaterialTheme.typography.bodyMedium)
+        if (fields.none {
+                it.role != TrackerRole.DAY_RATING
+            }
+        ) {
+            Text(stringResource(R.string.diary_no_fields), style = MaterialTheme.typography.bodyMedium)
+        }
         Completion(text?.isCompleted == true) { completed ->
             scope.launch(Dispatchers.IO) {
                 stores.diary.setCompleted(date, completed, Instant.now())
@@ -175,8 +192,38 @@ private fun dayPoint(
     value = (value as? FieldValue.Number)?.value,
     unit = tracker.unit.takeIf { tracker.type == TrackerType.NUMBER },
     note = (value as? FieldValue.Text)?.text,
+    subType = (value as? FieldValue.Choice)?.option,
     day = date,
 )
+
+/** The weather fields, named [names]: made where missing, asked again where the user had stopped them. */
+private fun TrackerRepository.addWeather(names: Map<TrackerRole, String>) {
+    for (role in WEATHER_ROLES) {
+        val sky = role == TrackerRole.WEATHER_SKY
+        val tracker =
+            ensureRole(role) {
+                Tracker(
+                    Ids.newId(),
+                    names.getValue(role),
+                    if (sky) TrackerType.CHOICE else TrackerType.NUMBER,
+                    CELSIUS.takeUnless { sky },
+                    Instant.now(),
+                    subTypes = if (sky) WEATHER_SKIES else emptyList(),
+                    onDayPage = true,
+                )
+            }
+        if (!tracker.onDayPage) save(tracker.copy(onDayPage = true))
+    }
+}
+
+private fun weatherName(role: TrackerRole) =
+    when (role) {
+        TrackerRole.WEATHER_LOW -> R.string.diary_weather_low
+        TrackerRole.WEATHER_HIGH -> R.string.diary_weather_high
+        else -> R.string.diary_weather_sky
+    }
+
+private const val CELSIUS = "°C"
 
 /** "<  Heute, 1. Dez. 2026  >": no step past today. */
 @Composable

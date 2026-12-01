@@ -42,7 +42,25 @@ data class Tracker(
 enum class TrackerRole {
     /** "Wie war dein Tag?", 1 to 5. */
     DAY_RATING,
+
+    /** The day's sky, a [TrackerType.CHOICE] of [WEATHER_SKIES] kept in [DataPoint.subType]. */
+    WEATHER_SKY,
+
+    /** The day's lowest temperature, a number with its unit. */
+    WEATHER_LOW,
+
+    /** The day's highest temperature, a number with its unit. */
+    WEATHER_HIGH,
 }
+
+/** The roles of the day's weather fields, in the order they are shown. */
+val WEATHER_ROLES = listOf(TrackerRole.WEATHER_SKY, TrackerRole.WEATHER_LOW, TrackerRole.WEATHER_HIGH)
+
+/**
+ * The kinds of sky, as stored: fixed codes, never shown or translated, so correlations and other
+ * apps (a weather app sending through ADX) can rely on them.
+ */
+val WEATHER_SKIES = listOf("sunny", "partly_cloudy", "cloudy", "fog", "rain", "snow", "storm")
 
 /** How a 1-to-5 rating looks on the day page. */
 enum class RatingStyle {

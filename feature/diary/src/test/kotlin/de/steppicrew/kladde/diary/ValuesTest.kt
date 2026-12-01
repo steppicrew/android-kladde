@@ -1,5 +1,6 @@
 package de.steppicrew.kladde.diary
 
+import de.steppicrew.kladde.model.WEATHER_SKIES
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -24,5 +25,12 @@ class ValuesTest {
     fun `the weather goes from worst to best`() {
         assertEquals(5, WEATHER.size)
         assertEquals("☀️", WEATHER.last())
+    }
+
+    @Test
+    fun `each kind of sky has a symbol, an unknown code shows as it is`() {
+        assertEquals(WEATHER_SKIES.size, SKY_SYMBOLS.size)
+        assertEquals("🌧️", skySymbol("rain"))
+        assertEquals("hail", skySymbol("hail"))
     }
 }

@@ -55,6 +55,7 @@ import de.steppicrew.kladde.model.DataPoint
 import de.steppicrew.kladde.model.RoutineCompletion
 import de.steppicrew.kladde.model.SubTypeLabel
 import de.steppicrew.kladde.model.Tracker
+import de.steppicrew.kladde.model.TrackerType
 import de.steppicrew.kladde.routines.Reminders
 import de.steppicrew.kladde.routines.RoutinesScreen
 import de.steppicrew.kladde.vault.AppVault
@@ -290,7 +291,7 @@ private fun RecentEntries(
                 val title =
                     if (point != null) {
                         val tracker = byId[point.trackerId]
-                        val sub = point.subType?.let { shown[point.trackerId to it] ?: it }
+                        val sub = point.subType?.takeIf { tracker?.type != TrackerType.CHOICE }?.let { shown[point.trackerId to it] ?: it }
                         val value = listOfNotNull(valueText(tracker, point).ifEmpty { null }, sub).joinToString(" ")
                         "${tracker?.name ?: "?"}: $value"
                     } else {

@@ -54,4 +54,19 @@
     <string name="diary_state_completed">abgeschlossen</string>
     <string name="diary_state_started">angefangen</string>
     <string name="diary_state_empty">noch nichts</string>
+    <string name="diary_weather_add">Wetter des Tages hinzufügen</string>
+    <string name="diary_weather_add_hint">Drei Felder: der Himmel, die tiefste und die höchste Temperatur, von Hand eingetragen.</string>
+    <string name="diary_weather_sky">Wetter</string>
+    <string name="diary_weather_low">Tiefsttemperatur</string>
+    <string name="diary_weather_high">Höchsttemperatur</string>
+    <string name="diary_type_sky">Himmel</string>
+    <string-array name="diary_sky">
+        <item>sonnig</item>
+        <item>heiter</item>
+        <item>bewölkt</item>
+        <item>Nebel</item>
+        <item>Regen</item>
+        <item>Schnee</item>
+        <item>Gewitter</item>
+    </string-array>
 </resources>

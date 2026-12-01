@@ -5,7 +5,9 @@ import androidx.compose.ui.res.stringResource
 import de.steppicrew.kladde.model.DataPoint
 import de.steppicrew.kladde.model.RatingStyle
 import de.steppicrew.kladde.model.Tracker
+import de.steppicrew.kladde.model.TrackerRole
 import de.steppicrew.kladde.model.TrackerType
+import de.steppicrew.kladde.model.WEATHER_SKIES
 
 /** A rating from 1 to 5 as weather, worst first: kept as the number, shown as the sky. */
 internal val WEATHER = listOf("⛈️", "🌧️", "☁️", "⛅", "☀️")
@@ -20,6 +22,12 @@ internal fun symbols(style: RatingStyle): List<String> =
         RatingStyle.WEATHER -> WEATHER
         RatingStyle.FACES -> FACES
     }
+
+/** The kinds of sky ([WEATHER_SKIES]) as shown, in the same order. */
+internal val SKY_SYMBOLS = listOf("☀️", "⛅", "☁️", "🌫️", "🌧️", "🌨️", "⛈️")
+
+/** How [code], one of [WEATHER_SKIES], looks; an unknown code (from a newer version) as it is. */
+internal fun skySymbol(code: String): String = SKY_SYMBOLS.getOrNull(WEATHER_SKIES.indexOf(code)) ?: code
 
 /** "2,5" or "2.5" as typed; null for anything that isn't a number. */
 internal fun parseNumber(text: String): Double? =
@@ -44,6 +52,7 @@ fun valueText(
                 ?: point.value?.let(::formatNumber).orEmpty()
         TrackerType.BOOLEAN -> stringResource(if (point.value == 1.0) R.string.diary_yes else R.string.diary_no)
         TrackerType.SHORT_TEXT -> point.note.orEmpty()
+        TrackerType.CHOICE -> point.subType?.let { if (tracker.role == TrackerRole.WEATHER_SKY) skySymbol(it) else it }.orEmpty()
         else -> listOfNotNull(point.value?.let(::formatNumber), point.unit).joinToString(" ")
     }
 
@@ -55,5 +64,10 @@ internal sealed interface FieldValue {
 
     data class Text(
         val text: String,
+    ) : FieldValue
+
+    /** One of a choice's options, kept as [DataPoint.subType]. */
+    data class Choice(
+        val option: String,
     ) : FieldValue
 }

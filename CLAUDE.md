@@ -315,6 +315,15 @@ Locked vault + notification actions:
    shortcut, `DayShortcut`). A routine can be linked to the day page (`Routine.dayPageOffset`:
    this day or the day before, DB 19): its notification opens that day's page, and completing the
    page ticks it off (`answeredByDayPage`), so its reminder stays away once the day is done.
+   **Weather of the day, by hand** (decided 2026-12-01): "Wetter des Tages hinzufügen" under
+   "Felder verwalten" adds three fields with fixed roles (`WEATHER_ROLES`): the sky
+   (`WEATHER_SKY`, a `CHOICE` whose stored codes are `WEATHER_SKIES`: sunny, partly_cloudy,
+   cloudy, fog, rain, snow, storm; kept in `DataPoint.subType`, shown as emoji) and the lowest /
+   highest temperature (`WEATHER_LOW`/`HIGH`, numbers in °C). Kladde itself stays without internet.
+   **Later (owner's wish): a small separate weather app** that fetches the day's weather (e.g.
+   Open-Meteo, CC BY 4.0) and sends it to Kladde through ADX, mapped onto these three trackers by
+   their roles and sky codes. Kladde keeps no `INTERNET` permission; that app carries the
+   location/network part and its own privacy policy.
 3. **Health Connect** (opt-in): sleep duration and a sleep quality rating (1–5) derived from the
    deep-sleep share, for the day you wake up; the source is kept and shown (by hand, an app via
    ADX, Health Connect with the writing app, or a Health Connect value changed by hand). Needs the

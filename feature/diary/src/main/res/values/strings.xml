@@ -54,4 +54,19 @@
     <string name="diary_state_completed">completed</string>
     <string name="diary_state_started">started</string>
     <string name="diary_state_empty">nothing yet</string>
+    <string name="diary_weather_add">Add the day\'s weather</string>
+    <string name="diary_weather_add_hint">Three fields: the sky, the lowest and the highest temperature, entered by hand.</string>
+    <string name="diary_weather_sky">Weather</string>
+    <string name="diary_weather_low">Lowest temperature</string>
+    <string name="diary_weather_high">Highest temperature</string>
+    <string name="diary_type_sky">Sky</string>
+    <string-array name="diary_sky">
+        <item>sunny</item>
+        <item>partly cloudy</item>
+        <item>cloudy</item>
+        <item>fog</item>
+        <item>rain</item>
+        <item>snow</item>
+        <item>thunderstorm</item>
+    </string-array>
 </resources>

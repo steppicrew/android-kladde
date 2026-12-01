@@ -44,6 +44,8 @@ import java.time.Instant
 internal fun FieldsScreen(
     fields: List<Tracker>,
     onSave: (Tracker) -> Unit,
+    /** Adds the day's weather fields; null while they are on the page. */
+    onAddWeather: (() -> Unit)?,
     onBack: () -> Unit,
 ) {
     // Null: the list; "" a new field; else the id of the field being changed.
@@ -70,6 +72,10 @@ internal fun FieldsScreen(
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Button(onClick = { editing = "" }) { Text(stringResource(R.string.diary_field_add)) }
             OutlinedButton(onClick = onBack) { Text(stringResource(R.string.diary_back)) }
+        }
+        if (onAddWeather != null) {
+            TextButton(onClick = onAddWeather) { Text(stringResource(R.string.diary_weather_add)) }
+            Text(stringResource(R.string.diary_weather_add_hint), style = MaterialTheme.typography.bodySmall)
         }
     }
 }
@@ -146,6 +152,7 @@ private fun typeName(type: TrackerType): String =
             TrackerType.SCALE -> R.string.diary_type_rating
             TrackerType.BOOLEAN -> R.string.diary_type_yes_no
             TrackerType.SHORT_TEXT -> R.string.diary_type_text
+            TrackerType.CHOICE -> R.string.diary_type_sky
             else -> R.string.diary_type_number
         },
     )

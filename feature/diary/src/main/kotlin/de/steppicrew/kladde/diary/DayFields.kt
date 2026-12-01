@@ -2,6 +2,8 @@ package de.steppicrew.kladde.diary
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
@@ -26,6 +28,7 @@ import de.steppicrew.kladde.model.DataPoint
 import de.steppicrew.kladde.model.RatingStyle
 import de.steppicrew.kladde.model.Tracker
 import de.steppicrew.kladde.model.TrackerType
+import de.steppicrew.kladde.model.WEATHER_SKIES
 import kotlinx.coroutines.delay
 
 /** One field of the day page, by its type; [onChange] gets null when the value is taken away. */
@@ -45,6 +48,7 @@ internal fun DayField(
                     tracker.ratingStyle,
                     point?.value?.toInt(),
                 ) { onChange(it?.let { FieldValue.Number(it.toDouble()) }) }
+            TrackerType.CHOICE -> Sky(point?.subType) { onChange(it?.let(FieldValue::Choice)) }
             TrackerType.BOOLEAN -> YesNo(point?.value?.let { it == 1.0 }) { onChange(it?.let { FieldValue.Number(if (it) 1.0 else 0.0) }) }
             TrackerType.SHORT_TEXT ->
                 TypedField("$dayKey/${tracker.id}", point?.note.orEmpty(), KeyboardType.Text, null) { text ->
@@ -85,6 +89,26 @@ internal fun Rating(
                 selected = rating == value,
                 onClick = { onChange(if (rating == value) null else value) },
                 label = { Text(sky, style = MaterialTheme.typography.headlineSmall) },
+                modifier = Modifier.semantics { contentDescription = names[i] },
+            )
+        }
+    }
+}
+
+/** The kinds of sky; tapping the chosen one again takes it away. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Sky(
+    code: String?,
+    onChange: (String?) -> Unit,
+) {
+    val names = stringArrayResource(R.array.diary_sky)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        WEATHER_SKIES.forEachIndexed { i, sky ->
+            FilterChip(
+                selected = code == sky,
+                onClick = { onChange(if (code == sky) null else sky) },
+                label = { Text(SKY_SYMBOLS[i], style = MaterialTheme.typography.headlineSmall) },
                 modifier = Modifier.semantics { contentDescription = names[i] },
             )
         }
