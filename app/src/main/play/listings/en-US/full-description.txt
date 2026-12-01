@@ -1,6 +1,16 @@
-Kladde is a private notebook for your everyday life: recurring tasks and events that remind you, and entries that you tick off or receive from other apps. Everything stays on your phone.
+Kladde is a private notebook for your everyday life: a day page for how your day went, routines that remind you, and entries from other apps. Everything stays on your phone, encrypted.
 
-Kladde is young. This version does routines and entries; a diary, your own trackers with charts, export and encrypted sync are planned.
+Kladde is young. Your own trackers with charts, correlations, export and encrypted sync between devices are planned.
+
+DAY PAGE
+• "How was your day?" as a rating, plus your own words
+• Your own fields: ratings, numbers with a unit, yes/no or text – e.g. "late meal", "coffee: 3 cups"
+• Ratings as numbers, weather, faces or how rested you feel
+• The day's weather, entered by hand: sky, lowest and highest temperature
+• Sleep: enter it yourself, or take it from Health Connect if you allow it – duration and a quality rating from your deep sleep, with the app it came from
+• A strip of the last four weeks shows which days are done, started or still empty
+• "Complete the day", even with fields left empty
+• "Log the day" right from the app icon
 
 ROUTINES
 • Daily, on chosen weekdays, every few days, monthly ("1st and 3rd Monday", "last day of the month") or yearly ("1–12 December")
@@ -10,19 +20,21 @@ ROUTINES
 • Pauses and vacations for all routines or only some, also for groups such as "Work"
 • Change a schedule from a date on, without rewriting the past
 • Time zones: "6 pm wherever I am" or a fixed "6 pm Berlin" while travelling
-• Views: list, week or month, and jump to any date
+• Views: list, week or month, and a list of all routines
+• Optionally in a calendar of Kladde's own on your phone
 
 REMINDERS
 • At the time or 5 to 60 minutes before, to the minute if you allow it
 • "Done", "Skip" and "In 10 min" right in the notification
+• A daily reminder for your day page that stays away once the day is completed
 • Your own reminder sound
 
 ENTRIES
-• Everything you ticked off, with its time
+• Everything you ticked off or noted, with its time
 • Values from other apps, e.g. drinks from "Steppi's Beer Counter" – only from apps you allow one by one, and they can only write, never read
 
 PRIVATE
 • Kladde has no internet permission: your data can't leave your phone
-• No ads, no analytics, no crash reporting, no account
-• No Android cloud backup
+• Its database is encrypted, unlocked by a key in your phone's secure hardware, your passphrase or your recovery key
+• No ads, no analytics, no crash reporting, no account, no cloud backup
 • Privacy policy: https://steppicrew.github.io/android-kladde/

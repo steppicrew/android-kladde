@@ -1,6 +1,16 @@
-Kladde ist ein privates Notizbuch für deinen Alltag: wiederkehrende Aufgaben und Termine, die dich erinnern, und Einträge, die du abhakst oder aus anderen Apps bekommst. Alles bleibt auf deinem Handy.
+Kladde ist ein privates Notizbuch für deinen Alltag: eine Tagesseite für deinen Tag, Routinen, die dich erinnern, und Einträge aus anderen Apps. Alles bleibt auf deinem Handy, verschlüsselt.
 
-Kladde ist noch jung. Diese Version kann Routinen und Einträge; Tagebuch, eigene Werte mit Diagrammen, Export und verschlüsselte Synchronisierung sind geplant.
+Kladde ist noch jung. Eigene Werte mit Diagrammen, Zusammenhänge, Export und verschlüsselte Synchronisierung zwischen Geräten sind geplant.
+
+TAGESSEITE
+• „Wie war dein Tag?“ als Bewertung, dazu deine eigenen Worte
+• Eigene Felder: Bewertung, Zahl mit Einheit, Ja/Nein oder Text – etwa „spätes Essen“, „Kaffee: 3 Tassen“
+• Bewertungen als Zahlen, Wetter, Gesichter oder wie ausgeschlafen du bist
+• Das Wetter des Tages, von Hand: Himmel, Tiefst- und Höchsttemperatur
+• Schlaf: selbst eintragen oder aus Health Connect übernehmen, wenn du es erlaubst – Dauer und eine Bewertung aus dem Tiefschlaf, mit der App, von der er kommt
+• Ein Streifen der letzten vier Wochen zeigt, welche Tage abgeschlossen, angefangen oder noch leer sind
+• „Tag abschließen“, auch mit leeren Feldern
+• „Tag erfassen“ direkt am App-Symbol
 
 ROUTINEN
 • Täglich, an bestimmten Wochentagen, alle paar Tage, monatlich („1. und 3. Montag“, „am Monatsletzten“) oder jährlich („1.–12. Dezember“)
@@ -10,19 +20,21 @@ ROUTINEN
 • Pausen und Urlaub für alle Routinen oder nur einige, auch für Gruppen wie „Arbeit“
 • Zeitplan ändern ab einem Datum, ohne dass die Vergangenheit sich ändert
 • Zeitzonen: „18 Uhr, wo immer ich bin“ oder fest „18 Uhr Berlin“ auf Reisen
-• Ansichten: Liste, Woche oder Monat, mit Sprung zu jedem Datum
+• Ansichten: Liste, Woche oder Monat, und eine Liste aller Routinen
+• Auf Wunsch in einem eigenen Kladde-Kalender auf deinem Handy
 
 ERINNERUNGEN
-• Zur Uhrzeit oder 5 bis 60 Minuten vorher, auf Wunsch minutengenau
+• Zur Uhrzeit oder 5 bis 60 Minuten vorher, auf die Minute, wenn du es erlaubst
 • „Erledigt“, „Auslassen“ und „In 10 Min.“ direkt in der Benachrichtigung
-• Eigener Ton für Erinnerungen
+• Eine tägliche Erinnerung an die Tagesseite, die ausbleibt, wenn der Tag abgeschlossen ist
+• Dein eigener Erinnerungston
 
 EINTRÄGE
-• Alles, was du erledigt hast, mit Uhrzeit
-• Werte aus anderen Apps, z. B. Getränke aus „Steppi's Beer Counter“ – nur von Apps, die du einzeln erlaubst, und diese können nur schreiben, nie lesen
+• Alles, was du abgehakt oder notiert hast, mit Uhrzeit
+• Werte aus anderen Apps, etwa Getränke aus „Steppi's Beer Counter“ – nur von Apps, die du einzeln erlaubst, und die nur schreiben, nie lesen können
 
 PRIVAT
-• Kladde hat keine Internet-Berechtigung: Deine Daten können das Handy gar nicht verlassen
-• Keine Werbung, keine Analyse, keine Absturzberichte, kein Konto
-• Keine Cloud-Sicherung durch Android
+• Kladde hat keine Internet-Berechtigung: Deine Daten können dein Handy nicht verlassen
+• Die Datenbank ist verschlüsselt und lässt sich nur mit einem Schlüssel aus der sicheren Hardware deines Handys, deiner Passphrase oder deinem Wiederherstellungsschlüssel öffnen
+• Keine Werbung, keine Analyse, keine Absturzberichte, kein Konto, keine Cloud-Sicherung
 • Datenschutzerklärung: https://steppicrew.github.io/android-kladde/
