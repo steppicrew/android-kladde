@@ -1,6 +1,7 @@
 package de.steppicrew.kladde.model
 
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 
 /** Where a data point came from when another app logged it. */
@@ -32,6 +33,9 @@ data class DataPoint(
     val end: Instant? = null,
     val unit: String? = null,
     val subType: String? = null,
+    /** The text of a [TrackerType.SHORT_TEXT] value, or a note on any other. */
     val note: String? = null,
     val source: ExternalSource? = null,
+    /** For a value of a whole day (the day page): that day, which [at] (when it was set) may not be. */
+    val day: LocalDate? = null,
 )

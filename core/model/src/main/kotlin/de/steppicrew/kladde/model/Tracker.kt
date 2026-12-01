@@ -27,10 +27,27 @@ data class Tracker(
     val scaleMax: Long? = null,
     /** Set when another app proposed this tracker and the user created it from that proposal. */
     val source: TrackerSource? = null,
+    /** Asked on the day page, one value per day ([DataPoint.day]). */
+    val onDayPage: Boolean = false,
+    /** What Kladde itself uses the tracker for; null for the user's own. */
+    val role: TrackerRole? = null,
 ) {
     /** This tracker with [subType] added at the end, or unchanged when it is null or known. */
     fun withSubType(subType: String?): Tracker = if (subType == null || subType in subTypes) this else copy(subTypes = subTypes + subType)
 }
+
+/** Trackers Kladde looks for by what they mean, not by name, which the user may change. */
+enum class TrackerRole {
+    /** "Wie war dein Tag?", 1 to 5. */
+    DAY_RATING,
+}
+
+/** What the user can pick for a field of their own on the day page. */
+val DAY_FIELD_TYPES = listOf(TrackerType.SCALE, TrackerType.NUMBER, TrackerType.BOOLEAN, TrackerType.SHORT_TEXT)
+
+/** The range of a rating on the day page. */
+const val RATING_MIN = 1L
+const val RATING_MAX = 5L
 
 /** The app and stream a tracker was created for. */
 data class TrackerSource(

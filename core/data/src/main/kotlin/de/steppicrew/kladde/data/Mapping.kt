@@ -1,14 +1,17 @@
 package de.steppicrew.kladde.data
 
 import de.steppicrew.kladde.model.DataPoint
+import de.steppicrew.kladde.model.DiaryDay
 import de.steppicrew.kladde.model.ExternalSource
 import de.steppicrew.kladde.model.SubTypeLabel
 import de.steppicrew.kladde.model.SubTypeLabelStatus
 import de.steppicrew.kladde.model.Tracker
+import de.steppicrew.kladde.model.TrackerRole
 import de.steppicrew.kladde.model.TrackerSource
 import de.steppicrew.kladde.model.TrackerType
 import org.json.JSONObject
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 
 internal fun TrackerEntity.toModel() =
@@ -22,6 +25,8 @@ internal fun TrackerEntity.toModel() =
         scaleMin = scaleMin,
         scaleMax = scaleMax,
         source = if (sourcePackage != null && sourceStream != null) TrackerSource(sourcePackage, sourceStream) else null,
+        onDayPage = onDayPage,
+        role = role?.let { name -> TrackerRole.entries.firstOrNull { it.name == name } },
     )
 
 internal fun Tracker.toEntity() =
@@ -36,6 +41,8 @@ internal fun Tracker.toEntity() =
         scaleMax = scaleMax,
         sourcePackage = source?.packageName,
         sourceStream = source?.stream,
+        onDayPage = onDayPage,
+        role = role?.name,
     )
 
 internal fun DataPointEntity.toModel() =
@@ -55,6 +62,7 @@ internal fun DataPointEntity.toModel() =
             sourceId?.let {
                 ExternalSource(checkNotNull(sourcePackage), checkNotNull(sourceStream), it, checkNotNull(sourceRev), sourceRaw)
             },
+        day = day?.let(LocalDate::parse),
     )
 
 internal fun DataPoint.toEntity(deleted: Boolean = false) =
@@ -75,7 +83,12 @@ internal fun DataPoint.toEntity(deleted: Boolean = false) =
         sourceRev = source?.rev,
         sourceRaw = source?.raw,
         deleted = deleted,
+        day = day?.toString(),
     )
+
+internal fun DiaryDayEntity.toModel() = DiaryDay(LocalDate.parse(date), text, Instant.ofEpochMilli(updatedAt))
+
+internal fun DiaryDay.toEntity() = DiaryDayEntity(date.toString(), text, updatedAt.toEpochMilli())
 
 internal fun SubTypeLabelEntity.toModel(): SubTypeLabel =
     SubTypeLabel(

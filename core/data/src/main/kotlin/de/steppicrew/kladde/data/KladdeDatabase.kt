@@ -23,14 +23,16 @@ import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
         RoutineExtraEntity::class,
         ScheduleVersionEntity::class,
         RoutineGroupEntity::class,
+        DiaryDayEntity::class,
     ],
-    version = 17,
+    version = 18,
     // Each step only adds: 2 sub_type_labels, 3 columns to it, 4 the routine tables, 5 block_rules,
     // 6 occurrence_overrides, 7 routine_pauses, 8 routine_extras, 9 routine_schedule_versions,
     // 10 routines.ignores_pauses, 11 occurrence_overrides.new_time and routine_completions.done_at,
     // 12 routines.time_zone, 13 routine_groups, 14 routine_pauses.groups.
     // 15 changes no table but turns the schedules around ([MIGRATION_14_15]); 16 adds routines.remind_before,
-    // 17 routines.in_calendar and calendar_title.
+    // 17 routines.in_calendar and calendar_title, 18 the day page (trackers.on_day_page and role,
+    // data_points.day, diary_days).
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
         AutoMigration(from = 2, to = 3),
@@ -47,8 +49,10 @@ import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
         AutoMigration(from = 13, to = 14),
         AutoMigration(from = 15, to = 16),
         AutoMigration(from = 16, to = 17),
+        AutoMigration(from = 17, to = 18),
     ],
 )
+@Suppress("TooManyFunctions") // Room wants one accessor per DAO.
 abstract class KladdeDatabase : RoomDatabase() {
     internal abstract fun trackers(): TrackerDao
 
@@ -69,6 +73,8 @@ abstract class KladdeDatabase : RoomDatabase() {
     internal abstract fun scheduleVersions(): ScheduleVersionDao
 
     internal abstract fun groups(): RoutineGroupDao
+
+    internal abstract fun diary(): DiaryDao
 
     companion object {
         const val NAME = "kladde.db"

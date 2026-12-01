@@ -25,6 +25,28 @@ internal interface TrackerDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun save(tracker: TrackerEntity)
+
+    /** The day page's fields: the day's rating first, then the user's own as they were added. */
+    @Query("SELECT * FROM trackers WHERE on_day_page = 1 ORDER BY role IS NULL, created_at")
+    fun observeDayFields(): Flow<List<TrackerEntity>>
+
+    @Query("SELECT * FROM trackers WHERE role = :role LIMIT 1")
+    fun findByRole(role: String): TrackerEntity?
+}
+
+@Dao
+internal interface DiaryDao {
+    @Query("SELECT * FROM diary_days WHERE date = :date")
+    fun observe(date: String): Flow<DiaryDayEntity?>
+
+    @Query("SELECT * FROM diary_days ORDER BY date DESC LIMIT :limit")
+    fun observeRecent(limit: Int): Flow<List<DiaryDayEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    fun save(day: DiaryDayEntity)
+
+    @Query("DELETE FROM diary_days WHERE date = :date")
+    fun delete(date: String)
 }
 
 @Dao
@@ -69,6 +91,18 @@ internal interface DataPointDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun save(point: DataPointEntity)
+
+    @Query("SELECT * FROM data_points WHERE day = :day AND deleted = 0")
+    fun observeDay(day: String): Flow<List<DataPointEntity>>
+
+    @Query("SELECT * FROM data_points WHERE tracker_id = :trackerId AND day = :day")
+    fun findDay(
+        trackerId: String,
+        day: String,
+    ): DataPointEntity?
+
+    @Query("DELETE FROM data_points WHERE id = :id")
+    fun delete(id: String)
 }
 
 @Dao

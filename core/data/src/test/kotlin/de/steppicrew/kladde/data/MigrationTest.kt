@@ -286,6 +286,28 @@ class MigrationTest {
         }
     }
 
+    @Test
+    fun `17 to 18 keeps trackers and entries, none on the day page`() {
+        helper.createDatabase(DB, 17).use { db ->
+            db.execSQL(
+                "INSERT INTO trackers (id, name, type, unit, created_at, sub_types, scale_min, scale_max, source_package, source_stream) " +
+                    "VALUES ('t1', 'Beer', 'COUNTER', 'count', 0, '', NULL, NULL, NULL, NULL)",
+            )
+            db.execSQL(
+                "INSERT INTO data_points (id, tracker_id, at, zone, value, high, end, unit, sub_type, note, " +
+                    "source_package, source_stream, " +
+                    "source_id, source_rev, source_raw, deleted) VALUES ('p1', 't1', 0, 'UTC', 1.0, NULL, NULL, 'count', NULL, NULL, " +
+                    "NULL, NULL, NULL, NULL, NULL, 0)",
+            )
+        }
+
+        helper.runMigrationsAndValidate(DB, 18, true).use { db ->
+            assertEquals(listOf("Beer|0|null"), db.rows("SELECT name, on_day_page, role FROM trackers"))
+            assertEquals(listOf("p1|null"), db.rows("SELECT id, day FROM data_points"))
+            assertEquals(listOf("0"), db.rows("SELECT COUNT(*) FROM diary_days"))
+        }
+    }
+
     private fun androidx.sqlite.db.SupportSQLiteDatabase.rows(sql: String): List<String> =
         query(sql).use { cursor ->
             generateSequence {

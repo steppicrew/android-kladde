@@ -21,6 +21,9 @@ internal data class TrackerEntity(
     @ColumnInfo(name = "scale_max") val scaleMax: Long?,
     @ColumnInfo(name = "source_package") val sourcePackage: String?,
     @ColumnInfo(name = "source_stream") val sourceStream: String?,
+    @ColumnInfo(name = "on_day_page", defaultValue = "0") val onDayPage: Boolean = false,
+    /** A [de.steppicrew.kladde.model.TrackerRole] name, or null for the user's own. */
+    val role: String? = null,
 )
 
 /**
@@ -32,6 +35,8 @@ internal data class TrackerEntity(
     indices = [
         Index("tracker_id", "at"),
         Index("source_package", "source_stream", "source_id", unique = true),
+        // One value per tracker and day on the day page; points of a moment have no day.
+        Index("tracker_id", "day", unique = true),
     ],
 )
 internal data class DataPointEntity(
@@ -51,6 +56,16 @@ internal data class DataPointEntity(
     @ColumnInfo(name = "source_rev") val sourceRev: Long?,
     @ColumnInfo(name = "source_raw") val sourceRaw: String?,
     val deleted: Boolean,
+    /** ISO date, yyyy-MM-dd, for a value of a whole day. */
+    val day: String? = null,
+)
+
+/** The day page's text; date is ISO yyyy-MM-dd. */
+@Entity(tableName = "diary_days")
+internal data class DiaryDayEntity(
+    @PrimaryKey val date: String,
+    val text: String,
+    @ColumnInfo(name = "updated_at") val updatedAt: Long,
 )
 
 /** What the user made of one sub type of a tracker; see docs/decisions/0002. */

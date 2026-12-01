@@ -2,6 +2,7 @@ package de.steppicrew.kladde.data
 
 import de.steppicrew.kladde.model.BlockRule
 import de.steppicrew.kladde.model.DataPoint
+import de.steppicrew.kladde.model.DiaryDay
 import de.steppicrew.kladde.model.ExternalSource
 import de.steppicrew.kladde.model.OccurrenceOverride
 import de.steppicrew.kladde.model.Routine
@@ -11,6 +12,7 @@ import de.steppicrew.kladde.model.RoutinePause
 import de.steppicrew.kladde.model.SubTypeLabel
 import de.steppicrew.kladde.model.SubTypeLabelStatus
 import de.steppicrew.kladde.model.Tracker
+import de.steppicrew.kladde.model.TrackerRole
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
@@ -33,12 +35,58 @@ class TrackerRepository(
     ): Tracker? = db.trackers().findBySource(packageName, stream)?.toModel()
 
     fun save(tracker: Tracker) = db.trackers().save(tracker.toEntity())
+
+    fun observeDayFields(): Flow<List<Tracker>> = db.trackers().observeDayFields().map { list -> list.map { it.toModel() } }
+
+    /** The tracker with [role], made from [create] the first time it is asked for. */
+    fun ensureRole(
+        role: TrackerRole,
+        create: () -> Tracker,
+    ): Tracker =
+        db.runInTransaction<Tracker> {
+            db.trackers().findByRole(role.name)?.toModel() ?: create().copy(role = role).also { save(it) }
+        }
+}
+
+class DiaryRepository(
+    private val db: KladdeDatabase,
+) {
+    fun observe(date: LocalDate): Flow<DiaryDay?> = db.diary().observe(date.toString()).map { it?.toModel() }
+
+    fun observeRecent(limit: Int): Flow<List<DiaryDay>> = db.diary().observeRecent(limit).map { list -> list.map { it.toModel() } }
+
+    /** Saves the day's text; a blank one removes it. */
+    fun save(day: DiaryDay) {
+        if (day.text.isBlank()) db.diary().delete(day.date.toString()) else db.diary().save(day.toEntity())
+    }
 }
 
 class DataPointRepository(
     private val db: KladdeDatabase,
 ) {
     fun observeRecent(limit: Int): Flow<List<DataPoint>> = db.dataPoints().observeRecent(limit).map { list -> list.map { it.toModel() } }
+
+    /** The day page's values of [day]. */
+    fun observeDay(day: LocalDate): Flow<List<DataPoint>> =
+        db.dataPoints().observeDay(day.toString()).map { list -> list.map { it.toModel() } }
+
+    /**
+     * Sets the value of [point]'s tracker on its [DataPoint.day], in place of the one there was
+     * (which keeps its id); [clear] removes it.
+     */
+    fun setDayValue(
+        point: DataPoint,
+        clear: Boolean = false,
+    ) {
+        val day = requireNotNull(point.day) { "not a day value" }.toString()
+        db.runInTransaction {
+            val existing = db.dataPoints().findDay(point.trackerId, day)
+            when {
+                clear -> existing?.let { db.dataPoints().delete(it.id) }
+                else -> db.dataPoints().save(point.copy(id = existing?.id ?: point.id).toEntity())
+            }
+        }
+    }
 
     /** The rev stored for another app's entry, including a tombstone's, or null if it was never seen. */
     fun externalRev(
