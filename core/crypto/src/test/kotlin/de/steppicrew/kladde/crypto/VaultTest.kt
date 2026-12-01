@@ -112,6 +112,17 @@ class VaultTest {
     }
 
     @Test
+    fun `a new recovery key replaces the old one, the passphrase and vault key stay`() {
+        val (changed, recoveryKey) = vault.newRecoveryKey(fresh.header, fresh.key)
+
+        assertEquals(Unlock.Failed(UnlockFailure.WRONG_RECOVERY_KEY), vault.recover(changed, fresh.recoveryKey))
+        assertArrayEquals(fresh.key.export(), vault.recover(changed, recoveryKey).key())
+        assertArrayEquals(fresh.key.export(), vault.unlock(changed, passphrase).key())
+        assertEquals(2, changed.slots.size)
+        assertFalse(recoveryKey == fresh.recoveryKey)
+    }
+
+    @Test
     fun `records sealed to the vault's public key open with its key pair`() {
         val keys = vault.boxKeys(fresh.header, fresh.key)!!
         val sealed = sodium.seal("Erledigt".toByteArray(), fresh.header.boxPublicKey.unbase64()!!)

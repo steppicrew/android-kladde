@@ -127,7 +127,7 @@ class Vault(
             slot == null -> Unlock.Failed(UnlockFailure.NO_SUCH_SLOT)
             recovery == null -> Unlock.Failed(UnlockFailure.MISTYPED_RECOVERY_KEY)
             else -> {
-                val kek = recoveryKek(recovery)
+                val kek = RecoveryKey.kek(recovery, sodium)
                 sodium.wipe(recovery)
                 open(slot.wrapped, ad(RECOVERY, header.vaultId), kek, UnlockFailure.WRONG_RECOVERY_KEY)
             }
@@ -143,6 +143,23 @@ class Vault(
         require(passphrase.size >= MIN_PASSPHRASE) { "passphrase too short" }
         val others = header.slots.filterNot { it is PassphraseSlot }
         return header.copy(slots = listOf(passphraseSlot(passphrase, key, header.vaultId)) + others)
+    }
+
+    /**
+     * The header with a new recovery slot, and the new recovery key text to show the user once; the
+     * old recovery key no longer opens the vault. The vault key, and so all data, stays as it is.
+     */
+    fun newRecoveryKey(
+        header: VaultHeader,
+        key: VaultKey,
+    ): Pair<VaultHeader, String> {
+        val recovery = sodium.random(Sodium.KEY_BYTES)
+        try {
+            val others = header.slots.filterNot { it is RecoverySlot }
+            return header.copy(slots = others + recoverySlot(recovery, key, header.vaultId)) to RecoveryKey.format(recovery, sodium)
+        } finally {
+            sodium.wipe(recovery)
+        }
     }
 
     /** The vault's X25519 key pair, for opening records sealed to it while it was locked. */
@@ -176,7 +193,7 @@ class Vault(
         key: VaultKey,
         vaultId: String,
     ): RecoverySlot {
-        val kek = recoveryKek(recovery)
+        val kek = RecoveryKey.kek(recovery, sodium)
         val vk = key.export()
         val wrapped = sodium.encrypt(vk, ad(RECOVERY, vaultId), kek)
         sodium.wipe(vk)
@@ -196,8 +213,6 @@ class Vault(
         return kek
     }
 
-    private fun recoveryKek(recovery: ByteArray) = sodium.kdf(Sodium.KEY_BYTES, RECOVERY_KEK_ID, RECOVERY_KEK_CONTEXT, recovery)
-
     private fun open(
         wrapped: Encrypted,
         ad: ByteArray,
@@ -216,8 +231,6 @@ class Vault(
         private const val PASSPHRASE = "slot/passphrase"
         private const val RECOVERY = "slot/recovery"
         private const val BOX_SK = "boxsk"
-        private const val RECOVERY_KEK_ID = 1L
-        private const val RECOVERY_KEK_CONTEXT = "KLrecov1"
 
         /** Binds a ciphertext to its purpose, vault and format (docs/crypto.md, "Associated data"). */
         fun ad(

@@ -61,3 +61,13 @@ pending records, a small reminder store outside the database).
 - Play Console "App access" switches to **Ja** in that release, with reviewer instructions: no
   account; create a vault with any passphrase; fingerprint optional.
 - Before the first install that migrates, copy the owner's database off the phone.
+
+## Addendum 2026-12-01: a new recovery key, copied to the clipboard
+
+The owner tapped past the one-time recovery key screen before saving the key and wants to keep it
+in a password manager. So, with the passphrase typed first, Kladde can make a new recovery key
+(`Vault.newRecoveryKey`: a new recovery slot of the same construction replaces the old one; no
+format change), and the key screen has a copy button. The copy is marked sensitive (no clipboard
+preview, Android 13+) and Kladde clears the clipboard when the screen is left, if it still holds
+the key. Requiring the passphrase matters once sync exists: a recovery key opens the synced vault
+anywhere, so someone holding the unlocked phone must not be able to make one.

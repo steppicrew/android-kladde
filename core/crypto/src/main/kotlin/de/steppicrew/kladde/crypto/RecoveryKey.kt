@@ -11,6 +11,15 @@ object RecoveryKey {
     private const val MASK = 0x1f
     private const val BYTE_MASK = 0xff
     private const val KEY_CHARS = 52
+    private const val KEK_ID = 1L
+    private const val KEK_CONTEXT = "KLrecov1"
+
+    /** KEK_rec: the key that wraps VK in the recovery slot (docs/crypto.md). */
+    internal fun kek(
+        recovery: ByteArray,
+        sodium: Sodium,
+    ): ByteArray = sodium.kdf(Sodium.KEY_BYTES, KEK_ID, KEK_CONTEXT, recovery)
+
     private const val CHECK_CHARS = 4
     private const val GROUP = 4
 

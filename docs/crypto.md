@@ -105,7 +105,9 @@ Records (pending completions, sync ops) use the same scheme with their type and 
   recovery key and makes a new device slot; after the recovery key it asks for a new passphrase.
   Biometrics are never the only way in.
 
-Changing the passphrase rewraps VK into a new passphrase slot; VK itself never changes in
+Changing the passphrase rewraps VK into a new passphrase slot; a new recovery key (after typing
+the passphrase, e.g. when the old one was lost or seen by someone) is 32 new random bytes whose
+slot replaces the recovery slot, so the old recovery key stops working. VK itself never changes in
 format 1, so nothing else has to be re-encrypted. (Rotating VK after a compromise is a later
 format.)
 
