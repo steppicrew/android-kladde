@@ -15,6 +15,9 @@ import de.steppicrew.kladde.data.RoutineRepository
 import de.steppicrew.kladde.data.SubTypeLabelRepository
 import de.steppicrew.kladde.data.TrackerRepository
 import de.steppicrew.kladde.diary.DiaryStores
+import de.steppicrew.kladde.model.CompletionStatus
+import de.steppicrew.kladde.model.RoutineCompletion
+import de.steppicrew.kladde.model.answeredByDayPage
 import de.steppicrew.kladde.routines.CalendarMirror
 import de.steppicrew.kladde.routines.Reminders
 import de.steppicrew.kladde.routines.RoutinesHost
@@ -25,6 +28,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 
 /** Wires the app by hand until DI is set up. */
 class KladdeApp :
@@ -51,7 +57,26 @@ class KladdeApp :
     override val routinePauseRepository by lazy { RoutinePauseRepository(database) }
     override val routineExtraRepository by lazy { RoutineExtraRepository(database) }
     val routineHistoryRepository by lazy { RoutineHistoryRepository(database) }
-    val diaryStores by lazy { DiaryStores(trackerRepository, dataPointRepository, DiaryRepository(database)) }
+    val diaryStores by lazy {
+        DiaryStores(trackerRepository, dataPointRepository, DiaryRepository(database), onCompleted = ::answerDayPage)
+    }
+
+    /** Ticks off the routines linked to [day]'s page, so their reminders stay away. */
+    private suspend fun answerDayPage(day: LocalDate) {
+        val today = LocalDate.now()
+        for (occurrence in reminders.plan(today).answeredByDayPage(day, today)) {
+            routineRepository.complete(
+                RoutineCompletion(
+                    occurrence.routine.id,
+                    occurrence.originalDate,
+                    CompletionStatus.DONE,
+                    Instant.now(),
+                    ZoneId.systemDefault(),
+                ),
+            )
+        }
+    }
+
     override val reminders by lazy { Reminders(this, routineRepository, routinePauseRepository, routineExtraRepository) }
     override val calendarMirror by lazy { CalendarMirror(this, reminders) }
 
@@ -67,6 +92,7 @@ class KladdeApp :
                 KladdeAdxStore(vault, trackerRepository, dataPointRepository, subTypeLabelRepository, listener = labelNotifications)
             },
         )
+        DayShortcut.publish(this)
         // Locked only after a lost device slot: the alarms and calendar follow once the user unlocks.
         scope.launch {
             vault.state.first { it != AppVault.State.LOCKED }

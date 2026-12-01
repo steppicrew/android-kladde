@@ -3,11 +3,23 @@ package de.steppicrew.kladde.diary
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import de.steppicrew.kladde.model.DataPoint
+import de.steppicrew.kladde.model.RatingStyle
 import de.steppicrew.kladde.model.Tracker
 import de.steppicrew.kladde.model.TrackerType
 
 /** A rating from 1 to 5 as weather, worst first: kept as the number, shown as the sky. */
 internal val WEATHER = listOf("⛈️", "🌧️", "☁️", "⛅", "☀️")
+
+/** The same as faces, worst first. */
+internal val FACES = listOf("😫", "🙁", "😐", "🙂", "😄")
+
+/** What a rating of 1 to 5 looks like in [style], worst first. */
+internal fun symbols(style: RatingStyle): List<String> =
+    when (style) {
+        RatingStyle.NUMBERS -> (1..WEATHER.size).map { it.toString() }
+        RatingStyle.WEATHER -> WEATHER
+        RatingStyle.FACES -> FACES
+    }
 
 /** "2,5" or "2.5" as typed; null for anything that isn't a number. */
 internal fun parseNumber(text: String): Double? =
@@ -27,7 +39,9 @@ fun valueText(
     point: DataPoint,
 ): String =
     when (tracker?.type) {
-        TrackerType.SCALE -> point.value?.let { WEATHER.getOrNull(it.toInt() - 1) } ?: point.value?.let(::formatNumber).orEmpty()
+        TrackerType.SCALE ->
+            point.value?.let { symbols(tracker.ratingStyle).getOrNull(it.toInt() - 1) }
+                ?: point.value?.let(::formatNumber).orEmpty()
         TrackerType.BOOLEAN -> stringResource(if (point.value == 1.0) R.string.diary_yes else R.string.diary_no)
         TrackerType.SHORT_TEXT -> point.note.orEmpty()
         else -> listOfNotNull(point.value?.let(::formatNumber), point.unit).joinToString(" ")

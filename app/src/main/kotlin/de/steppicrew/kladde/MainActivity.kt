@@ -63,6 +63,7 @@ import de.steppicrew.kladde.vault.NewRecoveryKeyScreen
 import de.steppicrew.kladde.vault.SetupScreen
 import de.steppicrew.kladde.vault.UnlockScreen
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -81,6 +82,9 @@ enum class MainTab {
 class MainActivity : ComponentActivity() {
     /** A tab the debug backdoor asked for; the user's own choice is kept otherwise. */
     private val requestedTab = mutableStateOf<MainTab?>(null)
+
+    /** A day page a reminder or the shortcut asked for. */
+    private val requestedDay = mutableStateOf<LocalDate?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -149,7 +153,7 @@ class MainActivity : ComponentActivity() {
                     OpenLabels(open.size) { startActivity(LabelsActivity.intent(this@MainActivity)) }
                     RecentEntries(trackers, points, labels, done, routines.associate { it.id to it.title })
                 }
-                MainTab.DAY -> DayScreen(app.diaryStores)
+                MainTab.DAY -> DayScreen(app.diaryStores, requestedDay.value) { requestedDay.value = null }
                 MainTab.ROUTINES ->
                     RoutinesScreen(
                         app.routineRepository,
@@ -195,9 +199,15 @@ class MainActivity : ComponentActivity() {
         (DebugCommand.handle(application as KladdeApp, intent) ?: shownByReminder(intent))?.let { requestedTab.value = it }
     }
 
-    /** A tap on a reminder opens the routines. */
-    private fun shownByReminder(intent: Intent?): MainTab? =
-        MainTab.ROUTINES.takeIf { intent?.getBooleanExtra(Reminders.EXTRA_SHOW_ROUTINES, false) == true }
+    /** A tap on a reminder opens the routines, or the day page a linked one asks for; so does the shortcut. */
+    private fun shownByReminder(intent: Intent?): MainTab? {
+        val day = intent?.getStringExtra(Reminders.EXTRA_SHOW_DAY)
+        if (day != null) {
+            requestedDay.value = if (day == DayShortcut.TODAY) LocalDate.now() else runCatching { LocalDate.parse(day) }.getOrNull()
+            return MainTab.DAY
+        }
+        return MainTab.ROUTINES.takeIf { intent?.getBooleanExtra(Reminders.EXTRA_SHOW_ROUTINES, false) == true }
+    }
 }
 
 @Composable

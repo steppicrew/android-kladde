@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -50,9 +51,20 @@ import java.time.format.FormatStyle
  * day before. Everything is saved as it is changed.
  */
 @Composable
-fun DayScreen(stores: DiaryStores) {
+fun DayScreen(
+    stores: DiaryStores,
+    /** A day asked for from outside (a reminder, the shortcut); [onRequestHandled] once it is shown. */
+    requested: LocalDate? = null,
+    onRequestHandled: () -> Unit = {},
+) {
     val today = rememberToday()
     var picked by rememberSaveable { mutableStateOf<String?>(null) }
+    LaunchedEffect(requested) {
+        if (requested != null) {
+            picked = requested.takeIf { it != today }?.toString()
+            onRequestHandled()
+        }
+    }
     val date = picked?.let(LocalDate::parse) ?: today
     var managing by rememberSaveable { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
@@ -79,8 +91,26 @@ fun DayScreen(stores: DiaryStores) {
         FieldsScreen(fields.filter { it.role == null }, onSave = { tracker -> io { stores.trackers.save(tracker) } }) { managing = false }
         return
     }
+    DayContent(stores, date, today, fields, onPick = { day -> picked = day.takeIf { it != today }?.toString() }) { managing = true }
+}
+
+/** The page of [date]: the strip, the day's weather and text, the user's fields and completing it. */
+@Composable
+private fun DayContent(
+    stores: DiaryStores,
+    date: LocalDate,
+    today: LocalDate,
+    fields: List<Tracker>,
+    onPick: (LocalDate) -> Unit,
+    onManage: () -> Unit,
+) {
+    val scope = rememberCoroutineScope()
+    val io = { block: () -> Unit -> scope.launch(Dispatchers.IO) { block() } }
     val values by remember(date) { stores.points.observeDay(date) }.collectAsStateWithLifecycle(emptyList())
     val text by remember(date) { stores.diary.observe(date) }.collectAsStateWithLifecycle(null)
+    val states by remember(today) {
+        stores.diary.observeStates(today.minusDays(STRIP_DAYS - 1L), today)
+    }.collectAsStateWithLifecycle(emptyMap())
     val byTracker = values.associateBy { it.trackerId }
     val set = {
         tracker: Tracker,
@@ -89,7 +119,8 @@ fun DayScreen(stores: DiaryStores) {
         io { stores.points.setDayValue(dayPoint(tracker, date, value), clear = value == null) }
     }
     Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        DayBar(date, today) { picked = it.takeIf { day -> day != today }?.toString() }
+        DayStrip(today, date, states, onPick)
+        DayBar(date, today, onPick)
         val rating = fields.firstOrNull { it.role == TrackerRole.DAY_RATING }
         if (rating != null) DayField(rating, byTracker[rating.id], date.toString()) { set(rating, it) }
         TypedField(
@@ -104,7 +135,30 @@ fun DayScreen(stores: DiaryStores) {
             DayField(field, byTracker[field.id], date.toString()) { set(field, it) }
         }
         if (fields.none { it.role == null }) Text(stringResource(R.string.diary_no_fields), style = MaterialTheme.typography.bodyMedium)
-        TextButton(onClick = { managing = true }) { Text(stringResource(R.string.diary_manage_fields)) }
+        Completion(text?.isCompleted == true) { completed ->
+            scope.launch(Dispatchers.IO) {
+                stores.diary.setCompleted(date, completed, Instant.now())
+                if (completed) stores.onCompleted(date)
+            }
+        }
+        TextButton(onClick = onManage) { Text(stringResource(R.string.diary_manage_fields)) }
+    }
+}
+
+/** "Tag abschließen", or that it is done with a way to open it again. */
+@Composable
+private fun Completion(
+    completed: Boolean,
+    onChange: (Boolean) -> Unit,
+) {
+    if (completed) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.diary_completed), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+            TextButton(onClick = { onChange(false) }) { Text(stringResource(R.string.diary_reopen)) }
+        }
+    } else {
+        Button(onClick = { onChange(true) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.diary_complete)) }
+        Text(stringResource(R.string.diary_complete_hint), style = MaterialTheme.typography.bodySmall)
     }
 }
 

@@ -23,6 +23,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import de.steppicrew.kladde.model.DataPoint
+import de.steppicrew.kladde.model.RatingStyle
 import de.steppicrew.kladde.model.Tracker
 import de.steppicrew.kladde.model.TrackerType
 import kotlinx.coroutines.delay
@@ -39,7 +40,11 @@ internal fun DayField(
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(tracker.name, style = MaterialTheme.typography.titleSmall)
         when (tracker.type) {
-            TrackerType.SCALE -> Weather(point?.value?.toInt()) { onChange(it?.let { FieldValue.Number(it.toDouble()) }) }
+            TrackerType.SCALE ->
+                Rating(
+                    tracker.ratingStyle,
+                    point?.value?.toInt(),
+                ) { onChange(it?.let { FieldValue.Number(it.toDouble()) }) }
             TrackerType.BOOLEAN -> YesNo(point?.value?.let { it == 1.0 }) { onChange(it?.let { FieldValue.Number(if (it) 1.0 else 0.0) }) }
             TrackerType.SHORT_TEXT ->
                 TypedField("$dayKey/${tracker.id}", point?.note.orEmpty(), KeyboardType.Text, null) { text ->
@@ -58,15 +63,23 @@ internal fun DayField(
     }
 }
 
-/** The five kinds of weather, worst first; tapping the chosen one again takes it away. */
+/** A rating of 1 to 5 in [style], worst first; tapping the chosen one again takes it away. */
 @Composable
-internal fun Weather(
+internal fun Rating(
+    style: RatingStyle,
     rating: Int?,
     onChange: (Int?) -> Unit,
 ) {
-    val names = stringArrayResource(R.array.diary_weather)
+    val names =
+        stringArrayResource(
+            when (style) {
+                RatingStyle.NUMBERS -> R.array.diary_numbers
+                RatingStyle.WEATHER -> R.array.diary_weather
+                RatingStyle.FACES -> R.array.diary_faces
+            },
+        )
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        WEATHER.forEachIndexed { i, sky ->
+        symbols(style).forEachIndexed { i, sky ->
             val value = i + 1
             FilterChip(
                 selected = rating == value,

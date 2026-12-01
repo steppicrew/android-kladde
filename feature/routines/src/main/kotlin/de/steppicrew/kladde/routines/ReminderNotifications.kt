@@ -11,6 +11,7 @@ import android.graphics.drawable.Icon
 import android.net.Uri
 import android.os.Build
 import de.steppicrew.kladde.model.Occurrence
+import de.steppicrew.kladde.model.dayPage
 import de.steppicrew.kladde.model.shownTime
 import java.time.LocalDate
 import java.time.ZoneId
@@ -44,7 +45,7 @@ internal class ReminderNotifications(
                 .setCategory(Notification.CATEGORY_REMINDER)
                 .setVisibility(Notification.VISIBILITY_PUBLIC)
                 .setAutoCancel(true)
-                .setContentIntent(openApp(key))
+                .setContentIntent(openApp(key, occurrence.dayPage))
         if (routine.checkable) {
             builder.addAction(action(R.string.routines_done, ReminderReceiver.ACTION_DONE, key))
             builder.addAction(action(R.string.routines_skip, ReminderReceiver.ACTION_SKIP, key))
@@ -96,13 +97,20 @@ internal class ReminderNotifications(
         return Notification.Action.Builder(null as Icon?, context.getString(label), pending).build()
     }
 
-    private fun openApp(key: OccurrenceKey): PendingIntent? {
+    /** Opens the routines tab, or the day page a linked routine asks for ([dayPage]). */
+    private fun openApp(
+        key: OccurrenceKey,
+        dayPage: LocalDate?,
+    ): PendingIntent? {
         val launch = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return null
-        launch
-            .putExtra(
-                Reminders.EXTRA_SHOW_ROUTINES,
-                true,
-            ).setData(Uri.parse("${Reminders.SCHEME}://open/${key.routineId}/${key.originalDate}"))
+        if (dayPage !=
+            null
+        ) {
+            launch.putExtra(Reminders.EXTRA_SHOW_DAY, dayPage.toString())
+        } else {
+            launch.putExtra(Reminders.EXTRA_SHOW_ROUTINES, true)
+        }
+        launch.setData(Uri.parse("${Reminders.SCHEME}://open/${key.routineId}/${key.originalDate}"))
         return PendingIntent.getActivity(context, 0, launch, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
     }
 

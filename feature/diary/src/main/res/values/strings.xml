@@ -8,7 +8,7 @@
     <string name="diary_no_fields">Add your own fields, such as “Late meal” or “Coffee”, to note them every day.</string>
     <string name="diary_manage_fields">Manage fields</string>
     <string name="diary_fields">Your fields</string>
-    <string name="diary_fields_hint">They are asked on the day page. A rating is shown as weather, from a thunderstorm (1) to sunshine (5).</string>
+    <string name="diary_fields_hint">They are asked on the day page. A rating goes from 1 (worst) to 5 (best), shown as numbers, weather or faces.</string>
     <string name="diary_field_add">Add field</string>
     <string name="diary_field_new">New field</string>
     <string name="diary_field_change">Change field</string>
@@ -32,4 +32,26 @@
     </string-array>
     <string name="diary_day_before">Day before</string>
     <string name="diary_day_after">Day after</string>
+    <string name="diary_field_look">Look</string>
+    <string-array name="diary_numbers">
+        <item>1 of 5</item>
+        <item>2 of 5</item>
+        <item>3 of 5</item>
+        <item>4 of 5</item>
+        <item>5 of 5</item>
+    </string-array>
+    <string-array name="diary_faces">
+        <item>1 of 5: miserable</item>
+        <item>2 of 5: sad</item>
+        <item>3 of 5: neutral</item>
+        <item>4 of 5: content</item>
+        <item>5 of 5: happy</item>
+    </string-array>
+    <string name="diary_complete">Complete the day</string>
+    <string name="diary_complete_hint">Also with fields left empty: the day is marked ✓, and a reminder linked to it stays away.</string>
+    <string name="diary_completed">✓ Day completed</string>
+    <string name="diary_reopen">Open again</string>
+    <string name="diary_state_completed">completed</string>
+    <string name="diary_state_started">started</string>
+    <string name="diary_state_empty">nothing yet</string>
 </resources>

@@ -137,4 +137,9 @@
     <string name="routines_all">All routines</string>
     <string name="routines_all_reminder">Reminder</string>
     <string name="routines_all_calendar">Calendar</string>
+    <string name="routines_day_page">Day page</string>
+    <string name="routines_day_page_hint">Its reminder opens the day page, and completing that page ticks it off, so the reminder stays away once the day is done.</string>
+    <string name="routines_day_page_none">None</string>
+    <string name="routines_day_page_same">This day</string>
+    <string name="routines_day_page_before">The day before</string>
 </resources>

@@ -8,7 +8,7 @@
     <string name="diary_no_fields">Füge eigene Felder hinzu, etwa „Spätes Essen“ oder „Kaffee“, um sie jeden Tag festzuhalten.</string>
     <string name="diary_manage_fields">Felder verwalten</string>
     <string name="diary_fields">Deine Felder</string>
-    <string name="diary_fields_hint">Sie werden auf der Tagesseite abgefragt. Eine Bewertung erscheint als Wetter, von Gewitter (1) bis Sonne (5).</string>
+    <string name="diary_fields_hint">Sie werden auf der Tagesseite abgefragt. Eine Bewertung geht von 1 (schlecht) bis 5 (gut), als Zahlen, Wetter oder Gesichter.</string>
     <string name="diary_field_add">Feld hinzufügen</string>
     <string name="diary_field_new">Neues Feld</string>
     <string name="diary_field_change">Feld ändern</string>
@@ -32,4 +32,26 @@
     </string-array>
     <string name="diary_day_before">Tag davor</string>
     <string name="diary_day_after">Tag danach</string>
+    <string name="diary_field_look">Aussehen</string>
+    <string-array name="diary_numbers">
+        <item>1 von 5</item>
+        <item>2 von 5</item>
+        <item>3 von 5</item>
+        <item>4 von 5</item>
+        <item>5 von 5</item>
+    </string-array>
+    <string-array name="diary_faces">
+        <item>1 von 5: elend</item>
+        <item>2 von 5: traurig</item>
+        <item>3 von 5: neutral</item>
+        <item>4 von 5: zufrieden</item>
+        <item>5 von 5: fröhlich</item>
+    </string-array>
+    <string name="diary_complete">Tag abschließen</string>
+    <string name="diary_complete_hint">Auch mit leeren Feldern: Der Tag bekommt ein ✓, und eine Erinnerung dazu bleibt aus.</string>
+    <string name="diary_completed">✓ Tag abgeschlossen</string>
+    <string name="diary_reopen">Wieder öffnen</string>
+    <string name="diary_state_completed">abgeschlossen</string>
+    <string name="diary_state_started">angefangen</string>
+    <string name="diary_state_empty">noch nichts</string>
 </resources>

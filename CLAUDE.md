@@ -308,8 +308,13 @@ Locked vault + notification actions:
    (DB 18), saved as they change. A field's type is fixed once made; "Nicht mehr abfragen" keeps
    its values. All data stays one kind (trackers + data points with day and zone), so drinks from
    Beer Counter and day fields can be correlated later ("bad sleep on days after beer").
-2. **Shortcut and reminder** (next): long-press the app icon → "Tag erfassen"; the reminder is a
-   routine linked to the day page, whose notification opens it and which saving ticks off.
+   Ratings have a look per field (`RatingStyle`: numbers, weather, faces; DB 19), the values stay
+   1–5. A strip of the last 28 days shows ✓ completed / ● started / ○ nothing. "Tag abschließen"
+   marks a day done even with empty fields (`diary_days.completed_at`).
+2. **Shortcut and reminder**. **Built.** Long-press the app icon → "Tag erfassen" (dynamic
+   shortcut, `DayShortcut`). A routine can be linked to the day page (`Routine.dayPageOffset`:
+   this day or the day before, DB 19): its notification opens that day's page, and completing the
+   page ticks it off (`answeredByDayPage`), so its reminder stays away once the day is done.
 3. **Health Connect** (opt-in): sleep duration and a sleep quality rating (1–5) derived from the
    deep-sleep share, for the day you wake up; the source is kept and shown (by hand, an app via
    ADX, Health Connect with the writing app, or a Health Connect value changed by hand). Needs the

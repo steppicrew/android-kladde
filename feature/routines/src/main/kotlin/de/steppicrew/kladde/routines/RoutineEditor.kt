@@ -69,6 +69,7 @@ internal fun RoutineEditor(
             ScheduleCards(draft, today, openedAt) { draft = it }
             ZoneAndTicking(draft, onPickZone = { pickZone = true }) { draft = it }
             CalendarFields(draft) { draft = it }
+            DayPageFields(draft) { draft = it }
             GroupFields(draft, groupChoices) { draft = it }
             BlockerFields(draft, blockerChoices) { draft = it }
         }
@@ -105,6 +106,30 @@ private fun ZoneAndTicking(
         SwitchRow(R.string.routines_checkable, R.string.routines_checkable_hint, draft.checkable) { onChange(draft.copy(checkable = it)) }
         SwitchRow(R.string.routines_ignores_pauses, R.string.routines_ignores_pauses_hint, draft.ignoresPauses) {
             onChange(draft.copy(ignoresPauses = it))
+        }
+    }
+}
+
+/** "Tagesseite": none, this day's, or the day before's; completing that page ticks the routine off. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun DayPageFields(
+    draft: RoutineDraft,
+    onChange: (RoutineDraft) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(stringResource(R.string.routines_day_page), style = MaterialTheme.typography.titleSmall)
+        Text(stringResource(R.string.routines_day_page_hint), style = MaterialTheme.typography.bodySmall)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            for ((offset, label) in listOf(
+                null to R.string.routines_day_page_none,
+                0 to R.string.routines_day_page_same,
+                1 to R.string.routines_day_page_before,
+            )) {
+                FilterChip(draft.dayPageOffset == offset, onClick = {
+                    onChange(draft.copy(dayPageOffset = offset))
+                }, label = { Text(stringResource(label)) })
+            }
         }
     }
 }
@@ -177,6 +202,7 @@ private val DraftSaver =
                 it.remindBefore,
                 it.inCalendar,
                 it.calendarTitle,
+                it.dayPageOffset,
             )
         },
         restore = { values ->
@@ -192,6 +218,7 @@ private val DraftSaver =
                 remindBefore = values[7] as Int?,
                 inCalendar = values[8] as Boolean,
                 calendarTitle = values[9] as String,
+                dayPageOffset = values[10] as Int?,
             )
         },
     )

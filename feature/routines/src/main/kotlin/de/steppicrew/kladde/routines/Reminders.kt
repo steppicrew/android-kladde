@@ -144,6 +144,9 @@ class Reminders(
     companion object {
         /** Added to the app's launch intent by a reminder: open the routines tab. */
         const val EXTRA_SHOW_ROUTINES = "de.steppicrew.kladde.extra.SHOW_ROUTINES"
+
+        /** Open the day page of this ISO date instead: a reminder linked to the day page, or the shortcut ("today"). */
+        const val EXTRA_SHOW_DAY = "de.steppicrew.kladde.extra.SHOW_DAY"
         internal const val SCHEME = "kladde-reminder"
         private const val PREFS = "reminders"
         private const val KEY_SET = "alarms_set"

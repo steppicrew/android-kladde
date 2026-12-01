@@ -40,4 +40,5 @@
     <string name="menu">Menü</string>
     <string name="vault_finished">Fertig</string>
     <string name="tab_day">Tag</string>
+    <string name="shortcut_day">Tag erfassen</string>
 </resources>

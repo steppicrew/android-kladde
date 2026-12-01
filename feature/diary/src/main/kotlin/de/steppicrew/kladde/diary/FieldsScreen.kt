@@ -31,6 +31,7 @@ import de.steppicrew.kladde.model.DAY_FIELD_TYPES
 import de.steppicrew.kladde.model.Ids
 import de.steppicrew.kladde.model.RATING_MAX
 import de.steppicrew.kladde.model.RATING_MIN
+import de.steppicrew.kladde.model.RatingStyle
 import de.steppicrew.kladde.model.Tracker
 import de.steppicrew.kladde.model.TrackerType
 import java.time.Instant
@@ -83,6 +84,7 @@ private fun FieldEditor(
     var name by rememberSaveable { mutableStateOf(field?.name.orEmpty()) }
     var type by rememberSaveable { mutableStateOf(field?.type ?: TrackerType.SCALE) }
     var unit by rememberSaveable { mutableStateOf(field?.unit.orEmpty()) }
+    var style by rememberSaveable { mutableStateOf(field?.ratingStyle ?: RatingStyle.WEATHER) }
     BackHandler(onBack = onCancel)
     Column(Modifier.verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
@@ -99,6 +101,16 @@ private fun FieldEditor(
         } else {
             Text(typeName(field.type), style = MaterialTheme.typography.bodyMedium)
         }
+        if (type == TrackerType.SCALE) {
+            // Only the look changes: the values stay 1 to 5.
+            Text(stringResource(R.string.diary_field_look), style = MaterialTheme.typography.titleSmall)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                for (choice in RatingStyle.entries) {
+                    val sample = symbols(choice)
+                    FilterChip(style == choice, onClick = { style = choice }, label = { Text("${sample.first()} … ${sample.last()}") })
+                }
+            }
+        }
         if (type == TrackerType.NUMBER) {
             OutlinedTextField(unit, {
                 unit = it
@@ -114,6 +126,7 @@ private fun FieldEditor(
                         unit = unit.trim().takeIf { it.isNotEmpty() && type == TrackerType.NUMBER },
                         scaleMin = RATING_MIN.takeIf { rating },
                         scaleMax = RATING_MAX.takeIf { rating },
+                        ratingStyle = style,
                     ),
                 )
             }, enabled = name.isNotBlank()) { Text(stringResource(R.string.diary_save)) }

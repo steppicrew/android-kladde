@@ -28,6 +28,8 @@ internal data class RoutineDraft(
     val inCalendar: Boolean = false,
     /** Its title there; blank for the routine's name. */
     val calendarTitle: String = "",
+    /** Linked to the day page of its day minus this many days ([Routine.dayPageOffset]); null for none. */
+    val dayPageOffset: Int? = null,
 ) {
     /** Whether a card starts on the same day as another one. */
     fun sharesDay(card: ScheduleDraft): Boolean = schedules.count { it.validFrom == card.validFrom } > 1
@@ -100,6 +102,7 @@ internal data class RoutineDraft(
             remindBefore = remindBefore?.takeIf { hasTime }?.let { Duration.ofMinutes(it.toLong()) },
             inCalendar = inCalendar,
             calendarTitle = calendarTitle.trim().ifEmpty { null },
+            dayPageOffset = dayPageOffset,
         )
     }
 
@@ -121,6 +124,7 @@ internal data class RoutineDraft(
             remindBefore = routine.remindBefore?.toMinutes()?.toInt(),
             inCalendar = routine.inCalendar,
             calendarTitle = routine.calendarTitle.orEmpty(),
+            dayPageOffset = routine.dayPageOffset,
             blockers = rules.filter { it.routineId == routine.id }.mapTo(HashSet()) { it.blockerId },
         )
     }

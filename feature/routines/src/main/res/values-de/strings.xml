@@ -137,4 +137,9 @@
     <string name="routines_all">Alle Routinen</string>
     <string name="routines_all_reminder">Erinnerung</string>
     <string name="routines_all_calendar">Kalender</string>
+    <string name="routines_day_page">Tagesseite</string>
+    <string name="routines_day_page_hint">Die Erinnerung öffnet die Tagesseite, und das Abschließen der Seite hakt die Routine ab. So bleibt die Erinnerung aus, wenn der Tag schon erledigt ist.</string>
+    <string name="routines_day_page_none">Keine</string>
+    <string name="routines_day_page_same">Dieser Tag</string>
+    <string name="routines_day_page_before">Der Vortag</string>
 </resources>
