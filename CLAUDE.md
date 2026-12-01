@@ -37,7 +37,7 @@ owner before treating them as fixed. Record decisions in `docs/decisions/` (ADR 
 
 What exists so far: the Gradle skeleton, a minimal `core/model` + `core/data` (trackers and
 data points in Room), the ADX receiver in `integration/adx`, routines in `feature/routines` (see
-"Routines & reminders") and **encryption at rest** (built 2026-11-29, `docs/crypto.md` format 1,
+"Routines & reminders"), the day page in `feature/diary` (see "Diary and day page") and **encryption at rest** (built 2026-11-29, `docs/crypto.md` format 1,
 ADR 0003): `core/crypto` (vault key, passphrase and recovery slots, pure Kotlin on a `Sodium`
 interface; the Lazysodium adapter in `core/crypto/src/lazysodium` is compiled into the tests and the
 app), `AppVault` + `DeviceKey` + `Gate` + setup/unlock screens in `app/…/vault`, and SQLCipher in
@@ -296,6 +296,26 @@ Locked vault + notification actions:
   encrypted to the vault's public key (libsodium sealed box). The device can write it
   but can't read it until unlocked; on next unlock it is merged into the op-log. This
   keeps "tap Done from the notification" working without keeping VK in memory.
+## Diary and day page
+
+**Decided with the owner (2026-12-01), built in this order, each step usable on the phone first:**
+
+1. **Day page** (tab "Tag", `feature/diary`). **Built.** "Wie war dein Tag?" as a 1–5 rating
+   shown as weather (⛈️ 🌧️ ☁️ ⛅ ☀️; the number is stored, for correlations) plus the day's text
+   (`diary_days`, one per day), and fields of the user's own: Bewertung (1–5, weather too),
+   Zahl (with unit), Ja/Nein, Text. Fields are trackers (`onDayPage`, the day's rating has
+   `TrackerRole.DAY_RATING`), values are data points with `day` set, one per tracker and day
+   (DB 18), saved as they change. A field's type is fixed once made; "Nicht mehr abfragen" keeps
+   its values. All data stays one kind (trackers + data points with day and zone), so drinks from
+   Beer Counter and day fields can be correlated later ("bad sleep on days after beer").
+2. **Shortcut and reminder** (next): long-press the app icon → "Tag erfassen"; the reminder is a
+   routine linked to the day page, whose notification opens it and which saving ticks off.
+3. **Health Connect** (opt-in): sleep duration and a sleep quality rating (1–5) derived from the
+   deep-sleep share, for the day you wake up; the source is kept and shown (by hand, an app via
+   ADX, Health Connect with the writing app, or a Health Connect value changed by hand). Needs the
+   Play Console Health Connect declaration and a privacy policy section in the same release.
+4. Later: correlations ("Auswertungen").
+
 ## Integration API for other apps: ADX
 
 Other apps (first: "Steppi's Beer Counter") log data into Kladde through **ADX — App Data
