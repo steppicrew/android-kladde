@@ -604,6 +604,11 @@ End-to-end tests against ADX use the sample sender from `../android-apx`
 - When something here is marked **(proposed)** or **(open)** and your change depends on
   it, ask instead of deciding silently.
 - Keep this file up to date when decisions are made.
+## Release
+
+The way to the first production release is tracked in `docs/release-checklist.md` (agreed
+2026-12-01); Play Console form texts are drafted in `docs/play/`. Keep both up to date.
+
 ## Open questions
 
 - App name — current favourite: **Kladde**. Runner-up: **Tageslauf** (English:
