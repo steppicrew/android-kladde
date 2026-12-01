@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_state">Ancora niente annotato.</string>
+    <string name="source_app">tramite %1$s</string>
+    <string name="tab_entries">Voci</string>
+    <string name="tab_routines">Routine</string>
+    <string name="done_entry">Fatto: %1$s</string>
+    <string name="vault_setup_title">Cifra i tuoi dati</string>
+    <string name="vault_setup_text">D\'ora in poi Kladde conserva tutto cifrato su questo telefono. Nell\'uso quotidiano si apre da sola, con una chiave che questo telefono custodisce al sicuro. Ti serve la passphrase se il telefono perde quella chiave (per esempio dopo un ripristino) e, più avanti, su un altro telefono. Poi ricevi una chiave di recupero: una scorta nel caso dimentichi la passphrase. Scegli una passphrase: una breve frase è facile da ricordare e difficile da indovinare.</string>
+    <string name="vault_passphrase">Passphrase</string>
+    <string name="vault_passphrase_repeat">Ripeti la passphrase</string>
+    <string name="vault_passphrase_short">Almeno %1$d caratteri</string>
+    <string name="vault_passphrase_mismatch">Le due non coincidono</string>
+    <string name="vault_create">Cifra</string>
+    <string name="vault_working">Un momento…</string>
+    <string name="vault_recovery_title">La tua chiave di recupero</string>
+    <string name="vault_recovery_text">Sostituisce la passphrase se la dimentichi: con essa apri Kladde e ne scegli una nuova. Salvala nel tuo gestore di password o scrivila, lontano dal telefono. Viene mostrata solo ora. Senza passphrase e chiave di recupero nessuno può recuperare i tuoi dati, nemmeno lo sviluppatore.</string>
+    <string name="vault_recovery_written">L\'ho conservata al sicuro</string>
+    <string name="vault_done">Fatto: riavvia Kladde</string>
+    <string name="vault_unlock_title">Sblocca Kladde</string>
+    <string name="vault_locked_text">La chiave di Kladde di questo telefono non c\'è più, per esempio dopo un ripristino. Inserisci la passphrase o la chiave di recupero.</string>
+    <string name="vault_unlock">Sblocca</string>
+    <string name="vault_device_unlock">Impronta o blocco schermo</string>
+    <string name="vault_use_recovery">Usa la chiave di recupero</string>
+    <string name="vault_use_passphrase">Usa la passphrase</string>
+    <string name="vault_recovery_key">Chiave di recupero</string>
+    <string name="vault_wrong_passphrase">Passphrase errata</string>
+    <string name="vault_mistyped_recovery">La chiave contiene un errore di battitura: controlla ogni gruppo</string>
+    <string name="vault_wrong_recovery">Questa non è la chiave di recupero di questo Kladde</string>
+    <string name="vault_failed">Impossibile aprire Kladde</string>
+    <string name="vault_new_passphrase_title">Scegli una nuova passphrase</string>
+    <string name="vault_save">Salva</string>
+    <string name="vault_recovery_copy">Copia</string>
+    <string name="vault_recovery_copied">Copiata</string>
+    <string name="vault_recovery_copied_hint">Incollala ora nel tuo gestore di password. Kladde svuota gli appunti quando tocchi «Fatto».</string>
+    <string name="vault_new_recovery_title">Nuova chiave di recupero</string>
+    <string name="vault_new_recovery_text">La chiave di recupero sostituisce la passphrase se la dimentichi. Kladde ne crea una nuova e la mostra una sola volta; la vecchia smette di funzionare. I tuoi dati e la passphrase restano invariati. Inserisci prima la passphrase.</string>
+    <string name="vault_new_recovery_create">Crea una nuova chiave</string>
+    <string name="vault_cancel">Annulla</string>
+    <string name="menu">Menu</string>
+    <string name="vault_finished">Fatto</string>
+    <string name="tab_day">Giorno</string>
+    <string name="shortcut_day">Annota la giornata</string>
+    <string name="health_policy_link">L\'informativa sulla privacy completa: steppicrew.github.io/android-kladde</string>
+    <string name="health_close">Chiudi</string>
+</resources>

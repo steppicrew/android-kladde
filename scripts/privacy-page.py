@@ -34,6 +34,9 @@ LANGUAGES: dict[str, tuple[str, str, str]] = {
     "": ("en", "English", "This page is also available in English."),
     "de": ("de", "Deutsch", "Diese Seite gibt es auch auf Deutsch."),
     "es": ("es", "Español", "Esta página también está disponible en español."),
+    "fr": ("fr", "Français", "Cette page est également disponible en français."),
+    "it": ("it", "Italiano", "Questa pagina è disponibile anche in italiano."),
+    "pt-rBR": ("pt-BR", "Português (Brasil)", "Esta página também está disponível em português."),
 }
 RTL = {"ar"}
 

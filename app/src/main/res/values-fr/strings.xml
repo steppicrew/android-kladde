@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_state">Rien de noté pour l\'instant.</string>
+    <string name="source_app">via %1$s</string>
+    <string name="tab_entries">Entrées</string>
+    <string name="tab_routines">Routines</string>
+    <string name="done_entry">Fait : %1$s</string>
+    <string name="vault_setup_title">Chiffrez vos données</string>
+    <string name="vault_setup_text">Désormais, Kladde conserve tout de manière chiffrée sur ce téléphone. Au quotidien, il s\'ouvre tout seul, avec une clé que ce téléphone garde en sécurité. Vous avez besoin de votre phrase secrète si le téléphone perd cette clé (par exemple après une réinitialisation) et, plus tard, sur un autre téléphone. Ensuite, vous recevez une clé de récupération : une roue de secours si vous oubliez la phrase secrète. Choisissez une phrase secrète : une petite phrase est facile à retenir et difficile à deviner.</string>
+    <string name="vault_passphrase">Phrase secrète</string>
+    <string name="vault_passphrase_repeat">Phrase secrète à nouveau</string>
+    <string name="vault_passphrase_short">Au moins %1$d caractères</string>
+    <string name="vault_passphrase_mismatch">Les deux ne correspondent pas</string>
+    <string name="vault_create">Chiffrer</string>
+    <string name="vault_working">Un instant…</string>
+    <string name="vault_recovery_title">Votre clé de récupération</string>
+    <string name="vault_recovery_text">Elle remplace votre phrase secrète si vous l\'oubliez : avec elle, vous ouvrez Kladde et en choisissez une nouvelle. Enregistrez-la dans votre gestionnaire de mots de passe ou notez-la, loin du téléphone. Elle n\'est affichée que maintenant. Sans la phrase secrète ni la clé de récupération, personne ne peut récupérer vos données, pas même le développeur.</string>
+    <string name="vault_recovery_written">Je l\'ai mise en lieu sûr</string>
+    <string name="vault_done">Terminé : redémarrez Kladde</string>
+    <string name="vault_unlock_title">Déverrouiller Kladde</string>
+    <string name="vault_locked_text">La clé de Kladde de ce téléphone a disparu, par exemple après une réinitialisation. Saisissez votre phrase secrète ou votre clé de récupération.</string>
+    <string name="vault_unlock">Déverrouiller</string>
+    <string name="vault_device_unlock">Empreinte ou verrouillage d\'écran</string>
+    <string name="vault_use_recovery">Utiliser la clé de récupération</string>
+    <string name="vault_use_passphrase">Utiliser la phrase secrète</string>
+    <string name="vault_recovery_key">Clé de récupération</string>
+    <string name="vault_wrong_passphrase">Phrase secrète incorrecte</string>
+    <string name="vault_mistyped_recovery">Cette clé contient une faute de frappe : vérifiez chaque groupe</string>
+    <string name="vault_wrong_recovery">Ce n\'est pas la clé de récupération de ce Kladde</string>
+    <string name="vault_failed">Impossible d\'ouvrir Kladde</string>
+    <string name="vault_new_passphrase_title">Choisissez une nouvelle phrase secrète</string>
+    <string name="vault_save">Enregistrer</string>
+    <string name="vault_recovery_copy">Copier</string>
+    <string name="vault_recovery_copied">Copiée</string>
+    <string name="vault_recovery_copied_hint">Collez-la maintenant dans votre gestionnaire de mots de passe. Kladde vide le presse-papiers quand vous touchez « Terminé ».</string>
+    <string name="vault_new_recovery_title">Nouvelle clé de récupération</string>
+    <string name="vault_new_recovery_text">La clé de récupération remplace votre phrase secrète si vous l\'oubliez. Kladde en crée une nouvelle et l\'affiche une seule fois ; l\'ancienne cesse de fonctionner. Vos données et votre phrase secrète restent inchangées. Saisissez d\'abord votre phrase secrète.</string>
+    <string name="vault_new_recovery_create">Créer une nouvelle clé</string>
+    <string name="vault_cancel">Annuler</string>
+    <string name="menu">Menu</string>
+    <string name="vault_finished">Terminé</string>
+    <string name="tab_day">Jour</string>
+    <string name="shortcut_day">Noter la journée</string>
+    <string name="health_policy_link">La politique de confidentialité complète : steppicrew.github.io/android-kladde</string>
+    <string name="health_close">Fermer</string>
+</resources>

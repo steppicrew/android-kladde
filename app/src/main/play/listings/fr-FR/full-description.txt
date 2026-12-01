@@ -1,0 +1,40 @@
+Kladde est un carnet privé pour votre quotidien : une page du jour pour raconter votre journée, des routines qui vous font penser aux choses et des entrées venant d'autres applications. Tout reste sur votre téléphone, chiffré.
+
+Kladde est jeune. Sont prévus : vos propres suivis avec graphiques, des corrélations, l'export et une synchronisation chiffrée entre appareils.
+
+PAGE DU JOUR
+• « Comment s'est passée votre journée ? » sous forme de note, plus vos propres mots
+• Vos propres champs : notes, nombres avec unité, oui/non ou texte – par ex. « repas tardif », « café : 3 tasses »
+• Notes en chiffres, en météo, en visages ou selon votre état de repos
+• La météo du jour, saisie à la main : ciel, températures minimale et maximale
+• Sommeil : saisissez-le vous-même ou reprenez-le de Health Connect si vous l'autorisez – durée et note de qualité selon votre sommeil profond, avec l'application d'origine
+• Une bande des quatre dernières semaines montre quels jours sont terminés, commencés ou encore vides
+• « Terminer la journée », même avec des champs vides
+• « Noter la journée » directement depuis l'icône de l'application
+
+ROUTINES
+• Quotidiennes, certains jours de la semaine, tous les quelques jours, mensuelles (« 1er et 3e lundi », « dernier jour du mois ») ou annuelles (« 1er–12 décembre »)
+• Avec ou sans heure – à cocher, ou qui ont simplement lieu, comme un rendez-vous
+• Conditions : « sport, mais pas les jours de chorale » – si la chorale est annulée, le sport revient
+• Déplacez ou annulez des jours isolés, ou ajoutez-en un
+• Pauses et vacances pour toutes les routines ou seulement certaines, aussi par groupes comme « Travail »
+• Changez un planning à partir d'une date, sans réécrire le passé
+• Fuseaux horaires : « 18 h où que je sois » ou « 18 h heure de Berlin » fixe en voyage
+• Vues : liste, semaine ou mois, et une liste de toutes les routines
+• Au choix dans un agenda propre à Kladde sur votre téléphone
+
+RAPPELS
+• À l'heure ou 5 à 60 minutes avant, à la minute près si vous l'autorisez
+• « Fait », « Passer » et « Dans 10 min » directement dans la notification
+• Un rappel quotidien pour votre page du jour, qui ne vient pas si la journée est terminée
+• Votre propre son de rappel
+
+ENTRÉES
+• Tout ce que vous avez coché ou noté, avec l'heure
+• Des valeurs d'autres applications, par ex. des boissons de « Steppi's Beer Counter » – seulement des applications que vous autorisez une par une, et qui peuvent seulement écrire, jamais lire
+
+PRIVÉ
+• Kladde n'a pas d'autorisation internet : vos données ne peuvent pas quitter votre téléphone
+• Sa base de données est chiffrée et ne s'ouvre qu'avec une clé du matériel sécurisé de votre téléphone, votre phrase secrète ou votre clé de récupération
+• Pas de publicité, pas d'analyse, pas de rapports de plantage, pas de compte, pas de sauvegarde cloud
+• Politique de confidentialité : https://steppicrew.github.io/android-kladde/

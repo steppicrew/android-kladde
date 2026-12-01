@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adx_connect_title">%1$s vuole annotare in Kladde</string>
+    <string name="adx_connect_explainer">Può solo aggiungere, modificare ed eliminare le proprie voci. Non può leggere nulla in Kladde. Puoi revocarlo in qualsiasi momento.</string>
+    <string name="adx_connect_stream">%1$s (%2$s)</string>
+    <string name="adx_connect_new_tracker">Nuovo tracker «%1$s»</string>
+    <string name="adx_connect_existing_tracker">Aggiungi a «%1$s»</string>
+    <string name="adx_connect_new_tracker_name">Nome del nuovo tracker</string>
+    <string name="adx_connect_name_empty">Inserisci un nome</string>
+    <string name="adx_connect_name_taken">Un altro tracker ha già questo nome</string>
+    <string name="adx_connect_tracker_of_app">%1$s (da %2$s)</string>
+    <string name="adx_connect_decline">Non consentire</string>
+    <string name="adx_connect_unsupported">Kladde non può ancora salvare questo tipo di dati.</string>
+    <string name="adx_connect_allow">Consenti</string>
+    <string name="adx_connect_cancel">Annulla</string>
+    <string name="adx_connect_locked">Sblocca prima Kladde, poi riprova.</string>
+    <string name="adx_connect_more_title">%1$s vuole annotare altro in Kladde</string>
+    <string name="adx_connect_again_title">%1$s si collega di nuovo</string>
+    <string name="adx_connect_settled">Già configurato</string>
+    <string name="adx_connect_settled_into">%1$s → %2$s</string>
+    <string name="adx_connect_settled_declined">%1$s: non consentito</string>
+    <string name="adx_connect_change">Modifica</string>
+    <string name="adx_connect_stream_subs">Include: %1$s</string>
+    <string name="adx_connect_close">Chiudi</string>
+    <string name="adx_connect_labels_note">Se invia un tipo di voce che Kladde non conosce ancora, Kladde ti chiede cos\'è, con una notifica se le consenti.</string>
+    <string name="adx_labels_title">Nuovi tipi di voce</string>
+    <string name="adx_labels_explainer">Un\'altra app li ha inviati per la prima volta. Dai loro un nome e di\' cosa sono, oppure ignorali; vengono contati in ogni caso.</string>
+    <string name="adx_labels_sent_as">Inviato come «%1$s»</string>
+    <string name="adx_labels_from">%1$s · da %2$s</string>
+    <string name="adx_labels_name">Nome</string>
+    <string name="adx_labels_name_taken">Un altro tipo di voce di %1$s ha già questo nome</string>
+    <string name="adx_labels_kind_alcoholic">Alcolico</string>
+    <string name="adx_labels_kind_non_alcoholic">Analcolico</string>
+    <string name="adx_labels_kind_values">Con valori</string>
+    <string name="adx_labels_kind_count_only">Conta soltanto</string>
+    <string name="adx_labels_values_hint">Usati per le voci che arrivano senza valori propri.</string>
+    <string name="adx_labels_not_a_number">Inserisci un numero</string>
+    <string name="adx_labels_save">Salva</string>
+    <string name="adx_labels_ignore">Ignora</string>
+    <string name="adx_labels_done">Non resta niente da controllare.</string>
+    <string name="adx_labels_close">Chiudi</string>
+    <string name="adx_labels_locked">Sblocca prima Kladde.</string>
+    <plurals name="adx_labels_badge">
+        <item quantity="one">%d nuovo tipo di voce da controllare</item>
+        <item quantity="many">%d nuovi tipi di voce da controllare</item>
+        <item quantity="other">%d nuovi tipi di voce da controllare</item>
+    </plurals>
+    <string name="adx_attr_volume_ml">Volume (ml)</string>
+    <string name="adx_attr_abv_pct" formatted="false">Alcol (% vol)</string>
+    <string name="adx_attr_alcohol_g">Alcol puro (g)</string>
+    <string name="adx_attr_kcal">Energia (kcal)</string>
+    <string name="adx_attr_caffeine_mg">Caffeina (mg)</string>
+    <string name="adx_attr_protein_g">Proteine (g)</string>
+    <string name="adx_attr_carbs_g">Carboidrati (g)</string>
+    <string name="adx_attr_fat_g">Grassi (g)</string>
+    <string name="adx_attr_fibre_g">Fibre (g)</string>
+    <string name="adx_label_channel">Nuovi tipi di voce</string>
+    <string name="adx_label_channel_description">Quando un\'altra app invia un tipo di voce che Kladde non conosce ancora</string>
+    <string name="adx_label_notification_title">Nuovo tipo di voce da %1$s</string>
+    <string name="adx_label_notification_text">«%1$s» in %2$s: che cos\'è?</string>
+    <string name="adx_label_notification_public">Nuovo tipo di voce da controllare</string>
+    <string name="adx_label_specify">Specifica</string>
+    <plurals name="adx_label_summary">
+        <item quantity="one">%d nuovo tipo di voce</item>
+        <item quantity="many">%d nuovi tipi di voce</item>
+        <item quantity="other">%d nuovi tipi di voce</item>
+    </plurals>
+</resources>

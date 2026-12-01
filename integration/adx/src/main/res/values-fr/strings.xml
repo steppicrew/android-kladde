@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adx_connect_title">%1$s veut noter dans Kladde</string>
+    <string name="adx_connect_explainer">Elle peut seulement ajouter, modifier et supprimer ses propres entrées. Elle ne peut rien lire dans Kladde. Vous pouvez révoquer cela à tout moment.</string>
+    <string name="adx_connect_stream">%1$s (%2$s)</string>
+    <string name="adx_connect_new_tracker">Nouveau suivi « %1$s »</string>
+    <string name="adx_connect_existing_tracker">Ajouter à « %1$s »</string>
+    <string name="adx_connect_new_tracker_name">Nom du nouveau suivi</string>
+    <string name="adx_connect_name_empty">Saisissez un nom</string>
+    <string name="adx_connect_name_taken">Un autre suivi porte déjà ce nom</string>
+    <string name="adx_connect_tracker_of_app">%1$s (de %2$s)</string>
+    <string name="adx_connect_decline">Ne pas autoriser</string>
+    <string name="adx_connect_unsupported">Kladde ne peut pas encore enregistrer ce type de données.</string>
+    <string name="adx_connect_allow">Autoriser</string>
+    <string name="adx_connect_cancel">Annuler</string>
+    <string name="adx_connect_locked">Déverrouillez d\'abord Kladde, puis réessayez.</string>
+    <string name="adx_connect_more_title">%1$s veut noter davantage dans Kladde</string>
+    <string name="adx_connect_again_title">%1$s se connecte à nouveau</string>
+    <string name="adx_connect_settled">Déjà configuré</string>
+    <string name="adx_connect_settled_into">%1$s → %2$s</string>
+    <string name="adx_connect_settled_declined">%1$s : non autorisé</string>
+    <string name="adx_connect_change">Modifier</string>
+    <string name="adx_connect_stream_subs">Comprend : %1$s</string>
+    <string name="adx_connect_close">Fermer</string>
+    <string name="adx_connect_labels_note">Si elle envoie un type d\'entrée que Kladde ne connaît pas encore, Kladde vous demande ce que c\'est, par une notification si vous les autorisez.</string>
+    <string name="adx_labels_title">Nouveaux types d\'entrée</string>
+    <string name="adx_labels_explainer">Une autre application les a envoyés pour la première fois. Donnez-leur un nom et dites ce que c\'est, ou ignorez-les ; ils sont comptés dans tous les cas.</string>
+    <string name="adx_labels_sent_as">Envoyé comme « %1$s »</string>
+    <string name="adx_labels_from">%1$s · de %2$s</string>
+    <string name="adx_labels_name">Nom</string>
+    <string name="adx_labels_name_taken">Un autre type d\'entrée de %1$s porte déjà ce nom</string>
+    <string name="adx_labels_kind_alcoholic">Alcoolisé</string>
+    <string name="adx_labels_kind_non_alcoholic">Sans alcool</string>
+    <string name="adx_labels_kind_values">Avec des valeurs</string>
+    <string name="adx_labels_kind_count_only">Juste compter</string>
+    <string name="adx_labels_values_hint">Utilisées pour les entrées qui arrivent sans valeurs propres.</string>
+    <string name="adx_labels_not_a_number">Saisissez un nombre</string>
+    <string name="adx_labels_save">Enregistrer</string>
+    <string name="adx_labels_ignore">Ignorer</string>
+    <string name="adx_labels_done">Plus rien à vérifier.</string>
+    <string name="adx_labels_close">Fermer</string>
+    <string name="adx_labels_locked">Déverrouillez d\'abord Kladde.</string>
+    <plurals name="adx_labels_badge">
+        <item quantity="one">%d nouveau type d\'entrée à vérifier</item>
+        <item quantity="many">%d nouveaux types d\'entrée à vérifier</item>
+        <item quantity="other">%d nouveaux types d\'entrée à vérifier</item>
+    </plurals>
+    <string name="adx_attr_volume_ml">Volume (ml)</string>
+    <string name="adx_attr_abv_pct" formatted="false">Alcool (% vol)</string>
+    <string name="adx_attr_alcohol_g">Alcool pur (g)</string>
+    <string name="adx_attr_kcal">Énergie (kcal)</string>
+    <string name="adx_attr_caffeine_mg">Caféine (mg)</string>
+    <string name="adx_attr_protein_g">Protéines (g)</string>
+    <string name="adx_attr_carbs_g">Glucides (g)</string>
+    <string name="adx_attr_fat_g">Lipides (g)</string>
+    <string name="adx_attr_fibre_g">Fibres (g)</string>
+    <string name="adx_label_channel">Nouveaux types d\'entrée</string>
+    <string name="adx_label_channel_description">Quand une autre application envoie un type d\'entrée que Kladde ne connaît pas encore</string>
+    <string name="adx_label_notification_title">Nouveau type d\'entrée de %1$s</string>
+    <string name="adx_label_notification_text">« %1$s » dans %2$s : qu\'est-ce que c\'est ?</string>
+    <string name="adx_label_notification_public">Nouveau type d\'entrée à vérifier</string>
+    <string name="adx_label_specify">Préciser</string>
+    <plurals name="adx_label_summary">
+        <item quantity="one">%d nouveau type d\'entrée</item>
+        <item quantity="many">%d nouveaux types d\'entrée</item>
+        <item quantity="other">%d nouveaux types d\'entrée</item>
+    </plurals>
+</resources>

@@ -1,0 +1,40 @@
+O Kladde é um caderno privado para o seu dia a dia: uma página do dia para contar como foi, rotinas que te lembram das coisas e entradas de outros apps. Tudo fica no seu celular, criptografado.
+
+O Kladde é jovem. Estão planejados registros próprios com gráficos, correlações, exportação e sincronização criptografada entre dispositivos.
+
+PÁGINA DO DIA
+• “Como foi o seu dia?” como nota, mais suas próprias palavras
+• Seus próprios campos: notas, números com unidade, sim/não ou texto – por ex. “jantar tarde”, “café: 3 xícaras”
+• Notas como números, tempo, rostinhos ou o quanto você se sente descansado
+• O tempo do dia, inserido à mão: céu, temperatura mínima e máxima
+• Sono: anote você mesmo ou importe do Health Connect se permitir – duração e uma nota de qualidade pelo sono profundo, com o app de origem
+• Uma faixa das últimas quatro semanas mostra quais dias estão concluídos, iniciados ou vazios
+• “Concluir o dia”, mesmo com campos vazios
+• “Registrar o dia” direto do ícone do app
+
+ROTINAS
+• Diárias, em certos dias da semana, a cada poucos dias, mensais (“1ª e 3ª segunda-feira”, “último dia do mês”) ou anuais (“1–12 de dezembro”)
+• Com ou sem horário – marque como feitas ou deixe simplesmente acontecer, como um compromisso
+• Condições: “esporte, mas não nos dias de coral” – se o coral for cancelado, o esporte volta
+• Mova ou cancele dias avulsos, ou adicione um extra
+• Pausas e férias para todas as rotinas ou só algumas, também por grupos como “Trabalho”
+• Mude uma programação a partir de uma data, sem reescrever o passado
+• Fusos horários: “às 18h onde eu estiver” ou fixo “às 18h de Berlim” em viagem
+• Visualizações: lista, semana ou mês, e uma lista de todas as rotinas
+• Se quiser, numa agenda própria do Kladde no seu celular
+
+LEMBRETES
+• No horário ou de 5 a 60 minutos antes, no minuto certo se você permitir
+• “Feito”, “Pular” e “Em 10 min” direto na notificação
+• Um lembrete diário para a página do dia, que não aparece se o dia estiver concluído
+• Seu próprio som de lembrete
+
+REGISTROS
+• Tudo o que você marcou ou anotou, com o horário
+• Valores de outros apps, por ex. bebidas do “Steppi's Beer Counter” – só de apps que você permite um a um, e que só podem escrever, nunca ler
+
+PRIVADO
+• O Kladde não tem permissão de internet: seus dados não podem sair do seu celular
+• O banco de dados é criptografado e só abre com uma chave do hardware seguro do celular, sua frase-senha ou sua chave de recuperação
+• Sem anúncios, sem análises, sem relatórios de falhas, sem conta, sem backup na nuvem
+• Política de privacidade: https://steppicrew.github.io/android-kladde/
