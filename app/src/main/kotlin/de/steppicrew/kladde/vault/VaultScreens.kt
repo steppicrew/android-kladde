@@ -2,14 +2,12 @@ package de.steppicrew.kladde.vault
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -20,14 +18,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import de.steppicrew.kladde.R
 import de.steppicrew.kladde.crypto.UnlockFailure
@@ -52,7 +47,7 @@ fun SetupScreen(
             action = stringResource(R.string.vault_create),
         ) { recoveryKey = create(it) }
     } else {
-        RecoveryKeyShown(shown, onFinished)
+        RecoveryKeyShown(shown, stringResource(R.string.vault_done), onFinished)
     }
 }
 
@@ -103,9 +98,10 @@ fun NewPassphraseScreen(vault: AppVault) {
 
 /** One secret and an unlock button; [submit] returns why it failed, or null when it opened. */
 @Composable
-private fun SecretEntry(
+internal fun SecretEntry(
     label: String,
     visible: Boolean,
+    action: String = stringResource(R.string.vault_unlock),
     submit: suspend (CharArray) -> UnlockFailure?,
 ) {
     val scope = rememberCoroutineScope()
@@ -128,7 +124,7 @@ private fun SecretEntry(
         },
         Modifier.fillMaxWidth(),
         enabled = text.isNotBlank() && !busy,
-    ) { Text(stringResource(if (busy) R.string.vault_working else R.string.vault_unlock)) }
+    ) { Text(if (busy) stringResource(R.string.vault_working) else action) }
 }
 
 @Composable
@@ -186,27 +182,6 @@ private fun NewPassphrase(
 }
 
 @Composable
-private fun RecoveryKeyShown(
-    recoveryKey: String,
-    onFinished: () -> Unit,
-) {
-    var written by remember { mutableStateOf(false) }
-    Screen(stringResource(R.string.vault_recovery_title), stringResource(R.string.vault_recovery_text)) {
-        // Four groups per line, as it is written down.
-        Text(
-            recoveryKey.split(' ').chunked(GROUPS_PER_LINE).joinToString("\n") { it.joinToString(" ") },
-            style = MaterialTheme.typography.titleMedium,
-            fontFamily = FontFamily.Monospace,
-        )
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Checkbox(written, onCheckedChange = { written = it })
-            Text(stringResource(R.string.vault_recovery_written))
-        }
-        Button(onClick = onFinished, Modifier.fillMaxWidth(), enabled = written) { Text(stringResource(R.string.vault_done)) }
-    }
-}
-
-@Composable
 private fun SecretField(
     label: String,
     value: String,
@@ -233,7 +208,7 @@ private fun SecretField(
 }
 
 @Composable
-private fun Screen(
+internal fun Screen(
     title: String,
     text: String?,
     content: @Composable () -> Unit,
@@ -246,12 +221,4 @@ private fun Screen(
         if (text != null) Text(text, style = MaterialTheme.typography.bodyMedium)
         content()
     }
-}
-
-private const val GROUPS_PER_LINE = 4
-
-@Preview
-@Composable
-private fun RecoveryKeyPreview() {
-    MaterialTheme { RecoveryKeyShown("EAQS EIZE EUTC OKBJ FIVS YLJO F4YD CMRT GQ2T MNZY HE5D WPB5 HY7Q EDYB") {} }
 }

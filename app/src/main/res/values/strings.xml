@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Kladde</string>
+    <string name="app_name" translatable="false">Kladde</string>
     <string name="empty_state">Nothing logged yet.</string>
     <string name="source_app">via %1$s</string>
     <string name="tab_entries">Entries</string>
     <string name="tab_routines">Routines</string>
     <string name="done_entry">Done: %1$s</string>
     <string name="vault_setup_title">Encrypt your data</string>
-    <string name="vault_setup_text">From now on, Kladde keeps everything on this phone encrypted. Choose a passphrase: a short sentence is easy to remember and hard to guess. You need it if this phone loses its key for Kladde, and on another phone.</string>
+    <string name="vault_setup_text">From now on Kladde keeps everything on this phone encrypted. Day to day it opens by itself, with a key this phone keeps safe. You need your passphrase if the phone loses that key (for example after a reset) and, later, on another phone. Next you get a recovery key: a spare in case you forget the passphrase. Choose a passphrase: a short sentence is easy to remember and hard to guess.</string>
     <string name="vault_passphrase">Passphrase</string>
     <string name="vault_passphrase_repeat">Passphrase again</string>
     <string name="vault_passphrase_short">At least %1$d characters</string>
@@ -15,8 +15,8 @@
     <string name="vault_create">Encrypt</string>
     <string name="vault_working">One moment…</string>
     <string name="vault_recovery_title">Your recovery key</string>
-    <string name="vault_recovery_text">Write it down and keep it somewhere safe, away from the phone. It opens Kladde if you forget the passphrase, and it is shown only now. Without the passphrase and the recovery key, nobody can get your data back.</string>
-    <string name="vault_recovery_written">I wrote it down</string>
+    <string name="vault_recovery_text">It stands in for your passphrase if you forget it: with it you open Kladde and choose a new one. Save it in your password manager or write it down, apart from the phone. It is shown only now. Without the passphrase and the recovery key nobody can get your data back, not even the developer.</string>
+    <string name="vault_recovery_written">I stored it safely</string>
     <string name="vault_done">Done: restart Kladde</string>
     <string name="vault_unlock_title">Unlock Kladde</string>
     <string name="vault_locked_text">This phone\'s key for Kladde is gone, for example after the phone was reset. Enter your passphrase or your recovery key.</string>
@@ -31,4 +31,13 @@
     <string name="vault_failed">Kladde could not be opened</string>
     <string name="vault_new_passphrase_title">Choose a new passphrase</string>
     <string name="vault_save">Save</string>
+    <string name="vault_recovery_copy">Copy</string>
+    <string name="vault_recovery_copied">Copied</string>
+    <string name="vault_recovery_copied_hint">Paste it into your password manager now. Kladde clears the clipboard when you tap “Done”.</string>
+    <string name="vault_new_recovery_title">New recovery key</string>
+    <string name="vault_new_recovery_text">The recovery key stands in for your passphrase if you forget it. Kladde makes a new one and shows it once; the old one stops working. Your data and your passphrase stay as they are. Enter your passphrase first.</string>
+    <string name="vault_new_recovery_create">Make a new key</string>
+    <string name="vault_cancel">Cancel</string>
+    <string name="menu">Menu</string>
+    <string name="vault_finished">Done</string>
 </resources>

@@ -11,6 +11,7 @@ import android.os.CancellationSignal
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,6 +22,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -36,6 +39,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -53,6 +57,7 @@ import de.steppicrew.kladde.routines.Reminders
 import de.steppicrew.kladde.routines.RoutinesScreen
 import de.steppicrew.kladde.vault.AppVault
 import de.steppicrew.kladde.vault.NewPassphraseScreen
+import de.steppicrew.kladde.vault.NewRecoveryKeyScreen
 import de.steppicrew.kladde.vault.SetupScreen
 import de.steppicrew.kladde.vault.UnlockScreen
 import java.time.Instant
@@ -83,6 +88,7 @@ class MainActivity : ComponentActivity() {
             val state by app.vault.state.collectAsStateWithLifecycle()
             val needsNewPassphrase by app.vault.needsNewPassphrase.collectAsStateWithLifecycle()
             var gateOpen by remember { mutableStateOf(app.gate.passed) }
+            var newRecoveryKey by rememberSaveable { mutableStateOf(false) }
             val pass = {
                 app.gate.pass()
                 gateOpen = true
@@ -105,7 +111,8 @@ class MainActivity : ComponentActivity() {
                             LaunchedEffect(Unit) { device?.invoke() }
                             UnlockScreen(app.vault, locked = false, device, onOpened = pass)
                         }
-                        else -> MainScreen(app)
+                        newRecoveryKey -> NewRecoveryKeyScreen(app.vault) { newRecoveryKey = false }
+                        else -> MainScreen(app, onNewRecoveryKey = { newRecoveryKey = true })
                     }
                 }
             }
@@ -114,7 +121,10 @@ class MainActivity : ComponentActivity() {
 
     /** The entries and routines tabs, once the vault is open. */
     @Composable
-    private fun MainScreen(app: KladdeApp) {
+    private fun MainScreen(
+        app: KladdeApp,
+        onNewRecoveryKey: () -> Unit,
+    ) {
         val trackers by app.trackerRepository.observeAll().collectAsStateWithLifecycle(emptyList())
         val points by app.dataPointRepository.observeRecent(RECENT).collectAsStateWithLifecycle(emptyList())
         val labels by app.subTypeLabelRepository.observeAll().collectAsStateWithLifecycle(emptyList())
@@ -127,17 +137,9 @@ class MainActivity : ComponentActivity() {
             requestedTab.value = null
         }
         Column {
-            PrimaryTabRow(selectedTabIndex = tab.ordinal) {
-                Tab(
-                    tab == MainTab.ENTRIES,
-                    onClick = { tab = MainTab.ENTRIES },
-                    text = { Text(stringResource(R.string.tab_entries)) },
-                )
-                Tab(
-                    tab == MainTab.ROUTINES,
-                    onClick = { tab = MainTab.ROUTINES },
-                    text = { Text(stringResource(R.string.tab_routines)) },
-                )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Tabs(tab, Modifier.weight(1f)) { tab = it }
+                MainMenu(onNewRecoveryKey)
             }
             when (tab) {
                 MainTab.ENTRIES -> {
@@ -192,6 +194,38 @@ class MainActivity : ComponentActivity() {
     /** A tap on a reminder opens the routines. */
     private fun shownByReminder(intent: Intent?): MainTab? =
         MainTab.ROUTINES.takeIf { intent?.getBooleanExtra(Reminders.EXTRA_SHOW_ROUTINES, false) == true }
+}
+
+@Composable
+private fun Tabs(
+    tab: MainTab,
+    modifier: Modifier,
+    onSelect: (MainTab) -> Unit,
+) {
+    PrimaryTabRow(selectedTabIndex = tab.ordinal, modifier) {
+        Tab(tab == MainTab.ENTRIES, onClick = { onSelect(MainTab.ENTRIES) }, text = { Text(stringResource(R.string.tab_entries)) })
+        Tab(tab == MainTab.ROUTINES, onClick = { onSelect(MainTab.ROUTINES) }, text = { Text(stringResource(R.string.tab_routines)) })
+    }
+}
+
+/** The menu beside the tabs: for now only a new recovery key. */
+@Composable
+private fun MainMenu(onNewRecoveryKey: () -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        IconButton(onClick = { open = true }) {
+            Icon(painterResource(R.drawable.ic_kladde_more), contentDescription = stringResource(R.string.menu))
+        }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.vault_new_recovery_title)) },
+                onClick = {
+                    open = false
+                    onNewRecoveryKey()
+                },
+            )
+        }
+    }
 }
 
 /** A small counter of labels still to look at, until there are none (docs/decisions/0002). */

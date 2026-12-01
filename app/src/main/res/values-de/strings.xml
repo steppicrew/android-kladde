@@ -6,7 +6,7 @@
     <string name="tab_routines">Routinen</string>
     <string name="done_entry">Erledigt: %1$s</string>
     <string name="vault_setup_title">Daten verschlüsseln</string>
-    <string name="vault_setup_text">Ab jetzt hält Kladde alles auf diesem Telefon verschlüsselt. Wähle eine Passphrase: Ein kurzer Satz ist leicht zu merken und schwer zu erraten. Du brauchst sie, wenn dieses Telefon seinen Schlüssel für Kladde verliert, und auf einem anderen Telefon.</string>
+    <string name="vault_setup_text">Ab jetzt hält Kladde alles auf diesem Telefon verschlüsselt. Im Alltag öffnet Kladde sich selbst, mit einem Schlüssel, den dieses Telefon sicher verwahrt. Deine Passphrase brauchst du, wenn das Telefon diesen Schlüssel verliert (z. B. nach dem Zurücksetzen), und später auf einem anderen Telefon. Danach bekommst du einen Wiederherstellungsschlüssel: den Ersatz, falls du die Passphrase vergisst. Wähle eine Passphrase: Ein kurzer Satz ist leicht zu merken und schwer zu erraten.</string>
     <string name="vault_passphrase">Passphrase</string>
     <string name="vault_passphrase_repeat">Passphrase noch einmal</string>
     <string name="vault_passphrase_short">Mindestens %1$d Zeichen</string>
@@ -14,8 +14,8 @@
     <string name="vault_create">Verschlüsseln</string>
     <string name="vault_working">Einen Moment…</string>
     <string name="vault_recovery_title">Dein Wiederherstellungsschlüssel</string>
-    <string name="vault_recovery_text">Schreib ihn auf und bewahre ihn sicher auf, nicht beim Telefon. Er öffnet Kladde, wenn du die Passphrase vergisst, und wird nur jetzt angezeigt. Ohne Passphrase und Wiederherstellungsschlüssel kann niemand deine Daten zurückholen.</string>
-    <string name="vault_recovery_written">Ich habe ihn aufgeschrieben</string>
+    <string name="vault_recovery_text">Er ersetzt deine Passphrase, wenn du sie vergisst: Mit ihm öffnest du Kladde und wählst eine neue. Speichere ihn in deinem Passwortmanager oder schreib ihn auf, getrennt vom Telefon. Er wird nur jetzt angezeigt. Ohne Passphrase und Wiederherstellungsschlüssel kann niemand deine Daten zurückholen, auch der Entwickler nicht.</string>
+    <string name="vault_recovery_written">Ich habe ihn sicher aufbewahrt</string>
     <string name="vault_done">Fertig: Kladde neu starten</string>
     <string name="vault_unlock_title">Kladde entsperren</string>
     <string name="vault_locked_text">Der Schlüssel dieses Telefons für Kladde fehlt, zum Beispiel nach einem Zurücksetzen. Gib deine Passphrase oder deinen Wiederherstellungsschlüssel ein.</string>
@@ -30,4 +30,13 @@
     <string name="vault_failed">Kladde ließ sich nicht öffnen</string>
     <string name="vault_new_passphrase_title">Neue Passphrase wählen</string>
     <string name="vault_save">Speichern</string>
+    <string name="vault_recovery_copy">Kopieren</string>
+    <string name="vault_recovery_copied">Kopiert</string>
+    <string name="vault_recovery_copied_hint">Füge ihn jetzt in deinen Passwortmanager ein. Kladde leert die Zwischenablage, sobald du auf „Fertig“ tippst.</string>
+    <string name="vault_new_recovery_title">Neuer Wiederherstellungsschlüssel</string>
+    <string name="vault_new_recovery_text">Der Wiederherstellungsschlüssel ersetzt deine Passphrase, wenn du sie vergisst. Kladde erstellt einen neuen und zeigt ihn einmal an; der alte gilt danach nicht mehr. Deine Daten und deine Passphrase bleiben, wie sie sind. Gib zuerst deine Passphrase ein.</string>
+    <string name="vault_new_recovery_create">Neuen Schlüssel erstellen</string>
+    <string name="vault_cancel">Abbrechen</string>
+    <string name="menu">Menü</string>
+    <string name="vault_finished">Fertig</string>
 </resources>

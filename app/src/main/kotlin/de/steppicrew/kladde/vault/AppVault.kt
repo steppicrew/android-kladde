@@ -89,23 +89,46 @@ class AppVault(
     /** Opens the vault with the passphrase; when already open, only checks it (the in-app gate). */
     suspend fun unlock(passphrase: CharArray): UnlockFailure? =
         withContext(Dispatchers.Default) {
-            val header = readHeader() ?: return@withContext UnlockFailure.NO_SUCH_SLOT
+            val header = headerFile.readHeader() ?: return@withContext UnlockFailure.NO_SUCH_SLOT
             opened(header, vault.unlock(header, passphrase))
         }
 
     /** Opens the vault with the recovery key; the caller then asks for a new passphrase. */
     suspend fun recover(recoveryKey: String): UnlockFailure? =
         withContext(Dispatchers.Default) {
-            val header = readHeader() ?: return@withContext UnlockFailure.NO_SUCH_SLOT
+            val header = headerFile.readHeader() ?: return@withContext UnlockFailure.NO_SUCH_SLOT
             opened(header, vault.recover(header, recoveryKey)).also { if (it == null) mutableNeedsPassphrase.value = true }
         }
 
     /** A new passphrase slot; the vault key and all data stay as they are. */
     suspend fun changePassphrase(passphrase: CharArray) =
         withContext(Dispatchers.Default) {
-            val header = checkNotNull(readHeader()) { "no vault" }
+            val header = checkNotNull(headerFile.readHeader()) { "no vault" }
             headerFile.write(vault.changePassphrase(header, checkNotNull(key) { "locked" }, passphrase).toJson())
             mutableNeedsPassphrase.value = false
+        }
+
+    /**
+     * A new recovery key in place of the old one, after the [passphrase] was checked: Kladde is
+     * open already, but whoever holds the unlocked phone must not get a key that opens the vault
+     * elsewhere. [onCreated] gets the key text to show once; returns why it failed, else null.
+     */
+    suspend fun newRecoveryKey(
+        passphrase: CharArray,
+        onCreated: (String) -> Unit,
+    ): UnlockFailure? =
+        withContext(Dispatchers.Default) {
+            val header = headerFile.readHeader() ?: return@withContext UnlockFailure.NO_SUCH_SLOT
+            when (val checked = vault.unlock(header, passphrase)) {
+                is Unlock.Failed -> checked.reason
+                is Unlock.Opened -> {
+                    checked.key.close()
+                    val (changed, recoveryKey) = vault.newRecoveryKey(header, checkNotNull(key) { "locked" })
+                    headerFile.write(changed.toJson())
+                    withContext(Dispatchers.Main) { onCreated(recoveryKey) }
+                    null
+                }
+            }
         }
 
     /** Debug builds: drops the key from memory, as a lost device slot would. */
@@ -135,15 +158,13 @@ class AppVault(
 
     private fun open(): State {
         if (!headerFile.baseFile.exists()) return State.NONE
-        val header = readHeader()
+        val header = headerFile.readHeader()
         val slot = runCatching { DeviceSlot.fromJson(slotFile.readFully().decodeToString()) }.getOrNull()
         val bytes = slot?.takeIf { header != null && it.vaultId == header.vaultId }?.let(deviceKey::unwrap)
         key = bytes?.let { VaultKey.of(it, sodium) }
         if (key == null) Log.w(TAG, "vault: device slot unusable, locked")
         return if (key == null) State.LOCKED else State.UNLOCKED
     }
-
-    private fun readHeader(): VaultHeader? = runCatching { VaultHeader.fromJson(headerFile.readFully().decodeToString()) }.getOrNull()
 
     private fun writeSlot(
         vaultId: String,
@@ -172,3 +193,5 @@ private fun AtomicFile.write(text: String) {
         throw e
     }
 }
+
+private fun AtomicFile.readHeader(): VaultHeader? = runCatching { VaultHeader.fromJson(readFully().decodeToString()) }.getOrNull()
