@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The languages Kladde ships, so Android offers them in its per-app language setting. Keep in
+    step with androidResources.localeFilters in app/build.gradle.kts. Indonesian is `in`, the
+    folder name.
+-->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="en" />
+    <locale android:name="de" />
+</locale-config>

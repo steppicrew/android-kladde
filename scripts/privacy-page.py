@@ -29,10 +29,12 @@ APP_NAME = "Kladde"
 
 # Android resource folder suffix → (BCP 47 tag, the language's own name, the hint that offers
 # it in its own words). The order is the link order; English first, as the default.
+# Android's folder names say pt-rBR and zh-rCN, and keep Indonesian under its old code `in`.
 LANGUAGES: dict[str, tuple[str, str, str]] = {
     "": ("en", "English", "This page is also available in English."),
     "de": ("de", "Deutsch", "Diese Seite gibt es auch auf Deutsch."),
 }
+RTL = {"ar"}
 
 # Reading order of the page.
 SECTIONS = [
@@ -61,11 +63,15 @@ OFFER = """<script>
   var pages = %s, here = %s;
   var wanted = navigator.languages || [navigator.language || ""];
   for (var i = 0; i < wanted.length; i++) {
-    var base = wanted[i].toLowerCase().split("-")[0];
-    if (!(base in pages)) continue;
-    if (base === here) return;
+    var tag = wanted[i].toLowerCase();
+    if (tag.indexOf("zh") === 0) tag = /hant|tw|hk|mo/.test(tag) ? "zh-tw" : "zh-cn";
+    var base = tag.split("-")[0], key = tag in pages ? tag : base in pages ? base : undefined;
+    // Another region of the same language before the next preference: pt-PT reads the Brazilian page.
+    for (var k in pages) if (key === undefined && k.split("-")[0] === base) key = k;
+    if (key === undefined) continue;
+    if (key === here) return;
     var a = document.createElement("a"), hint = document.getElementById("hint");
-    a.href = pages[base][0]; a.textContent = pages[base][1]; a.lang = base; a.hreflang = base;
+    a.href = pages[key][0]; a.textContent = pages[key][1]; a.lang = key; a.hreflang = key;
     hint.appendChild(a); hint.hidden = false;
     return;
   }
@@ -129,10 +135,10 @@ def render(values: dict[str, str], tag: str, tags: list[str], updated: str) -> s
         for t in tags
     )
     alternates = "\n".join(f'<link rel="alternate" hreflang="{t}" href="{page_name(t)}">' for t in tags)
-    offer = OFFER % (json.dumps({t: [page_name(t), hints[t]] for t in tags}, ensure_ascii=False), json.dumps(tag))
+    offer = OFFER % (json.dumps({t.lower(): [page_name(t), hints[t]] for t in tags}, ensure_ascii=False), json.dumps(tag.lower()))
     title = f"{APP_NAME} — {values['privacy_title']}"
     return f"""<!DOCTYPE html>
-<html lang="{tag}">
+<html lang="{tag}"{' dir="rtl"' if tag in RTL else ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
