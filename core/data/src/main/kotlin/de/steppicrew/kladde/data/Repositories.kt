@@ -2,6 +2,7 @@ package de.steppicrew.kladde.data
 
 import de.steppicrew.kladde.model.BlockRule
 import de.steppicrew.kladde.model.DataPoint
+import de.steppicrew.kladde.model.DayState
 import de.steppicrew.kladde.model.DiaryDay
 import de.steppicrew.kladde.model.ExternalSource
 import de.steppicrew.kladde.model.OccurrenceOverride
@@ -16,6 +17,7 @@ import de.steppicrew.kladde.model.TrackerRole
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
+import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
 
@@ -55,10 +57,42 @@ class DiaryRepository(
 
     fun observeRecent(limit: Int): Flow<List<DiaryDay>> = db.diary().observeRecent(limit).map { list -> list.map { it.toModel() } }
 
-    /** Saves the day's text; a blank one removes it. */
-    fun save(day: DiaryDay) {
-        if (day.text.isBlank()) db.diary().delete(day.date.toString()) else db.diary().save(day.toEntity())
+    /** Saves the day's text, keeping whether the day is completed; a blank, open day is removed. */
+    fun saveText(
+        date: LocalDate,
+        text: String,
+        now: Instant,
+    ) = change(date, now) { it.copy(text = text) }
+
+    /** Calls the day done ([completed]) or opens it again, keeping its text. */
+    fun setCompleted(
+        date: LocalDate,
+        completed: Boolean,
+        now: Instant,
+    ) = change(date, now) { it.copy(completedAt = if (completed) now else null) }
+
+    private fun change(
+        date: LocalDate,
+        now: Instant,
+        edit: (DiaryDay) -> DiaryDay,
+    ) = db.runInTransaction {
+        val stored = db.diary().find(date.toString())?.toModel() ?: DiaryDay(date, "", now)
+        val day = edit(stored).copy(updatedAt = now)
+        if (day.text.isBlank() && !day.isCompleted) db.diary().delete(date.toString()) else db.diary().save(day.toEntity())
     }
+
+    /** How far each day from [from] to [to] is filled in; days with nothing are left out. */
+    fun observeStates(
+        from: LocalDate,
+        to: LocalDate,
+    ): Flow<Map<LocalDate, DayState>> =
+        combine(
+            db.diary().observeRange(from.toString(), to.toString()),
+            db.dataPoints().observeDaysWithValues(from.toString(), to.toString()),
+        ) { days, withValues ->
+            val started = withValues.map(LocalDate::parse).associateWith { DayState.STARTED }
+            started + days.associate { LocalDate.parse(it.date) to if (it.completedAt != null) DayState.COMPLETED else DayState.STARTED }
+        }
 }
 
 class DataPointRepository(

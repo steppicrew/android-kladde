@@ -30,7 +30,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.steppicrew.kladde.model.DataPoint
-import de.steppicrew.kladde.model.DiaryDay
 import de.steppicrew.kladde.model.Ids
 import de.steppicrew.kladde.model.RATING_MAX
 import de.steppicrew.kladde.model.RATING_MIN
@@ -100,7 +99,7 @@ fun DayScreen(stores: DiaryStores) {
             unit = null,
             label = stringResource(R.string.diary_text),
             singleLine = false,
-        ) { typed -> io { stores.diary.save(DiaryDay(date, typed, Instant.now())) } }
+        ) { typed -> io { stores.diary.saveText(date, typed, Instant.now()) } }
         for (field in fields.filter { it.role == null }) {
             DayField(field, byTracker[field.id], date.toString()) { set(field, it) }
         }

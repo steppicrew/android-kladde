@@ -308,6 +308,22 @@ class MigrationTest {
         }
     }
 
+    @Test
+    fun `18 to 19 keeps days and routines, the days open, the routines not linked to the day page`() {
+        helper.createDatabase(DB, 18).use { db ->
+            db.execSQL("INSERT INTO diary_days (date, text, updated_at) VALUES ('2026-12-01', 'Gut', 0)")
+            db.execSQL(
+                "INSERT INTO routines (id, title, rrule, start_date, time, checkable, created_at, ignores_pauses) " +
+                    "VALUES ('r1', 'Tagebuch', 'FREQ=DAILY', '2026-12-01', '21:30', 1, 0, 0)",
+            )
+        }
+
+        helper.runMigrationsAndValidate(DB, 19, true).use { db ->
+            assertEquals(listOf("Gut|null"), db.rows("SELECT text, completed_at FROM diary_days"))
+            assertEquals(listOf("Tagebuch|null"), db.rows("SELECT title, day_page_offset FROM routines"))
+        }
+    }
+
     private fun androidx.sqlite.db.SupportSQLiteDatabase.rows(sql: String): List<String> =
         query(sql).use { cursor ->
             generateSequence {

@@ -24,6 +24,8 @@ internal data class TrackerEntity(
     @ColumnInfo(name = "on_day_page", defaultValue = "0") val onDayPage: Boolean = false,
     /** A [de.steppicrew.kladde.model.TrackerRole] name, or null for the user's own. */
     val role: String? = null,
+    /** A [de.steppicrew.kladde.model.RatingStyle] name; null for weather, the first look. */
+    @ColumnInfo(name = "rating_style") val ratingStyle: String? = null,
 )
 
 /**
@@ -66,6 +68,8 @@ internal data class DiaryDayEntity(
     @PrimaryKey val date: String,
     val text: String,
     @ColumnInfo(name = "updated_at") val updatedAt: Long,
+    /** When the user called the day done; null while it is open. */
+    @ColumnInfo(name = "completed_at") val completedAt: Long? = null,
 )
 
 /** What the user made of one sub type of a tracker; see docs/decisions/0002. */
@@ -113,6 +117,8 @@ internal data class RoutineEntity(
     @ColumnInfo(name = "in_calendar", defaultValue = "0") val inCalendar: Boolean = false,
     /** The title in the calendar; null for the routine's own. */
     @ColumnInfo(name = "calendar_title") val calendarTitle: String? = null,
+    /** Linked to the day page of the occurrence's day minus this many days; null for no link. */
+    @ColumnInfo(name = "day_page_offset") val dayPageOffset: Int? = null,
 )
 
 /** Done or skipped for one occurrence; the date is ISO yyyy-MM-dd, so text order is date order. */

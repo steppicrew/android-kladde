@@ -31,6 +31,8 @@ data class Tracker(
     val onDayPage: Boolean = false,
     /** What Kladde itself uses the tracker for; null for the user's own. */
     val role: TrackerRole? = null,
+    /** How a rating ([TrackerType.SCALE]) is shown; the value is 1 to 5 whatever the look. */
+    val ratingStyle: RatingStyle = RatingStyle.WEATHER,
 ) {
     /** This tracker with [subType] added at the end, or unchanged when it is null or known. */
     fun withSubType(subType: String?): Tracker = if (subType == null || subType in subTypes) this else copy(subTypes = subTypes + subType)
@@ -40,6 +42,13 @@ data class Tracker(
 enum class TrackerRole {
     /** "Wie war dein Tag?", 1 to 5. */
     DAY_RATING,
+}
+
+/** How a 1-to-5 rating looks on the day page. */
+enum class RatingStyle {
+    NUMBERS,
+    WEATHER,
+    FACES,
 }
 
 /** What the user can pick for a field of their own on the day page. */

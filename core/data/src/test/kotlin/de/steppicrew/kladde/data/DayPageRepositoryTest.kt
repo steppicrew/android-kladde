@@ -2,7 +2,7 @@ package de.steppicrew.kladde.data
 
 import androidx.test.core.app.ApplicationProvider
 import de.steppicrew.kladde.model.DataPoint
-import de.steppicrew.kladde.model.DiaryDay
+import de.steppicrew.kladde.model.DayState
 import de.steppicrew.kladde.model.Tracker
 import de.steppicrew.kladde.model.TrackerRole
 import de.steppicrew.kladde.model.TrackerType
@@ -82,11 +82,39 @@ class DayPageRepositoryTest {
     }
 
     @Test
-    fun `the day's text is saved, and a blank one removes it`() {
-        diary.save(DiaryDay(day, "Sonnig, viel geschafft", Instant.EPOCH))
+    fun `the day's text is saved, and a blank one removes the day while it is open`() {
+        diary.saveText(day, "Sonnig, viel geschafft", Instant.EPOCH)
         assertEquals("Sonnig, viel geschafft", runBlocking { diary.observe(day).first() }?.text)
 
-        diary.save(DiaryDay(day, " ", Instant.EPOCH))
+        diary.saveText(day, " ", Instant.EPOCH)
         assertNull(runBlocking { diary.observe(day).first() })
+    }
+
+    @Test
+    fun `a day can be completed without text, keeps its text, and is opened again`() {
+        diary.setCompleted(day, true, Instant.EPOCH)
+        assertEquals(true, runBlocking { diary.observe(day).first() }?.isCompleted)
+
+        diary.saveText(day, "Kurz", Instant.EPOCH.plusSeconds(1))
+        assertEquals(true to "Kurz", runBlocking { diary.observe(day).first() }?.let { it.isCompleted to it.text })
+
+        diary.setCompleted(day, false, Instant.EPOCH.plusSeconds(2))
+        diary.saveText(day, "", Instant.EPOCH.plusSeconds(3))
+        assertNull(runBlocking { diary.observe(day).first() })
+    }
+
+    @Test
+    fun `a day is completed, started by a value or by text, or not listed`() {
+        points.setDayValue(coffee("p1", 2.0, day.minusDays(2)))
+        diary.saveText(day.minusDays(1), "Text", Instant.EPOCH)
+        diary.setCompleted(day, true, Instant.EPOCH)
+        points.setDayValue(coffee("p2", 1.0, day))
+
+        val states = runBlocking { diary.observeStates(day.minusDays(3), day).first() }
+
+        assertEquals(
+            mapOf(day.minusDays(2) to DayState.STARTED, day.minusDays(1) to DayState.STARTED, day to DayState.COMPLETED),
+            states,
+        )
     }
 }

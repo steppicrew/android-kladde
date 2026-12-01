@@ -3,6 +3,7 @@ package de.steppicrew.kladde.data
 import de.steppicrew.kladde.model.DataPoint
 import de.steppicrew.kladde.model.DiaryDay
 import de.steppicrew.kladde.model.ExternalSource
+import de.steppicrew.kladde.model.RatingStyle
 import de.steppicrew.kladde.model.SubTypeLabel
 import de.steppicrew.kladde.model.SubTypeLabelStatus
 import de.steppicrew.kladde.model.Tracker
@@ -27,6 +28,7 @@ internal fun TrackerEntity.toModel() =
         source = if (sourcePackage != null && sourceStream != null) TrackerSource(sourcePackage, sourceStream) else null,
         onDayPage = onDayPage,
         role = role?.let { name -> TrackerRole.entries.firstOrNull { it.name == name } },
+        ratingStyle = RatingStyle.entries.firstOrNull { it.name == ratingStyle } ?: RatingStyle.WEATHER,
     )
 
 internal fun Tracker.toEntity() =
@@ -43,6 +45,7 @@ internal fun Tracker.toEntity() =
         sourceStream = source?.stream,
         onDayPage = onDayPage,
         role = role?.name,
+        ratingStyle = ratingStyle.name.takeIf { ratingStyle != RatingStyle.WEATHER },
     )
 
 internal fun DataPointEntity.toModel() =
@@ -86,9 +89,10 @@ internal fun DataPoint.toEntity(deleted: Boolean = false) =
         day = day?.toString(),
     )
 
-internal fun DiaryDayEntity.toModel() = DiaryDay(LocalDate.parse(date), text, Instant.ofEpochMilli(updatedAt))
+internal fun DiaryDayEntity.toModel() =
+    DiaryDay(LocalDate.parse(date), text, Instant.ofEpochMilli(updatedAt), completedAt?.let(Instant::ofEpochMilli))
 
-internal fun DiaryDay.toEntity() = DiaryDayEntity(date.toString(), text, updatedAt.toEpochMilli())
+internal fun DiaryDay.toEntity() = DiaryDayEntity(date.toString(), text, updatedAt.toEpochMilli(), completedAt?.toEpochMilli())
 
 internal fun SubTypeLabelEntity.toModel(): SubTypeLabel =
     SubTypeLabel(

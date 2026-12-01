@@ -47,6 +47,15 @@ internal interface DiaryDao {
 
     @Query("DELETE FROM diary_days WHERE date = :date")
     fun delete(date: String)
+
+    @Query("SELECT * FROM diary_days WHERE date = :date")
+    fun find(date: String): DiaryDayEntity?
+
+    @Query("SELECT * FROM diary_days WHERE date BETWEEN :from AND :to")
+    fun observeRange(
+        from: String,
+        to: String,
+    ): Flow<List<DiaryDayEntity>>
 }
 
 @Dao
@@ -94,6 +103,13 @@ internal interface DataPointDao {
 
     @Query("SELECT * FROM data_points WHERE day = :day AND deleted = 0")
     fun observeDay(day: String): Flow<List<DataPointEntity>>
+
+    /** The days from [from] to [to] that have any day value. */
+    @Query("SELECT DISTINCT day FROM data_points WHERE day BETWEEN :from AND :to AND deleted = 0")
+    fun observeDaysWithValues(
+        from: String,
+        to: String,
+    ): Flow<List<String>>
 
     @Query("SELECT * FROM data_points WHERE tracker_id = :trackerId AND day = :day")
     fun findDay(

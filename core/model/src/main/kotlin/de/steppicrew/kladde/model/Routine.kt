@@ -60,6 +60,11 @@ data class Routine(
     val inCalendar: Boolean = false,
     /** The title its calendar events get in place of [title], e.g. a vaguer one; null or blank for [title]. */
     val calendarTitle: String? = null,
+    /**
+     * Linked to the day page: its reminder opens the page of the occurrence's day minus this many
+     * days (0 that day, 1 the day before), and completing that page ticks it off. Null: no link.
+     */
+    val dayPageOffset: Int? = null,
 ) {
     /** The title in the phone's calendar. */
     val calendarName: String get() = calendarTitle?.takeIf { it.isNotBlank() }?.trim() ?: title
