@@ -15,6 +15,7 @@ import de.steppicrew.kladde.data.RoutineRepository
 import de.steppicrew.kladde.data.SubTypeLabelRepository
 import de.steppicrew.kladde.data.TrackerRepository
 import de.steppicrew.kladde.diary.DiaryStores
+import de.steppicrew.kladde.diary.HealthConnectSleep
 import de.steppicrew.kladde.model.CompletionStatus
 import de.steppicrew.kladde.model.RoutineCompletion
 import de.steppicrew.kladde.model.answeredByDayPage
@@ -58,7 +59,13 @@ class KladdeApp :
     override val routineExtraRepository by lazy { RoutineExtraRepository(database) }
     val routineHistoryRepository by lazy { RoutineHistoryRepository(database) }
     val diaryStores by lazy {
-        DiaryStores(trackerRepository, dataPointRepository, DiaryRepository(database), onCompleted = ::answerDayPage)
+        DiaryStores(
+            trackerRepository,
+            dataPointRepository,
+            DiaryRepository(database),
+            onCompleted = ::answerDayPage,
+            sleep = HealthConnectSleep(this),
+        )
     }
 
     /** Ticks off the routines linked to [day]'s page, so their reminders stay away. */

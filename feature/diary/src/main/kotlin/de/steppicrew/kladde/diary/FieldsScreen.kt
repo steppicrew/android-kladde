@@ -43,6 +43,8 @@ import java.time.Instant
 @Composable
 internal fun FieldsScreen(
     fields: List<Tracker>,
+    /** The sleep section ([SleepSection]). */
+    sleep: @Composable () -> Unit,
     onSave: (Tracker) -> Unit,
     /** Adds the day's weather fields; null while they are on the page. */
     onAddWeather: (() -> Unit)?,
@@ -77,6 +79,8 @@ internal fun FieldsScreen(
             TextButton(onClick = onAddWeather) { Text(stringResource(R.string.diary_weather_add)) }
             Text(stringResource(R.string.diary_weather_add_hint), style = MaterialTheme.typography.bodySmall)
         }
+        HorizontalDivider()
+        sleep()
     }
 }
 

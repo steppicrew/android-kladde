@@ -2,6 +2,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- The in-app gate asks for fingerprint or screen lock (ADR 0003); a normal permission. -->
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <!-- Sleep from Health Connect, only if the user allows it there (ADR 0004). Read only. -->
+    <uses-permission android:name="android.permission.health.READ_SLEEP" />
+    <queries>
+        <!-- Health Connect as an app, before Android 14. -->
+        <package android:name="com.google.android.apps.healthdata" />
+    </queries>
     <application
         android:name=".KladdeApp"
         android:allowBackup="false"
@@ -19,5 +25,24 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Why Kladde reads sleep: Health Connect links here (Android 13 and older). -->
+        <activity
+            android:name=".HealthPermissionsActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
+            </intent-filter>
+        </activity>
+        <!-- The same from Android 14, where Health Connect is part of the system. -->
+        <activity-alias
+            android:name="ViewPermissionUsageActivity"
+            android:exported="true"
+            android:permission="android.permission.START_VIEW_PERMISSION_USAGE"
+            android:targetActivity=".HealthPermissionsActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+                <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+            </intent-filter>
+        </activity-alias>
     </application>
 </manifest>

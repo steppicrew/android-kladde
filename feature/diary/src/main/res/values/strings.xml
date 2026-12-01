@@ -69,4 +69,15 @@
         <item>snow</item>
         <item>thunderstorm</item>
     </string-array>
+    <string name="diary_sleep">Sleep</string>
+    <string name="diary_sleep_add">Add sleep fields</string>
+    <string name="diary_sleep_duration">Sleep</string>
+    <string name="diary_sleep_quality">Sleep quality</string>
+    <string name="diary_sleep_connect">Take sleep from Health Connect</string>
+    <string name="diary_sleep_connect_hint">Optional. Kladde asks Health Connect for permission to read sleep only. When you open a day, it takes over the night that ended that day: how long you slept, and a quality rating from the share of deep sleep (1 below 8 %, 5 from 20 %), if your sleep app records sleep stages. You can change both; a value you changed or cleared stays as you left it.</string>
+    <string name="diary_sleep_allowed">Sleep is taken over from Health Connect when you open a day. You can see or take back the permission in Health Connect.</string>
+    <string name="diary_sleep_settings">Open Health Connect</string>
+    <string name="diary_sleep_unavailable">Health Connect isn\'t available on this device, so sleep can only be entered by hand.</string>
+    <string name="diary_source_health_connect">From Health Connect (%1$s)</string>
+    <string name="diary_source_health_connect_edited">From Health Connect (%1$s), changed by hand</string>
 </resources>

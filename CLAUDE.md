@@ -324,10 +324,15 @@ Locked vault + notification actions:
    Open-Meteo, CC BY 4.0) and sends it to Kladde through ADX, mapped onto these three trackers by
    their roles and sky codes. Kladde keeps no `INTERNET` permission; that app carries the
    location/network part and its own privacy policy.
-3. **Health Connect** (opt-in): sleep duration and a sleep quality rating (1–5) derived from the
-   deep-sleep share, for the day you wake up; the source is kept and shown (by hand, an app via
-   ADX, Health Connect with the writing app, or a Health Connect value changed by hand). Needs the
-   Play Console Health Connect declaration and a privacy policy section in the same release.
+3. **Health Connect** (opt-in). **Built** (ADR 0004). "Schlaf aus Health Connect übernehmen" under
+   "Felder verwalten" adds the sleep fields (`SLEEP_ROLES`: hours, quality 1–5 as faces) and asks
+   for `READ_SLEEP` only. Opening a day reads the night that ended on it (`HealthConnectSleep`,
+   `sleepFor`; one app per night) and takes it over (`importDayValue`); quality comes from the
+   deep-sleep share. The source is kept and shown under the field ("Aus Health Connect (app)",
+   "…, von Hand geändert"); a value changed or cleared by hand stays (DB 20). Foreground only, no
+   background permission. Debug: `cmd sleep:demo` writes a made-up night (needs
+   `pm grant … android.permission.health.WRITE_SLEEP`, debug manifest only). **Play Console:** the
+   release that ships it needs the Health Connect declaration.
 4. Later: correlations ("Auswertungen").
 
 ## Integration API for other apps: ADX
@@ -474,7 +479,8 @@ Privacy policy (linked from Play): https://steppicrew.github.io/android-kladde/
   as the behaviour.** It currently promises: no `INTERNET` permission, no analytics /
   crash reporting / ads, data only in app-private storage, cloud backup off
   (`allowBackup="false"`), reminders show the routine's name, also on the lock screen, chosen
-  routines go unencrypted into a local Kladde calendar (no account, no other calendar read), ADX senders write-only and approved per app + cert, new entry
+  routines go unencrypted into a local Kladde calendar (no account, no other calendar read), sleep is
+  read from Health Connect only if the user turns it on (read only, while a day is open), ADX senders write-only and approved per app + cert, new entry
   types asked about in the app and by a notification without details on the lock screen. Adding
   sync, export, a revoke screen or at-rest encryption means updating it.
 - Play Console declarations must match the shipped build — **remind the owner to update
@@ -487,6 +493,8 @@ Privacy policy (linked from Play): https://steppicrew.github.io/android-kladde/
     leaves the device). The release that adds sync (WebDAV or hosted) must re-check it
     against Google's current definition of "collected", even for E2EE data; the hosted
     service most likely needs **Ja**. User-initiated share-sheet export should not change it.
+  - *Health Connect* (ADR 0004): the release that ships `READ_SLEEP` needs the Health Connect
+    declaration in the Play Console (sleep, read, why) and the policy's Health Connect section live.
 - A new language needs a complete `values-<lang>/privacy.xml` and an entry in the
   script's `LANGUAGES`; the script refuses partial translations.
 ## Coding conventions

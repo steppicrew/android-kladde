@@ -42,4 +42,6 @@
     <string name="vault_finished">Done</string>
     <string name="tab_day">Day</string>
     <string name="shortcut_day">Log the day</string>
+    <string name="health_policy_link">The full privacy policy: steppicrew.github.io/android-kladde</string>
+    <string name="health_close">Close</string>
 </resources>

@@ -26,6 +26,10 @@ If you turn on a reminder for a routine, Kladde shows a notification with the ro
 
 If you turn on “Show in calendar” for a routine, Kladde asks for access to calendars and puts that routine's dates and times, under its name or a title you choose, into a calendar of its own on your device, from a week ago to eight weeks ahead. Calendar apps show it, and apps you allowed to read calendars can read it: it is not encrypted there. Kladde doesn't sync this calendar to any account and reads no other calendar. Turning the switch off for every routine deletes Kladde's calendar.
 
+## Health Connect
+
+Only if you turn it on, Kladde reads your sleep from Health Connect, Android's store for health data on your device, into which apps such as your watch's app write. Kladde asks for permission to read sleep and nothing else, never writes to Health Connect, and reads only while you have a day open in Kladde: the night that ended that day. It keeps how long you slept, a sleep quality rating worked out from the share of deep sleep, and which app recorded the night, encrypted like all your entries. This data is used only to show it to you in Kladde, for example next to your diary; it is never sent anywhere, shared, or used for advertising. You can take the permission back in Health Connect at any time; what Kladde took over until then stays in Kladde until you delete it.
+
 ## No sharing
 
 Your data is never shared with anyone, including the developer. The app contains no third-party code that receives it.

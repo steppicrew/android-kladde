@@ -69,4 +69,15 @@
         <item>Schnee</item>
         <item>Gewitter</item>
     </string-array>
+    <string name="diary_sleep">Schlaf</string>
+    <string name="diary_sleep_add">Schlaf-Felder hinzufügen</string>
+    <string name="diary_sleep_duration">Schlaf</string>
+    <string name="diary_sleep_quality">Schlafqualität</string>
+    <string name="diary_sleep_connect">Schlaf aus Health Connect übernehmen</string>
+    <string name="diary_sleep_connect_hint">Freiwillig. Kladde bittet Health Connect nur um Lesezugriff auf Schlaf. Öffnest du einen Tag, übernimmt Kladde die Nacht, die an diesem Tag endete: wie lange du geschlafen hast, und eine Bewertung aus dem Tiefschlafanteil (1 unter 8 %, 5 ab 20 %), wenn deine Schlaf-App Schlafphasen erfasst. Du kannst beides ändern; was du geändert oder gelöscht hast, bleibt so.</string>
+    <string name="diary_sleep_allowed">Schlaf wird aus Health Connect übernommen, wenn du einen Tag öffnest. Den Zugriff siehst du in Health Connect und kannst ihn dort zurücknehmen.</string>
+    <string name="diary_sleep_settings">Health Connect öffnen</string>
+    <string name="diary_sleep_unavailable">Health Connect gibt es auf diesem Gerät nicht, Schlaf geht hier nur von Hand.</string>
+    <string name="diary_source_health_connect">Aus Health Connect (%1$s)</string>
+    <string name="diary_source_health_connect_edited">Aus Health Connect (%1$s), von Hand geändert</string>
 </resources>

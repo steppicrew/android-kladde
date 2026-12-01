@@ -12,4 +12,6 @@ class DiaryStores(
     val diary: DiaryRepository,
     /** Called after the user completed [LocalDate]'s page: ticks off the routines linked to it. */
     val onCompleted: suspend (LocalDate) -> Unit = {},
+    /** Sleep from Health Connect, if the user allows it. */
+    val sleep: HealthConnectSleep? = null,
 )

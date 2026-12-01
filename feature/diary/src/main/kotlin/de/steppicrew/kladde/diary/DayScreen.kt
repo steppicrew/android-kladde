@@ -35,6 +35,7 @@ import de.steppicrew.kladde.model.DataPoint
 import de.steppicrew.kladde.model.Ids
 import de.steppicrew.kladde.model.RATING_MAX
 import de.steppicrew.kladde.model.RATING_MIN
+import de.steppicrew.kladde.model.SLEEP_ROLES
 import de.steppicrew.kladde.model.Tracker
 import de.steppicrew.kladde.model.TrackerRole
 import de.steppicrew.kladde.model.TrackerType
@@ -94,6 +95,13 @@ fun DayScreen(
         val weatherNames = WEATHER_ROLES.associateWith { stringResource(weatherName(it)) }
         FieldsScreen(
             fields.filter { it.role != TrackerRole.DAY_RATING },
+            sleep = {
+                SleepSection(
+                    stores.sleep,
+                    stores.trackers,
+                    onPage = fields.any { it.role in SLEEP_ROLES },
+                ) { block -> scope.launch { block() } }
+            },
             onSave = { tracker -> io { stores.trackers.save(tracker) } },
             onAddWeather =
                 {
@@ -124,6 +132,7 @@ private fun DayContent(
         stores.diary.observeStates(today.minusDays(STRIP_DAYS - 1L), today)
     }.collectAsStateWithLifecycle(emptyMap())
     val byTracker = values.associateBy { it.trackerId }
+    SleepImport(stores.sleep, stores.points, date, fields)
     val set = {
         tracker: Tracker,
         value: FieldValue?,

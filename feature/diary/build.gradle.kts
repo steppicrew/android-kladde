@@ -43,6 +43,8 @@ dependencies {
     implementation(libs.compose.ui.tooling.preview)
     implementation(libs.activity.compose)
     implementation(libs.lifecycle.runtime.compose)
+    // Reads sleep from Health Connect, on the device only (ADR 0004).
+    implementation(libs.health.connect.client)
     debugImplementation(libs.compose.ui.tooling)
 
     testImplementation(libs.junit)

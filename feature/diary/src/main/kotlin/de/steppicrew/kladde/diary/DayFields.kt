@@ -64,6 +64,7 @@ internal fun DayField(
                     onChange(parseNumber(text)?.let { FieldValue.Number(it) })
                 }
         }
+        sourceText(point)?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
     }
 }
 

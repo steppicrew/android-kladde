@@ -2,6 +2,8 @@
 <!-- Tells the debug build apart from a real install on the home screen and in sender pickers. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+    <!-- Only for the debug cmd sleep:demo, which writes a made-up night. Never in a release. -->
+    <uses-permission android:name="android.permission.health.WRITE_SLEEP" />
     <application
         android:label="[D] Kladde"
         tools:replace="android:label" />

@@ -41,6 +41,7 @@ SECTIONS = [
     "other_apps",
     "reminders",
     "calendar",
+    "health",
     "sharing",
     "control",
     "changes",

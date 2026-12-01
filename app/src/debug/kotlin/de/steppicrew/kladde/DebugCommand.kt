@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.first
 /**
  * Debug builds only: `adb shell am start -n de.steppicrew.kladde.debug/de.steppicrew.kladde.MainActivity -e cmd <cmd>`.
  * Commands: lock (drops the vault key, as a lost device slot would), gate (asks for the gate again),
- * status, tab:entries, tab:routines, demo:de / demo:en (made-up data for
+ * status, tab:entries, tab:routines, sleep:demo (a made-up night into Health Connect), demo:de / demo:en (made-up data for
  * screenshots, only into an empty app), view:list / view:week / view:month (the routines view, read
  * when the screen opens: start with -S). Logs under tag "Kladde" without any user content. Returns
  * the tab to show, if the command named one.
@@ -38,6 +38,7 @@ object DebugCommand {
                     )
                 }
             "demo:de", "demo:en" -> DemoData.fill(app, german = cmd == "demo:de")
+            "sleep:demo" -> DemoSleep.write(app)
             "view:list", "view:week", "view:month" ->
                 app
                     .getSharedPreferences("routines", Context.MODE_PRIVATE)

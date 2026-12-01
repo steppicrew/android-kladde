@@ -122,6 +122,8 @@ dependencies {
     implementation(libs.activity.compose)
     implementation(libs.lifecycle.runtime.compose)
     debugImplementation(libs.compose.ui.tooling)
+    // The debug-only sleep:demo command writes a made-up night into Health Connect.
+    debugImplementation(libs.health.connect.client)
 
     androidTestImplementation(libs.junit)
     androidTestImplementation(libs.androidx.test.runner)
