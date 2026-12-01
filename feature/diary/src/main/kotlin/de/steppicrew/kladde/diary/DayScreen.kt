@@ -35,6 +35,7 @@ import de.steppicrew.kladde.model.DataPoint
 import de.steppicrew.kladde.model.Ids
 import de.steppicrew.kladde.model.RATING_MAX
 import de.steppicrew.kladde.model.RATING_MIN
+import de.steppicrew.kladde.model.RatingStyle
 import de.steppicrew.kladde.model.SLEEP_ROLES
 import de.steppicrew.kladde.model.Tracker
 import de.steppicrew.kladde.model.TrackerRole
@@ -86,6 +87,7 @@ fun DayScreen(
                     scaleMin = RATING_MIN,
                     scaleMax = RATING_MAX,
                     onDayPage = true,
+                    ratingStyle = RatingStyle.FACES,
                 )
             }
         }
@@ -94,7 +96,7 @@ fun DayScreen(
     if (managing) {
         val weatherNames = WEATHER_ROLES.associateWith { stringResource(weatherName(it)) }
         FieldsScreen(
-            fields.filter { it.role != TrackerRole.DAY_RATING },
+            fields,
             sleep = {
                 SleepSection(
                     stores.sleep,

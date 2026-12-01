@@ -81,6 +81,7 @@ internal fun Rating(
                 RatingStyle.NUMBERS -> R.array.diary_numbers
                 RatingStyle.WEATHER -> R.array.diary_weather
                 RatingStyle.FACES -> R.array.diary_faces
+                RatingStyle.SLEEP -> R.array.diary_sleepy
             },
         )
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {

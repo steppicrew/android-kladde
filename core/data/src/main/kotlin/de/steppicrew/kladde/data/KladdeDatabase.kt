@@ -25,7 +25,7 @@ import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
         RoutineGroupEntity::class,
         DiaryDayEntity::class,
     ],
-    version = 20,
+    version = 21,
     // Each step only adds: 2 sub_type_labels, 3 columns to it, 4 the routine tables, 5 block_rules,
     // 6 occurrence_overrides, 7 routine_pauses, 8 routine_extras, 9 routine_schedule_versions,
     // 10 routines.ignores_pauses, 11 occurrence_overrides.new_time and routine_completions.done_at,
@@ -34,6 +34,7 @@ import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
     // 17 routines.in_calendar and calendar_title, 18 the day page (trackers.on_day_page and role,
     // data_points.day, diary_days), 19 trackers.rating_style, diary_days.completed_at and
     // routines.day_page_offset, 20 data_points.import_system, import_app and import_value.
+    // 21 changes no table: new looks for two ratings ([MIGRATION_20_21]).
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
         AutoMigration(from = 2, to = 3),
@@ -90,7 +91,7 @@ abstract class KladdeDatabase : RoomDatabase() {
             context: Context,
             key: ByteArray? = null,
         ): KladdeDatabase {
-            val builder = Room.databaseBuilder(context, KladdeDatabase::class.java, NAME).addMigrations(MIGRATION_14_15)
+            val builder = Room.databaseBuilder(context, KladdeDatabase::class.java, NAME).addMigrations(MIGRATION_14_15, MIGRATION_20_21)
             if (key != null) {
                 DatabaseEncryption.migrate(context, NAME, key)
                 DatabaseEncryption.loaded
@@ -128,5 +129,18 @@ internal val MIGRATION_14_15 =
                 "DELETE FROM routine_schedule_versions WHERE valid_from = " +
                     "(SELECT MIN(v.valid_from) FROM routine_schedule_versions v WHERE v.routine_id = routine_schedule_versions.routine_id)",
             )
+        }
+    }
+
+/**
+ * The day's rating ("Wie war dein Tag?") was shown as weather, with no way to change it; the owner
+ * wants faces. Sleep quality gets the "how rested" faces. Only the default looks change: the values
+ * stay, and the day rating's look can now be chosen like any other.
+ */
+internal val MIGRATION_20_21 =
+    object : Migration(20, 21) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("UPDATE trackers SET rating_style = 'FACES' WHERE role = 'DAY_RATING' AND rating_style IS NULL")
+            db.execSQL("UPDATE trackers SET rating_style = 'SLEEP' WHERE role = 'SLEEP_QUALITY' AND rating_style = 'FACES'")
         }
     }

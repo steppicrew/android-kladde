@@ -160,7 +160,7 @@ private suspend fun TrackerRepository.addSleep(names: Map<TrackerRole, String>) 
                         scaleMin = RATING_MIN.takeIf { rating },
                         scaleMax = RATING_MAX.takeIf { rating },
                         onDayPage = true,
-                        ratingStyle = RatingStyle.FACES,
+                        ratingStyle = RatingStyle.SLEEP,
                     )
                 }
             if (!tracker.onDayPage) save(tracker.copy(onDayPage = true))

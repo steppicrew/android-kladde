@@ -80,4 +80,11 @@
     <string name="diary_sleep_unavailable">Health Connect isn\'t available on this device, so sleep can only be entered by hand.</string>
     <string name="diary_source_health_connect">From Health Connect (%1$s)</string>
     <string name="diary_source_health_connect_edited">From Health Connect (%1$s), changed by hand</string>
+    <string-array name="diary_sleepy">
+        <item>1 of 5: wrecked</item>
+        <item>2 of 5: tired</item>
+        <item>3 of 5: so-so</item>
+        <item>4 of 5: rested</item>
+        <item>5 of 5: refreshed</item>
+    </string-array>
 </resources>

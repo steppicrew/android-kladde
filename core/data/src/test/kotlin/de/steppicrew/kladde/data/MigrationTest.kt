@@ -338,6 +338,29 @@ class MigrationTest {
         }
     }
 
+    @Test
+    fun `20 to 21 shows the day rating as faces and sleep quality as how rested, others unchanged`() {
+        helper.createDatabase(DB, 20).use { db ->
+            for ((id, role, style) in listOf(
+                Triple("day", "'DAY_RATING'", "NULL"),
+                Triple("sleep", "'SLEEP_QUALITY'", "'FACES'"),
+                Triple("own", "NULL", "NULL"),
+            )) {
+                db.execSQL(
+                    "INSERT INTO trackers (id, name, type, created_at, sub_types, on_day_page, role, rating_style) " +
+                        "VALUES ('$id', '$id', 'SCALE', 0, '', 1, $role, $style)",
+                )
+            }
+        }
+
+        helper.runMigrationsAndValidate(DB, 21, true, MIGRATION_20_21).use { db ->
+            assertEquals(
+                listOf("day|FACES", "own|null", "sleep|SLEEP"),
+                db.rows("SELECT id, rating_style FROM trackers ORDER BY id"),
+            )
+        }
+    }
+
     private fun androidx.sqlite.db.SupportSQLiteDatabase.rows(sql: String): List<String> =
         query(sql).use { cursor ->
             generateSequence {

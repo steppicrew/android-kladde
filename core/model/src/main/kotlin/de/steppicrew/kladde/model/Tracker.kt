@@ -76,6 +76,9 @@ enum class RatingStyle {
     NUMBERS,
     WEATHER,
     FACES,
+
+    /** How rested: wrecked to refreshed, for sleep quality. */
+    SLEEP,
 }
 
 /** What the user can pick for a field of their own on the day page. */

@@ -15,12 +15,16 @@ internal val WEATHER = listOf("⛈️", "🌧️", "☁️", "⛅", "☀️")
 /** The same as faces, worst first. */
 internal val FACES = listOf("😫", "🙁", "😐", "🙂", "😄")
 
+/** How rested, worst first: for sleep quality. */
+internal val SLEEPY = listOf("😵", "🥱", "😐", "🙂", "😌")
+
 /** What a rating of 1 to 5 looks like in [style], worst first. */
 internal fun symbols(style: RatingStyle): List<String> =
     when (style) {
         RatingStyle.NUMBERS -> (1..WEATHER.size).map { it.toString() }
         RatingStyle.WEATHER -> WEATHER
         RatingStyle.FACES -> FACES
+        RatingStyle.SLEEP -> SLEEPY
     }
 
 /** The kinds of sky ([WEATHER_SKIES]) as shown, in the same order. */

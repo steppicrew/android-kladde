@@ -80,4 +80,11 @@
     <string name="diary_sleep_unavailable">Health Connect gibt es auf diesem Gerät nicht, Schlaf geht hier nur von Hand.</string>
     <string name="diary_source_health_connect">Aus Health Connect (%1$s)</string>
     <string name="diary_source_health_connect_edited">Aus Health Connect (%1$s), von Hand geändert</string>
+    <string-array name="diary_sleepy">
+        <item>1 von 5: wie gerädert</item>
+        <item>2 von 5: müde</item>
+        <item>3 von 5: geht so</item>
+        <item>4 von 5: ausgeschlafen</item>
+        <item>5 von 5: bestens erholt</item>
+    </string-array>
 </resources>
