@@ -33,6 +33,7 @@ APP_NAME = "Kladde"
 LANGUAGES: dict[str, tuple[str, str, str]] = {
     "": ("en", "English", "This page is also available in English."),
     "de": ("de", "Deutsch", "Diese Seite gibt es auch auf Deutsch."),
+    "es": ("es", "Español", "Esta página también está disponible en español."),
 }
 RTL = {"ar"}
 

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diary_rating_field">¿Qué tal tu día?</string>
+    <string name="diary_text">Con tus palabras</string>
+    <string name="diary_today">Hoy, %1$s</string>
+    <string name="diary_yes">Sí</string>
+    <string name="diary_no">No</string>
+    <string name="diary_no_fields">Añade tus propios campos, como «Cena tardía» o «Café», para anotarlos cada día.</string>
+    <string name="diary_manage_fields">Gestionar campos</string>
+    <string name="diary_fields">Tus campos</string>
+    <string name="diary_fields_hint">Se preguntan en la página del día. Una valoración va de 1 (peor) a 5 (mejor) y se muestra como números, tiempo o caras.</string>
+    <string name="diary_field_add">Añadir campo</string>
+    <string name="diary_field_new">Nuevo campo</string>
+    <string name="diary_field_change">Cambiar campo</string>
+    <string name="diary_field_name">Nombre</string>
+    <string name="diary_field_unit">Unidad (opcional)</string>
+    <string name="diary_field_remove">Dejar de preguntar</string>
+    <string name="diary_field_remove_hint">Los valores anotados hasta ahora se conservan.</string>
+    <string name="diary_type_rating">Valoración</string>
+    <string name="diary_type_number">Número</string>
+    <string name="diary_type_yes_no">Sí / no</string>
+    <string name="diary_type_text">Texto</string>
+    <string name="diary_save">Guardar</string>
+    <string name="diary_cancel">Cancelar</string>
+    <string name="diary_back">Atrás</string>
+    <string-array name="diary_weather">
+        <item>1 de 5: tormenta</item>
+        <item>2 de 5: lluvia</item>
+        <item>3 de 5: nublado</item>
+        <item>4 de 5: parcialmente soleado</item>
+        <item>5 de 5: soleado</item>
+    </string-array>
+    <string name="diary_day_before">Día anterior</string>
+    <string name="diary_day_after">Día siguiente</string>
+    <string name="diary_field_look">Aspecto</string>
+    <string-array name="diary_numbers">
+        <item>1 de 5</item>
+        <item>2 de 5</item>
+        <item>3 de 5</item>
+        <item>4 de 5</item>
+        <item>5 de 5</item>
+    </string-array>
+    <string-array name="diary_faces">
+        <item>1 de 5: fatal</item>
+        <item>2 de 5: triste</item>
+        <item>3 de 5: neutral</item>
+        <item>4 de 5: contento</item>
+        <item>5 de 5: feliz</item>
+    </string-array>
+    <string name="diary_complete">Completar el día</string>
+    <string name="diary_complete_hint">También con campos vacíos: el día se marca con ✓ y un recordatorio vinculado a él no aparece.</string>
+    <string name="diary_completed">✓ Día completado</string>
+    <string name="diary_reopen">Volver a abrir</string>
+    <string name="diary_state_completed">completado</string>
+    <string name="diary_state_started">empezado</string>
+    <string name="diary_state_empty">nada todavía</string>
+    <string name="diary_weather_add">Añadir el tiempo del día</string>
+    <string name="diary_weather_add_hint">Tres campos: el cielo, la temperatura mínima y la máxima, introducidos a mano.</string>
+    <string name="diary_weather_sky">Tiempo</string>
+    <string name="diary_weather_low">Temperatura mínima</string>
+    <string name="diary_weather_high">Temperatura máxima</string>
+    <string name="diary_type_sky">Cielo</string>
+    <string-array name="diary_sky">
+        <item>soleado</item>
+        <item>parcialmente nublado</item>
+        <item>nublado</item>
+        <item>niebla</item>
+        <item>lluvia</item>
+        <item>nieve</item>
+        <item>tormenta</item>
+    </string-array>
+    <string name="diary_sleep">Sueño</string>
+    <string name="diary_sleep_add">Añadir campos de sueño</string>
+    <string name="diary_sleep_duration">Sueño</string>
+    <string name="diary_sleep_quality">Calidad del sueño</string>
+    <string name="diary_sleep_connect">Tomar el sueño de Health Connect</string>
+    <string name="diary_sleep_connect_hint">Opcional. Kladde pide a Health Connect permiso solo para leer el sueño. Cuando abres un día, toma la noche que terminó ese día: cuánto dormiste y una valoración de calidad según la proporción de sueño profundo (1 por debajo del 8 %, 5 a partir del 20 %), si tu app de sueño registra las fases. Puedes cambiar ambos; un valor que cambiaste o borraste se queda como lo dejaste.</string>
+    <string name="diary_sleep_allowed">El sueño se toma de Health Connect cuando abres un día. Puedes ver o retirar el permiso en Health Connect.</string>
+    <string name="diary_sleep_settings">Abrir Health Connect</string>
+    <string name="diary_sleep_unavailable">Health Connect no está disponible en este dispositivo, así que el sueño solo se puede introducir a mano.</string>
+    <string name="diary_source_health_connect">De Health Connect (%1$s)</string>
+    <string name="diary_source_health_connect_edited">De Health Connect (%1$s), cambiado a mano</string>
+    <string-array name="diary_sleepy">
+        <item>1 de 5: destrozado</item>
+        <item>2 de 5: cansado</item>
+        <item>3 de 5: regular</item>
+        <item>4 de 5: descansado</item>
+        <item>5 de 5: como nuevo</item>
+    </string-array>
+</resources>

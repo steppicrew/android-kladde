@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_state">Todavía no hay nada anotado.</string>
+    <string name="source_app">vía %1$s</string>
+    <string name="tab_entries">Entradas</string>
+    <string name="tab_routines">Rutinas</string>
+    <string name="done_entry">Hecho: %1$s</string>
+    <string name="vault_setup_title">Cifra tus datos</string>
+    <string name="vault_setup_text">A partir de ahora Kladde guarda todo cifrado en este teléfono. En el día a día se abre sola, con una clave que este teléfono guarda de forma segura. Necesitas tu frase de contraseña si el teléfono pierde esa clave (por ejemplo, tras un restablecimiento) y, más adelante, en otro teléfono. Después recibirás una clave de recuperación: un repuesto por si olvidas la frase de contraseña. Elige una frase de contraseña: una frase corta es fácil de recordar y difícil de adivinar.</string>
+    <string name="vault_passphrase">Frase de contraseña</string>
+    <string name="vault_passphrase_repeat">Repite la frase de contraseña</string>
+    <string name="vault_passphrase_short">Al menos %1$d caracteres</string>
+    <string name="vault_passphrase_mismatch">Las dos no coinciden</string>
+    <string name="vault_create">Cifrar</string>
+    <string name="vault_working">Un momento…</string>
+    <string name="vault_recovery_title">Tu clave de recuperación</string>
+    <string name="vault_recovery_text">Sustituye a tu frase de contraseña si la olvidas: con ella abres Kladde y eliges una nueva. Guárdala en tu gestor de contraseñas o anótala, lejos del teléfono. Solo se muestra ahora. Sin la frase de contraseña y sin la clave de recuperación nadie puede recuperar tus datos, ni siquiera el desarrollador.</string>
+    <string name="vault_recovery_written">La he guardado en un lugar seguro</string>
+    <string name="vault_done">Listo: reinicia Kladde</string>
+    <string name="vault_unlock_title">Desbloquear Kladde</string>
+    <string name="vault_locked_text">La clave de Kladde de este teléfono ya no está, por ejemplo tras restablecer el teléfono. Introduce tu frase de contraseña o tu clave de recuperación.</string>
+    <string name="vault_unlock">Desbloquear</string>
+    <string name="vault_device_unlock">Huella o bloqueo de pantalla</string>
+    <string name="vault_use_recovery">Usar la clave de recuperación</string>
+    <string name="vault_use_passphrase">Usar la frase de contraseña</string>
+    <string name="vault_recovery_key">Clave de recuperación</string>
+    <string name="vault_wrong_passphrase">Frase de contraseña incorrecta</string>
+    <string name="vault_mistyped_recovery">La clave tiene un error: revisa cada grupo</string>
+    <string name="vault_wrong_recovery">Esta no es la clave de recuperación de este Kladde</string>
+    <string name="vault_failed">No se pudo abrir Kladde</string>
+    <string name="vault_new_passphrase_title">Elige una nueva frase de contraseña</string>
+    <string name="vault_save">Guardar</string>
+    <string name="vault_recovery_copy">Copiar</string>
+    <string name="vault_recovery_copied">Copiada</string>
+    <string name="vault_recovery_copied_hint">Pégala ahora en tu gestor de contraseñas. Kladde vacía el portapapeles cuando tocas «Listo».</string>
+    <string name="vault_new_recovery_title">Nueva clave de recuperación</string>
+    <string name="vault_new_recovery_text">La clave de recuperación sustituye a tu frase de contraseña si la olvidas. Kladde crea una nueva y la muestra una sola vez; la anterior deja de funcionar. Tus datos y tu frase de contraseña no cambian. Introduce primero tu frase de contraseña.</string>
+    <string name="vault_new_recovery_create">Crear una clave nueva</string>
+    <string name="vault_cancel">Cancelar</string>
+    <string name="menu">Menú</string>
+    <string name="vault_finished">Listo</string>
+    <string name="tab_day">Día</string>
+    <string name="shortcut_day">Anotar el día</string>
+    <string name="health_policy_link">La política de privacidad completa: steppicrew.github.io/android-kladde</string>
+    <string name="health_close">Cerrar</string>
+</resources>
