@@ -6,6 +6,7 @@ import de.steppicrew.kladde.adx.KladdeAdxHost
 import de.steppicrew.kladde.adx.KladdeAdxStore
 import de.steppicrew.kladde.adx.LabelNotifications
 import de.steppicrew.kladde.data.DataPointRepository
+import de.steppicrew.kladde.data.DiaryRepository
 import de.steppicrew.kladde.data.KladdeDatabase
 import de.steppicrew.kladde.data.RoutineExtraRepository
 import de.steppicrew.kladde.data.RoutineHistoryRepository
@@ -13,6 +14,7 @@ import de.steppicrew.kladde.data.RoutinePauseRepository
 import de.steppicrew.kladde.data.RoutineRepository
 import de.steppicrew.kladde.data.SubTypeLabelRepository
 import de.steppicrew.kladde.data.TrackerRepository
+import de.steppicrew.kladde.diary.DiaryStores
 import de.steppicrew.kladde.routines.CalendarMirror
 import de.steppicrew.kladde.routines.Reminders
 import de.steppicrew.kladde.routines.RoutinesHost
@@ -49,6 +51,7 @@ class KladdeApp :
     override val routinePauseRepository by lazy { RoutinePauseRepository(database) }
     override val routineExtraRepository by lazy { RoutineExtraRepository(database) }
     val routineHistoryRepository by lazy { RoutineHistoryRepository(database) }
+    val diaryStores by lazy { DiaryStores(trackerRepository, dataPointRepository, DiaryRepository(database)) }
     override val reminders by lazy { Reminders(this, routineRepository, routinePauseRepository, routineExtraRepository) }
     override val calendarMirror by lazy { CalendarMirror(this, reminders) }
 

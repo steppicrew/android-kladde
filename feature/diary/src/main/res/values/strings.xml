@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diary_rating_field">How was your day?</string>
+    <string name="diary_text">In your own words</string>
+    <string name="diary_today">Today, %1$s</string>
+    <string name="diary_yes">Yes</string>
+    <string name="diary_no">No</string>
+    <string name="diary_no_fields">Add your own fields, such as “Late meal” or “Coffee”, to note them every day.</string>
+    <string name="diary_manage_fields">Manage fields</string>
+    <string name="diary_fields">Your fields</string>
+    <string name="diary_fields_hint">They are asked on the day page. A rating is shown as weather, from a thunderstorm (1) to sunshine (5).</string>
+    <string name="diary_field_add">Add field</string>
+    <string name="diary_field_new">New field</string>
+    <string name="diary_field_change">Change field</string>
+    <string name="diary_field_name">Name</string>
+    <string name="diary_field_unit">Unit (optional)</string>
+    <string name="diary_field_remove">Stop asking</string>
+    <string name="diary_field_remove_hint">The values you noted so far are kept.</string>
+    <string name="diary_type_rating">Rating</string>
+    <string name="diary_type_number">Number</string>
+    <string name="diary_type_yes_no">Yes / no</string>
+    <string name="diary_type_text">Text</string>
+    <string name="diary_save">Save</string>
+    <string name="diary_cancel">Cancel</string>
+    <string name="diary_back">Back</string>
+    <string-array name="diary_weather">
+        <item>1 of 5: thunderstorm</item>
+        <item>2 of 5: rain</item>
+        <item>3 of 5: cloudy</item>
+        <item>4 of 5: partly sunny</item>
+        <item>5 of 5: sunny</item>
+    </string-array>
+    <string name="diary_day_before">Day before</string>
+    <string name="diary_day_after">Day after</string>
+</resources>

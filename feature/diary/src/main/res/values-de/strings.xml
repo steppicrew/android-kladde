@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diary_rating_field">Wie war dein Tag?</string>
+    <string name="diary_text">In deinen Worten</string>
+    <string name="diary_today">Heute, %1$s</string>
+    <string name="diary_yes">Ja</string>
+    <string name="diary_no">Nein</string>
+    <string name="diary_no_fields">Füge eigene Felder hinzu, etwa „Spätes Essen“ oder „Kaffee“, um sie jeden Tag festzuhalten.</string>
+    <string name="diary_manage_fields">Felder verwalten</string>
+    <string name="diary_fields">Deine Felder</string>
+    <string name="diary_fields_hint">Sie werden auf der Tagesseite abgefragt. Eine Bewertung erscheint als Wetter, von Gewitter (1) bis Sonne (5).</string>
+    <string name="diary_field_add">Feld hinzufügen</string>
+    <string name="diary_field_new">Neues Feld</string>
+    <string name="diary_field_change">Feld ändern</string>
+    <string name="diary_field_name">Name</string>
+    <string name="diary_field_unit">Einheit (optional)</string>
+    <string name="diary_field_remove">Nicht mehr abfragen</string>
+    <string name="diary_field_remove_hint">Die bisher eingetragenen Werte bleiben erhalten.</string>
+    <string name="diary_type_rating">Bewertung</string>
+    <string name="diary_type_number">Zahl</string>
+    <string name="diary_type_yes_no">Ja / Nein</string>
+    <string name="diary_type_text">Text</string>
+    <string name="diary_save">Speichern</string>
+    <string name="diary_cancel">Abbrechen</string>
+    <string name="diary_back">Zurück</string>
+    <string-array name="diary_weather">
+        <item>1 von 5: Gewitter</item>
+        <item>2 von 5: Regen</item>
+        <item>3 von 5: bewölkt</item>
+        <item>4 von 5: heiter</item>
+        <item>5 von 5: sonnig</item>
+    </string-array>
+    <string name="diary_day_before">Tag davor</string>
+    <string name="diary_day_after">Tag danach</string>
+</resources>

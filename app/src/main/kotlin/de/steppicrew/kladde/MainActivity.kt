@@ -49,6 +49,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.steppicrew.kladde.adx.LabelsActivity
 import de.steppicrew.kladde.adx.showSystemBars
+import de.steppicrew.kladde.diary.DayScreen
+import de.steppicrew.kladde.diary.valueText
 import de.steppicrew.kladde.model.DataPoint
 import de.steppicrew.kladde.model.RoutineCompletion
 import de.steppicrew.kladde.model.SubTypeLabel
@@ -72,6 +74,7 @@ private const val RECENT = 100
 /** The main screen's tabs. */
 enum class MainTab {
     ENTRIES,
+    DAY,
     ROUTINES,
 }
 
@@ -146,6 +149,7 @@ class MainActivity : ComponentActivity() {
                     OpenLabels(open.size) { startActivity(LabelsActivity.intent(this@MainActivity)) }
                     RecentEntries(trackers, points, labels, done, routines.associate { it.id to it.title })
                 }
+                MainTab.DAY -> DayScreen(app.diaryStores)
                 MainTab.ROUTINES ->
                     RoutinesScreen(
                         app.routineRepository,
@@ -204,6 +208,7 @@ private fun Tabs(
 ) {
     PrimaryTabRow(selectedTabIndex = tab.ordinal, modifier) {
         Tab(tab == MainTab.ENTRIES, onClick = { onSelect(MainTab.ENTRIES) }, text = { Text(stringResource(R.string.tab_entries)) })
+        Tab(tab == MainTab.DAY, onClick = { onSelect(MainTab.DAY) }, text = { Text(stringResource(R.string.tab_day)) })
         Tab(tab == MainTab.ROUTINES, onClick = { onSelect(MainTab.ROUTINES) }, text = { Text(stringResource(R.string.tab_routines)) })
     }
 }
@@ -265,7 +270,7 @@ private fun RecentEntries(
         Message(stringResource(R.string.empty_state))
         return
     }
-    val names = trackers.associate { it.id to it.name }
+    val byId = trackers.associateBy { it.id }
     val shown = labels.associate { (it.trackerId to it.key) to it.shownName }
     val format = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT)
     LazyColumn(Modifier.padding(horizontal = 16.dp)) {
@@ -274,9 +279,10 @@ private fun RecentEntries(
                 val point = entry.point
                 val title =
                     if (point != null) {
+                        val tracker = byId[point.trackerId]
                         val sub = point.subType?.let { shown[point.trackerId to it] ?: it }
-                        val value = listOfNotNull(point.value?.let(::formatNumber), point.unit, sub).joinToString(" ")
-                        "${names[point.trackerId] ?: "?"}: $value"
+                        val value = listOfNotNull(valueText(tracker, point).ifEmpty { null }, sub).joinToString(" ")
+                        "${tracker?.name ?: "?"}: $value"
                     } else {
                         stringResource(R.string.done_entry, entry.done?.let { routineTitles[it.routineId] } ?: "?")
                     }
@@ -303,8 +309,6 @@ private class Entry(
 ) {
     val key: String get() = point?.id ?: "done-${done?.routineId}-${done?.date}"
 }
-
-private fun formatNumber(value: Double): String = if (value % 1.0 == 0.0) value.toLong().toString() else value.toString()
 
 @Composable
 private fun Message(text: String) {

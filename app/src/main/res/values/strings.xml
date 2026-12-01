@@ -40,4 +40,5 @@
     <string name="vault_cancel">Cancel</string>
     <string name="menu">Menu</string>
     <string name="vault_finished">Done</string>
+    <string name="tab_day">Day</string>
 </resources>

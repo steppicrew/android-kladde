@@ -1,0 +1,45 @@
+package de.steppicrew.kladde.diary
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import de.steppicrew.kladde.model.DataPoint
+import de.steppicrew.kladde.model.Tracker
+import de.steppicrew.kladde.model.TrackerType
+
+/** A rating from 1 to 5 as weather, worst first: kept as the number, shown as the sky. */
+internal val WEATHER = listOf("⛈️", "🌧️", "☁️", "⛅", "☀️")
+
+/** "2,5" or "2.5" as typed; null for anything that isn't a number. */
+internal fun parseNumber(text: String): Double? =
+    text
+        .trim()
+        .replace(',', '.')
+        .toDoubleOrNull()
+        ?.takeIf { it.isFinite() }
+
+/** 2.0 as "2", 2.5 as "2.5". */
+fun formatNumber(value: Double): String = if (value % 1.0 == 0.0) value.toLong().toString() else value.toString()
+
+/** A value as the entries list shows it: weather for a rating, Ja / Nein, the text, or number and unit. */
+@Composable
+fun valueText(
+    tracker: Tracker?,
+    point: DataPoint,
+): String =
+    when (tracker?.type) {
+        TrackerType.SCALE -> point.value?.let { WEATHER.getOrNull(it.toInt() - 1) } ?: point.value?.let(::formatNumber).orEmpty()
+        TrackerType.BOOLEAN -> stringResource(if (point.value == 1.0) R.string.diary_yes else R.string.diary_no)
+        TrackerType.SHORT_TEXT -> point.note.orEmpty()
+        else -> listOfNotNull(point.value?.let(::formatNumber), point.unit).joinToString(" ")
+    }
+
+/** What a field's input hands back: a number, a text, or null to clear the day's value. */
+internal sealed interface FieldValue {
+    data class Number(
+        val value: Double,
+    ) : FieldValue
+
+    data class Text(
+        val text: String,
+    ) : FieldValue
+}

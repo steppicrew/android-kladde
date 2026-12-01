@@ -108,6 +108,7 @@ kotlin {
 dependencies {
     implementation(project(":integration:adx"))
     implementation(project(":feature:routines"))
+    implementation(project(":feature:diary"))
     implementation(project(":core:crypto"))
     // Lazysodium pulls in JNA's desktop jar; Android needs JNA's aar with its native part.
     implementation(libs.lazysodium.android) { exclude(group = "net.java.dev.jna") }

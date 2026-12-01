@@ -1,0 +1,144 @@
+package de.steppicrew.kladde.diary
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import de.steppicrew.kladde.model.DataPoint
+import de.steppicrew.kladde.model.Tracker
+import de.steppicrew.kladde.model.TrackerType
+import kotlinx.coroutines.delay
+
+/** One field of the day page, by its type; [onChange] gets null when the value is taken away. */
+@Composable
+internal fun DayField(
+    tracker: Tracker,
+    point: DataPoint?,
+    /** Tells the days apart, so typed text never carries over to another day. */
+    dayKey: String,
+    onChange: (FieldValue?) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(tracker.name, style = MaterialTheme.typography.titleSmall)
+        when (tracker.type) {
+            TrackerType.SCALE -> Weather(point?.value?.toInt()) { onChange(it?.let { FieldValue.Number(it.toDouble()) }) }
+            TrackerType.BOOLEAN -> YesNo(point?.value?.let { it == 1.0 }) { onChange(it?.let { FieldValue.Number(if (it) 1.0 else 0.0) }) }
+            TrackerType.SHORT_TEXT ->
+                TypedField("$dayKey/${tracker.id}", point?.note.orEmpty(), KeyboardType.Text, null) { text ->
+                    onChange(text.takeIf { it.isNotBlank() }?.let { FieldValue.Text(it.trim()) })
+                }
+            else ->
+                TypedField(
+                    "$dayKey/${tracker.id}",
+                    point?.value?.let(::formatNumber).orEmpty(),
+                    KeyboardType.Decimal,
+                    tracker.unit,
+                ) { text ->
+                    onChange(parseNumber(text)?.let { FieldValue.Number(it) })
+                }
+        }
+    }
+}
+
+/** The five kinds of weather, worst first; tapping the chosen one again takes it away. */
+@Composable
+internal fun Weather(
+    rating: Int?,
+    onChange: (Int?) -> Unit,
+) {
+    val names = stringArrayResource(R.array.diary_weather)
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        WEATHER.forEachIndexed { i, sky ->
+            val value = i + 1
+            FilterChip(
+                selected = rating == value,
+                onClick = { onChange(if (rating == value) null else value) },
+                label = { Text(sky, style = MaterialTheme.typography.headlineSmall) },
+                modifier = Modifier.semantics { contentDescription = names[i] },
+            )
+        }
+    }
+}
+
+@Composable
+private fun YesNo(
+    value: Boolean?,
+    onChange: (Boolean?) -> Unit,
+) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FilterChip(value == true, onClick = {
+            onChange(
+                if (value ==
+                    true
+                ) {
+                    null
+                } else {
+                    true
+                },
+            )
+        }, label = { Text(stringResource(R.string.diary_yes)) })
+        FilterChip(value == false, onClick = {
+            onChange(
+                if (value ==
+                    false
+                ) {
+                    null
+                } else {
+                    false
+                },
+            )
+        }, label = { Text(stringResource(R.string.diary_no)) })
+    }
+}
+
+/**
+ * A text or number field that saves a moment after typing stops. Until something is typed it
+ * shows [stored]; what is typed stays per [key] (day and field).
+ */
+@Composable
+internal fun TypedField(
+    key: String,
+    stored: String,
+    keyboard: KeyboardType,
+    unit: String?,
+    label: String? = null,
+    singleLine: Boolean = true,
+    onSave: (String) -> Unit,
+) {
+    var typed by rememberSaveable(key) { mutableStateOf<String?>(null) }
+    LaunchedEffect(key, typed) {
+        val text = typed ?: return@LaunchedEffect
+        delay(SAVE_AFTER_MS)
+        onSave(text)
+    }
+    OutlinedTextField(
+        value = typed ?: stored,
+        onValueChange = { typed = it },
+        modifier = Modifier.fillMaxWidth(),
+        label = label?.let { { Text(it) } },
+        suffix = unit?.let { { Text(it) } },
+        singleLine = singleLine,
+        minLines = if (singleLine) 1 else 3,
+        keyboardOptions = KeyboardOptions(keyboardType = keyboard),
+    )
+}
+
+private const val SAVE_AFTER_MS = 600L
