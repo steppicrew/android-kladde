@@ -324,6 +324,20 @@ class MigrationTest {
         }
     }
 
+    @Test
+    fun `19 to 20 keeps data points, none of them taken over`() {
+        helper.createDatabase(DB, 19).use { db ->
+            db.execSQL(
+                "INSERT INTO data_points (id, tracker_id, at, zone, value, deleted, day) " +
+                    "VALUES ('p1', 't1', 0, 'UTC', 7.5, 0, '2026-12-01')",
+            )
+        }
+
+        helper.runMigrationsAndValidate(DB, 20, true).use { db ->
+            assertEquals(listOf("7.5|null|null"), db.rows("SELECT value, import_system, import_value FROM data_points"))
+        }
+    }
+
     private fun androidx.sqlite.db.SupportSQLiteDatabase.rows(sql: String): List<String> =
         query(sql).use { cursor ->
             generateSequence {

@@ -3,6 +3,7 @@ package de.steppicrew.kladde.data
 import de.steppicrew.kladde.model.DataPoint
 import de.steppicrew.kladde.model.DiaryDay
 import de.steppicrew.kladde.model.ExternalSource
+import de.steppicrew.kladde.model.ImportedFrom
 import de.steppicrew.kladde.model.RatingStyle
 import de.steppicrew.kladde.model.SubTypeLabel
 import de.steppicrew.kladde.model.SubTypeLabelStatus
@@ -66,6 +67,7 @@ internal fun DataPointEntity.toModel() =
                 ExternalSource(checkNotNull(sourcePackage), checkNotNull(sourceStream), it, checkNotNull(sourceRev), sourceRaw)
             },
         day = day?.let(LocalDate::parse),
+        imported = importSystem?.let { ImportedFrom(it, importApp, importValue) },
     )
 
 internal fun DataPoint.toEntity(deleted: Boolean = false) =
@@ -87,6 +89,9 @@ internal fun DataPoint.toEntity(deleted: Boolean = false) =
         sourceRaw = source?.raw,
         deleted = deleted,
         day = day?.toString(),
+        importSystem = imported?.system,
+        importApp = imported?.app,
+        importValue = imported?.value,
     )
 
 internal fun DiaryDayEntity.toModel() =

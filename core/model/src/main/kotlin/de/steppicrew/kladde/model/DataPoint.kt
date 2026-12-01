@@ -18,6 +18,20 @@ data class ExternalSource(
 )
 
 /**
+ * Where a value was taken over from on the device, such as Health Connect: the [system], the app
+ * that recorded it there ([app]), and the value as taken over, so a change by hand shows.
+ */
+data class ImportedFrom(
+    val system: String,
+    val app: String?,
+    val value: Double?,
+) {
+    companion object {
+        const val HEALTH_CONNECT = "health_connect"
+    }
+}
+
+/**
  * One measurement or event of a tracker. Stored as a UTC instant plus the zone it was
  * recorded in, because the user's local day matters. [unit] travels with the value.
  */
@@ -38,4 +52,9 @@ data class DataPoint(
     val source: ExternalSource? = null,
     /** For a value of a whole day (the day page): that day, which [at] (when it was set) may not be. */
     val day: LocalDate? = null,
-)
+    /** Taken over from another store on the device; null when entered by hand or sent by an app. */
+    val imported: ImportedFrom? = null,
+) {
+    /** Taken over, then changed by hand. */
+    val isEdited: Boolean get() = imported != null && imported.value != value
+}

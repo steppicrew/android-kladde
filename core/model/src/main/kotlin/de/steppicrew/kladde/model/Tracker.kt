@@ -51,7 +51,16 @@ enum class TrackerRole {
 
     /** The day's highest temperature, a number with its unit. */
     WEATHER_HIGH,
+
+    /** Hours asleep in the night that ended on the day; can come from Health Connect. */
+    SLEEP_DURATION,
+
+    /** Sleep quality of that night, 1 to 5; from Health Connect, derived from the deep sleep share. */
+    SLEEP_QUALITY,
 }
+
+/** The roles of the sleep fields, in the order they are shown. */
+val SLEEP_ROLES = listOf(TrackerRole.SLEEP_DURATION, TrackerRole.SLEEP_QUALITY)
 
 /** The roles of the day's weather fields, in the order they are shown. */
 val WEATHER_ROLES = listOf(TrackerRole.WEATHER_SKY, TrackerRole.WEATHER_LOW, TrackerRole.WEATHER_HIGH)

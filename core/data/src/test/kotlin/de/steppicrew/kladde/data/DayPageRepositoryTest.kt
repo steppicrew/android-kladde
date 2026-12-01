@@ -3,6 +3,7 @@ package de.steppicrew.kladde.data
 import androidx.test.core.app.ApplicationProvider
 import de.steppicrew.kladde.model.DataPoint
 import de.steppicrew.kladde.model.DayState
+import de.steppicrew.kladde.model.ImportedFrom
 import de.steppicrew.kladde.model.Tracker
 import de.steppicrew.kladde.model.TrackerRole
 import de.steppicrew.kladde.model.TrackerType
@@ -10,7 +11,9 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -116,5 +119,52 @@ class DayPageRepositoryTest {
             mapOf(day.minusDays(2) to DayState.STARTED, day.minusDays(1) to DayState.STARTED, day to DayState.COMPLETED),
             states,
         )
+    }
+
+    private fun imported(
+        id: String,
+        value: Double,
+    ) = coffee(id, value, day).copy(imported = ImportedFrom(ImportedFrom.HEALTH_CONNECT, "watch", value))
+
+    private fun stored() = runBlocking { points.observeDay(day).first() }.singleOrNull()
+
+    @Test
+    fun `a value taken over follows its source until it is changed by hand, then stays`() {
+        assertTrue(points.importDayValue(imported("h1", 7.0)))
+        assertTrue(points.importDayValue(imported("h2", 7.5)))
+        assertEquals(7.5, stored()?.value)
+
+        points.setDayValue(coffee("p1", 8.0, day))
+        assertEquals(true to "watch", stored()?.let { it.isEdited to it.imported?.app })
+
+        assertFalse(points.importDayValue(imported("h3", 6.0)))
+        assertEquals(8.0, stored()?.value)
+    }
+
+    @Test
+    fun `a value entered by hand is never overwritten by a taken over one`() {
+        points.setDayValue(coffee("p1", 2.0, day))
+
+        assertFalse(points.importDayValue(imported("h1", 7.0)))
+        assertEquals(null to 2.0, stored()?.let { it.imported to it.value })
+    }
+
+    @Test
+    fun `a value taken over and cleared does not come back, and can be entered again`() {
+        points.importDayValue(imported("h1", 7.0))
+        points.setDayValue(imported("x", 0.0), clear = true)
+        assertNull(stored())
+
+        assertFalse(points.importDayValue(imported("h2", 7.0)))
+        assertNull(stored())
+
+        points.setDayValue(coffee("p1", 6.5, day))
+        assertEquals(6.5, stored()?.value)
+    }
+
+    @Test
+    fun `taking over the same value again changes nothing`() {
+        assertTrue(points.importDayValue(imported("h1", 7.0)))
+        assertFalse(points.importDayValue(imported("h2", 7.0)))
     }
 }

@@ -105,8 +105,10 @@ class DataPointRepository(
         db.dataPoints().observeDay(day.toString()).map { list -> list.map { it.toModel() } }
 
     /**
-     * Sets the value of [point]'s tracker on its [DataPoint.day], in place of the one there was
-     * (which keeps its id); [clear] removes it.
+     * Sets the value of [point]'s tracker on its [DataPoint.day] by hand, in place of the one there
+     * was (which keeps its id and where it was taken over from, so the change shows); [clear]
+     * removes it. A cleared value that was taken over stays as a tombstone, so it isn't taken over
+     * again.
      */
     fun setDayValue(
         point: DataPoint,
@@ -116,8 +118,32 @@ class DataPointRepository(
         db.runInTransaction {
             val existing = db.dataPoints().findDay(point.trackerId, day)
             when {
+                clear && existing?.importSystem != null -> db.dataPoints().save(existing.copy(deleted = true))
                 clear -> existing?.let { db.dataPoints().delete(it.id) }
-                else -> db.dataPoints().save(point.copy(id = existing?.id ?: point.id).toEntity())
+                else -> {
+                    val imported = point.imported ?: existing?.toModel()?.imported
+                    db.dataPoints().save(point.copy(id = existing?.id ?: point.id, imported = imported).toEntity())
+                }
+            }
+        }
+    }
+
+    /**
+     * Takes over [point] (with [DataPoint.imported] set) as its tracker's value on its day, unless
+     * the user has a say there: a value entered or changed by hand, or one cleared. A value taken
+     * over before and left alone follows the source. True if it was stored.
+     */
+    fun importDayValue(point: DataPoint): Boolean {
+        requireNotNull(point.imported) { "not taken over" }
+        val day = requireNotNull(point.day) { "not a day value" }.toString()
+        return db.runInTransaction<Boolean> {
+            val existing = db.dataPoints().findDay(point.trackerId, day)
+            val follows = existing == null || (!existing.deleted && existing.toModel().let { it.imported != null && !it.isEdited })
+            if (follows && existing?.toModel()?.let { it.value == point.value && it.imported == point.imported } != true) {
+                db.dataPoints().save(point.copy(id = existing?.id ?: point.id).toEntity())
+                true
+            } else {
+                false
             }
         }
     }

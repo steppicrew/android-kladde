@@ -60,6 +60,10 @@ internal data class DataPointEntity(
     val deleted: Boolean,
     /** ISO date, yyyy-MM-dd, for a value of a whole day. */
     val day: String? = null,
+    /** Taken over from (e.g. "health_connect"); with the app it came from and the value as taken over. */
+    @ColumnInfo(name = "import_system") val importSystem: String? = null,
+    @ColumnInfo(name = "import_app") val importApp: String? = null,
+    @ColumnInfo(name = "import_value") val importValue: Double? = null,
 )
 
 /** The day page's text; date is ISO yyyy-MM-dd. */
