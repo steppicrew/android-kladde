@@ -4,6 +4,7 @@ import de.steppicrew.kladde.model.WEATHER_SKIES
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
+import java.util.Locale
 
 class ValuesTest {
     @Test
@@ -17,8 +18,22 @@ class ValuesTest {
 
     @Test
     fun `whole numbers are shown without a fraction`() {
-        assertEquals("3", formatNumber(3.0))
-        assertEquals("2.5", formatNumber(2.5))
+        assertEquals("3", formatNumber(3.0, Locale.GERMAN))
+        assertEquals("2,5", formatNumber(2.5, Locale.GERMAN))
+        assertEquals("2.5", formatNumber(2.5, Locale.ENGLISH))
+        assertEquals("1234,57", formatNumber(1234.567, Locale.GERMAN))
+    }
+
+    @Test
+    fun `hours are shown as h mm and read as h mm or as a number`() {
+        assertEquals("7:30", formatHours(7.5))
+        assertEquals("7:40", formatHours(460 / 60.0))
+        assertEquals("0:05", formatHours(5 / 60.0))
+        assertEquals(7.5, parseHours("7:30"))
+        assertEquals(7.5, parseHours(" 7,5 "))
+        assertEquals(8.0, parseHours("8"))
+        assertNull(parseHours("7:75"))
+        assertNull(parseHours("viel"))
     }
 
     @Test

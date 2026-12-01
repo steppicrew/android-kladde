@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import de.steppicrew.kladde.model.DataPoint
 import de.steppicrew.kladde.model.RatingStyle
 import de.steppicrew.kladde.model.Tracker
+import de.steppicrew.kladde.model.TrackerRole
 import de.steppicrew.kladde.model.TrackerType
 import de.steppicrew.kladde.model.WEATHER_SKIES
 import kotlinx.coroutines.delay
@@ -54,19 +55,35 @@ internal fun DayField(
                 TypedField("$dayKey/${tracker.id}", point?.note.orEmpty(), KeyboardType.Text, null) { text ->
                     onChange(text.takeIf { it.isNotBlank() }?.let { FieldValue.Text(it.trim()) })
                 }
-            else ->
-                TypedField(
-                    "$dayKey/${tracker.id}",
-                    point?.value?.let(::formatNumber).orEmpty(),
-                    KeyboardType.Decimal,
-                    tracker.unit,
-                ) { text ->
-                    onChange(parseNumber(text)?.let { FieldValue.Number(it) })
-                }
+            else -> NumberField(tracker, point, dayKey, onChange)
         }
         sourceText(point)?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
     }
 }
+
+/** A number with its unit; sleep as h:mm ("7:30"), which also takes plain hours ("7,5"). */
+@Composable
+private fun NumberField(
+    tracker: Tracker,
+    point: DataPoint?,
+    dayKey: String,
+    onChange: (FieldValue?) -> Unit,
+) {
+    val hours = tracker.role == TrackerRole.SLEEP_DURATION
+    val locale = currentLocale()
+    TypedField(
+        "$dayKey/${tracker.id}",
+        point?.value?.let { if (hours) formatHours(it) else formatNumber(it, locale) }.orEmpty(),
+        // A colon is on no number pad.
+        if (hours) KeyboardType.Text else KeyboardType.Decimal,
+        tracker.unit,
+        placeholder = HOURS_EXAMPLE.takeIf { hours },
+    ) { text ->
+        onChange((if (hours) parseHours(text) else parseNumber(text))?.let { FieldValue.Number(it) })
+    }
+}
+
+private const val HOURS_EXAMPLE = "7:30"
 
 /** A rating of 1 to 5 in [style], worst first; tapping the chosen one again takes it away. */
 @Composable
@@ -160,6 +177,7 @@ internal fun TypedField(
     unit: String?,
     label: String? = null,
     singleLine: Boolean = true,
+    placeholder: String? = null,
     onSave: (String) -> Unit,
 ) {
     var typed by rememberSaveable(key) { mutableStateOf<String?>(null) }
@@ -173,6 +191,7 @@ internal fun TypedField(
         onValueChange = { typed = it },
         modifier = Modifier.fillMaxWidth(),
         label = label?.let { { Text(it) } },
+        placeholder = placeholder?.let { { Text(it) } },
         suffix = unit?.let { { Text(it) } },
         singleLine = singleLine,
         minLines = if (singleLine) 1 else 3,

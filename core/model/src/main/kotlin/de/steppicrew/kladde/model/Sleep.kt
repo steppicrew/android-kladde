@@ -40,8 +40,8 @@ data class SleepNight(
     val deepShare: Double?,
     val app: String,
 ) {
-    /** The time asleep in hours, to two places, as the sleep duration field keeps it. */
-    val hours: Double get() = Math.round(asleep.toMinutes() / MINUTES_PER_HOUR * HUNDRED) / HUNDRED
+    /** The time asleep in hours, to the minute, as the sleep duration field keeps it. */
+    val hours: Double get() = asleep.toMinutes() / MINUTES_PER_HOUR
 
     /** A rating of 1 to 5 from [deepShare]; null without stages. */
     val quality: Int? get() = deepShare?.let(::sleepQuality)
@@ -102,4 +102,3 @@ fun sleepQuality(deepShare: Double): Int = 1 + QUALITY_STEPS.count { deepShare >
 /** The deep sleep shares from which the rating goes up a step: 2 from 8 %, … 5 from 20 %. */
 private val QUALITY_STEPS = listOf(0.08, 0.12, 0.16, 0.20)
 private const val MINUTES_PER_HOUR = 60.0
-private const val HUNDRED = 100.0

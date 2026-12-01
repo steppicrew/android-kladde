@@ -56,7 +56,7 @@ class SleepTest {
 
         val result = sleepFor(day, zone, listOf(night))!!
 
-        assertEquals(7.67, result.hours, 0.0)
+        assertEquals(460 / 60.0, result.hours, 0.0)
         assertNull(result.quality)
     }
 
