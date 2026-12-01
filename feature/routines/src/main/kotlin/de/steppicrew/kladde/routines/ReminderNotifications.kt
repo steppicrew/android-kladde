@@ -12,6 +12,7 @@ import android.net.Uri
 import android.os.Build
 import de.steppicrew.kladde.model.Occurrence
 import de.steppicrew.kladde.model.shownTime
+import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -50,13 +51,28 @@ internal class ReminderNotifications(
         }
         builder.addAction(action(R.string.routines_remind_later, ReminderReceiver.ACTION_SNOOZE, key))
         try {
-            manager.notify(key.notificationId, builder.build())
+            manager.notify(key.tag, key.notificationId, builder.build())
         } catch (ignored: SecurityException) {
             // The permission was taken back since canPost(); the routines tab still shows it.
         }
     }
 
-    fun cancel(key: OccurrenceKey) = manager.cancel(key.notificationId)
+    fun cancel(key: OccurrenceKey) = manager.cancel(key.tag, key.notificationId)
+
+    /**
+     * Takes back the reminders on show whose occurrence [isAnswered] says is no longer due: ticked
+     * off in the app, cancelled, moved away or paused since.
+     */
+    fun withdraw(isAnswered: (routineId: String, originalDate: LocalDate, date: LocalDate) -> Boolean) {
+        for (shown in manager.activeNotifications) {
+            val answered =
+                runCatching {
+                    val (routineId, originalDate, date) = shown.tag.split(TAG_SEPARATOR).also { check(it.size == TAG_PARTS) }
+                    isAnswered(routineId, LocalDate.parse(originalDate), LocalDate.parse(date))
+                }.getOrDefault(false)
+            if (answered) manager.cancel(shown.tag, shown.id)
+        }
+    }
 
     /** "18:00", converted for a routine bound to another zone. */
     private fun timeText(occurrence: Occurrence): String {
@@ -97,3 +113,6 @@ internal class ReminderNotifications(
         return permitted && manager.areNotificationsEnabled()
     }
 }
+
+internal const val TAG_SEPARATOR = "/"
+private const val TAG_PARTS = 3

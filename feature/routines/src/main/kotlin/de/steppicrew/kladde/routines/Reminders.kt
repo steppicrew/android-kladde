@@ -9,9 +9,11 @@ import android.os.Build
 import de.steppicrew.kladde.data.RoutineExtraRepository
 import de.steppicrew.kladde.data.RoutinePauseRepository
 import de.steppicrew.kladde.data.RoutineRepository
+import de.steppicrew.kladde.model.OccurrenceStatus
 import de.steppicrew.kladde.model.Reminder
 import de.steppicrew.kladde.model.RoutinePlan
 import de.steppicrew.kladde.model.nextReminders
+import de.steppicrew.kladde.model.occurrenceOf
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
@@ -92,7 +94,12 @@ class Reminders(
     suspend fun reschedule(after: Instant = Instant.now()) =
         lock.withLock {
             val here = ZoneId.systemDefault()
-            val next = plan(after.atZone(here).toLocalDate()).nextReminders(after, here)
+            val today = after.atZone(here).toLocalDate()
+            val plan = plan(today)
+            val next = plan.nextReminders(after, here)
+            ReminderNotifications(context).withdraw { routineId, originalDate, date ->
+                plan.occurrenceOf(routineId, originalDate, date, today)?.status !in STILL_SHOWN
+            }
             val ids = next.mapTo(HashSet()) { it.occurrence.routine.id }
             for (id in prefs.getStringSet(KEY_SET, emptySet()).orEmpty() - ids) {
                 alarms.cancel(alarmIntent(Uri.parse("$SCHEME://routine/$id"), null))
@@ -143,6 +150,9 @@ class Reminders(
         private const val KEY_EXACT_DISMISSED = "exact_hint_dismissed"
         private const val SETTLE_MS = 300L
         private val WINDOW: Duration = Duration.ofMinutes(10)
+
+        /** A reminder on show stays while its occurrence is due, or past and still unanswered. */
+        private val STILL_SHOWN = setOf(OccurrenceStatus.OPEN, OccurrenceStatus.HAPPENS, OccurrenceStatus.MISSED)
         private val SNOOZE: Duration = Duration.ofMinutes(10)
     }
 }
@@ -163,6 +173,9 @@ data class OccurrenceKey(
 
     /** Tells notifications apart: one per occurrence. */
     val notificationId: Int get() = "$routineId/$originalDate".hashCode()
+
+    /** Names the occurrence on its notification, so one answered in the app can be taken back. */
+    val tag: String get() = listOf(routineId, originalDate, date).joinToString(TAG_SEPARATOR)
 
     companion object {
         private const val EXTRA_ROUTINE = "routine"
