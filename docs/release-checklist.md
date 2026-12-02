@@ -45,3 +45,8 @@ Agreed with the owner on 2026-12-01. The developer account is an older one, so G
 
 Sync, auto-lock (A2/A3), pending completions while locked, ADX option A, correlations, PDF
 reports, the weather app.
+
+## After 1.0.0
+
+- [x] 1.0.1 (versionCode 3, 2026-12-02): R8 (app ~36 → ~7 MB), no second passphrase prompt after
+      setup. Release build tested on the emulator before upload.

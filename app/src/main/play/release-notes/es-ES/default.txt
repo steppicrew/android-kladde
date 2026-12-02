@@ -1,6 +1,2 @@
-Primera versión.
-• Página del día: cómo fue tu día, tiempo, sueño (también de Health Connect), tus propios campos y texto
-• Entradas como una tarjeta por día
-• Rutinas con recordatorios, condiciones, pausas y vistas de lista, semana y mes
-• Todo cifrado en tu teléfono
-• Exportación e importación, protegidas con contraseña si quieres
+• Kladde es mucho más pequeña: unos 7 MB en lugar de 36
+• Tras configurar el cifrado, ya no pide la frase de contraseña por segunda vez

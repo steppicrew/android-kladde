@@ -1,6 +1,2 @@
-First release.
-• Day page: how was your day, weather, sleep (also from Health Connect), your own fields and text
-• Entries as one card per day
-• Routines with reminders, conditions, pauses and list, week and month views
-• Everything encrypted on your phone
-• Export and import, protected with a password if you like
+• Kladde is much smaller: about 7 MB instead of 36
+• After setting up encryption, it no longer asks for the passphrase a second time

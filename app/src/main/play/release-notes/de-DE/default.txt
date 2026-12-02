@@ -1,6 +1,2 @@
-Erste Version.
-• Tagesseite: Wie war dein Tag, Wetter, Schlaf (auch aus Health Connect), eigene Felder und Text
-• Einträge als eine Karte pro Tag
-• Routinen mit Erinnerungen, Bedingungen, Pausen und Listen-, Wochen- und Monatsansicht
-• Alles verschlüsselt auf deinem Handy
-• Export und Import, auf Wunsch mit Passwort geschützt
+• Kladde ist viel kleiner: etwa 7 MB statt 36
+• Nach dem Einrichten der Verschlüsselung fragt es nicht mehr ein zweites Mal nach der Passphrase

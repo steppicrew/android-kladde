@@ -1,6 +1,2 @@
-Versi pertama.
-• Halaman hari: bagaimana hari Anda, cuaca, tidur (juga dari Health Connect), kolom dan tulisan Anda sendiri
-• Catatan sebagai satu kartu per hari
-• Rutinitas dengan pengingat, syarat, jeda, serta tampilan daftar, minggu, dan bulan
-• Semuanya terenkripsi di ponsel Anda
-• Ekspor dan impor, dilindungi kata sandi jika mau
+• Kladde jauh lebih kecil: sekitar 7 MB, bukan 36
+• Setelah mengatur enkripsi, frasa sandi tidak lagi diminta untuk kedua kalinya

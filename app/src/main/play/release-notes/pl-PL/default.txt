@@ -1,6 +1,2 @@
-Pierwsza wersja.
-• Strona dnia: jak minął dzień, pogoda, sen (także z Health Connect), własne pola i tekst
-• Wpisy jako jedna karta na dzień
-• Rutyny z przypomnieniami, warunkami, przerwami oraz widokiem listy, tygodnia i miesiąca
-• Wszystko zaszyfrowane na telefonie
-• Eksport i import, jeśli chcesz chronione hasłem
+• Kladde jest dużo mniejsza: około 7 MB zamiast 36
+• Po skonfigurowaniu szyfrowania nie prosi już drugi raz o frazę hasła
