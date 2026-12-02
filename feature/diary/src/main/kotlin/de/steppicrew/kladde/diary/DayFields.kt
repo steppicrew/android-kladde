@@ -42,7 +42,7 @@ internal fun DayField(
     onChange: (FieldValue?) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(tracker.name, style = MaterialTheme.typography.titleSmall)
+        Text(isolated(tracker.name), style = MaterialTheme.typography.titleSmall)
         when (tracker.type) {
             TrackerType.SCALE ->
                 Rating(
@@ -200,3 +200,9 @@ internal fun TypedField(
 }
 
 private const val SAVE_AFTER_MS = 600L
+
+/**
+ * Wraps a name the user typed in Unicode direction isolates: it keeps its own direction (an English
+ * "How was your day?" in an Arabic layout ends with its "?"), and the line keeps the layout's alignment.
+ */
+internal fun isolated(text: String): String = "\u2068$text\u2069"
