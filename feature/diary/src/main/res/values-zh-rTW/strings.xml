@@ -74,7 +74,7 @@
     <string name="diary_sleep_duration">睡眠</string>
     <string name="diary_sleep_quality">睡眠品質</string>
     <string name="diary_sleep_connect">從 Health Connect 匯入睡眠</string>
-    <string name="diary_sleep_connect_hint">選用。Kladde 只向 Health Connect 要求讀取睡眠的權限。開啟某一天時，會匯入那天結束的那一夜：你睡了多久，以及（如果你的睡眠應用程式有記錄睡眠階段）依深層睡眠比例給出的品質評分（低於 8 % 為 1，20 % 以上為 5）。兩者都可以修改；你修改或清除的值會維持原樣。</string>
+    <string name="diary_sleep_connect_hint">選用。Kladde 只向 Health Connect 要求讀取睡眠的權限。開啟某一天時，會匯入那天結束的那一夜：你睡了多久，以及 1 到 5 的評分。評分是你的睡眠應用程式所記錄項目的平均值：與平常睡眠（之前 30 夜的中位數）相比的時長、深層睡眠、快速動眼睡眠和清醒時間。兩者都可以修改；你修改或清除的值會維持原樣。</string>
     <string name="diary_sleep_allowed">開啟某一天時會從 Health Connect 匯入睡眠。你可以在 Health Connect 中查看或撤銷權限。</string>
     <string name="diary_sleep_settings">開啟 Health Connect</string>
     <string name="diary_sleep_unavailable">這部裝置上沒有 Health Connect，睡眠只能手動填寫。</string>
@@ -91,4 +91,7 @@
     <string name="diary_entries_more">顯示更多</string>
     <string name="diary_entries_done">%1$s 完成：%2$s</string>
     <string name="diary_entries_skipped">已略過：%1$s</string>
+    <string name="diary_sleep_rating">評分依據：時長 %1$s · 深層睡眠 %2$s · 快速動眼 %3$s · 清醒 %4$s（各項 1 = 差 到 5 = 好，– = 未記錄）</string>
+    <string name="diary_sleep_usual">時長比較你平常的 %1$s 小時，即之前 30 夜的中位數。</string>
+    <string name="diary_sleep_no_usual">當 Health Connect 有之前 30 天中的 7 夜紀錄後，時長才計入評分。</string>
 </resources>

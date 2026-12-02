@@ -74,7 +74,7 @@
     <string name="diary_sleep_duration">Slaap</string>
     <string name="diary_sleep_quality">Slaapkwaliteit</string>
     <string name="diary_sleep_connect">Slaap uit Health Connect overnemen</string>
-    <string name="diary_sleep_connect_hint">Optioneel. Kladde vraagt Health Connect alleen om slaap te mogen lezen. Als je een dag opent, neemt Kladde de nacht over die op die dag eindigde: hoe lang je sliep, en een kwaliteitsbeoordeling op basis van het aandeel diepe slaap (1 onder 8 %, 5 vanaf 20 %), als je slaap-app slaapfasen vastlegt. Je kunt beide wijzigen; een waarde die je wijzigde of wiste, blijft zoals je hem liet.</string>
+    <string name="diary_sleep_connect_hint">Optioneel. Kladde vraagt Health Connect alleen toestemming om slaap te lezen. Als je een dag opent, neemt Kladde de nacht over die op die dag eindigde: hoe lang je sliep en een beoordeling van 1 tot 5. Die is het gemiddelde van wat je slaap-app vastlegt: de duur vergeleken met je gebruikelijke slaap (de mediaan van de 30 nachten ervoor), diepe slaap, REM en waaktijd. Je kunt beide wijzigen; wat je wijzigt of wist, blijft zo.</string>
     <string name="diary_sleep_allowed">Slaap wordt uit Health Connect overgenomen als je een dag opent. Je kunt de toestemming in Health Connect bekijken of intrekken.</string>
     <string name="diary_sleep_settings">Health Connect openen</string>
     <string name="diary_sleep_unavailable">Health Connect is niet beschikbaar op dit apparaat, dus slaap kan alleen met de hand worden ingevuld.</string>
@@ -91,4 +91,7 @@
     <string name="diary_entries_more">Meer tonen</string>
     <string name="diary_entries_done">Gedaan om %1$s: %2$s</string>
     <string name="diary_entries_skipped">Overgeslagen: %1$s</string>
+    <string name="diary_sleep_rating">Beoordeling uit duur %1$s · diepe slaap %2$s · REM %3$s · wakker %4$s (elk 1 = slecht tot 5 = goed, – = niet vastgelegd)</string>
+    <string name="diary_sleep_usual">Duur vergeleken met je gebruikelijke slaap van %1$s u, de mediaan van de 30 nachten ervoor.</string>
+    <string name="diary_sleep_no_usual">De duur telt mee zodra Health Connect 7 nachten uit de 30 dagen ervoor heeft.</string>
 </resources>

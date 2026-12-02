@@ -74,7 +74,7 @@
     <string name="diary_sleep_duration">Sommeil</string>
     <string name="diary_sleep_quality">Qualité du sommeil</string>
     <string name="diary_sleep_connect">Reprendre le sommeil de Health Connect</string>
-    <string name="diary_sleep_connect_hint">Facultatif. Kladde demande à Health Connect l\'autorisation de lire uniquement le sommeil. Quand vous ouvrez une journée, il reprend la nuit qui s\'est terminée ce jour-là : combien de temps vous avez dormi, et une note de qualité selon la part de sommeil profond (1 en dessous de 8 %, 5 à partir de 20 %), si votre application de sommeil enregistre les phases. Vous pouvez modifier les deux ; une valeur modifiée ou effacée reste telle que vous l\'avez laissée.</string>
+    <string name="diary_sleep_connect_hint">Facultatif. Kladde demande uniquement à Health Connect l\'autorisation de lire le sommeil. Quand vous ouvrez un jour, Kladde reprend la nuit qui s\'est terminée ce jour-là : combien de temps vous avez dormi et une note de 1 à 5. C\'est la moyenne de ce que votre appli de sommeil enregistre : la durée comparée à votre sommeil habituel (la médiane des 30 nuits précédentes), le sommeil profond, le sommeil paradoxal et le temps éveillé. Vous pouvez modifier les deux ; ce que vous modifiez ou effacez reste ainsi.</string>
     <string name="diary_sleep_allowed">Le sommeil est repris de Health Connect quand vous ouvrez une journée. Vous pouvez voir ou retirer l\'autorisation dans Health Connect.</string>
     <string name="diary_sleep_settings">Ouvrir Health Connect</string>
     <string name="diary_sleep_unavailable">Health Connect n\'est pas disponible sur cet appareil ; le sommeil ne peut être saisi qu\'à la main.</string>
@@ -91,4 +91,7 @@
     <string name="diary_entries_more">Afficher plus</string>
     <string name="diary_entries_done">Fait à %1$s : %2$s</string>
     <string name="diary_entries_skipped">Sauté : %1$s</string>
+    <string name="diary_sleep_rating">Note à partir de durée %1$s · sommeil profond %2$s · paradoxal %3$s · éveil %4$s (chacun 1 = mauvais à 5 = bon, – = non enregistré)</string>
+    <string name="diary_sleep_usual">Durée comparée à votre sommeil habituel de %1$s h, la médiane des 30 nuits précédentes.</string>
+    <string name="diary_sleep_no_usual">La durée compte dès que Health Connect a 7 nuits sur les 30 jours précédents.</string>
 </resources>

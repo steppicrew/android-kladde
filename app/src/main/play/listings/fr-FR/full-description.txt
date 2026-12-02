@@ -7,7 +7,7 @@ PAGE DU JOUR
 • Vos propres champs : notes, nombres avec unité, oui/non ou texte – par ex. « repas tardif », « café : 3 tasses »
 • Notes en chiffres, en météo, en visages ou selon votre état de repos
 • La météo du jour, saisie à la main : ciel, températures minimale et maximale
-• Sommeil : saisissez-le vous-même ou reprenez-le de Health Connect si vous l'autorisez – durée et note de qualité selon votre sommeil profond, avec l'application d'origine
+• Sommeil : saisissez-le vous-même ou reprenez-le de Health Connect si vous l'autorisez – durée et une note à partir de la durée, du sommeil profond, du sommeil paradoxal et du temps éveillé, avec l'appli d'origine
 • Une bande des quatre dernières semaines montre quels jours sont terminés, commencés ou encore vides
 • « Terminer la journée », même avec des champs vides
 • « Noter la journée » directement depuis l'icône de l'application

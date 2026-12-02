@@ -74,7 +74,7 @@
     <string name="diary_sleep_duration">Сон</string>
     <string name="diary_sleep_quality">Качество сна</string>
     <string name="diary_sleep_connect">Брать сон из Health Connect</string>
-    <string name="diary_sleep_connect_hint">Необязательно. Kladde просит у Health Connect разрешение только на чтение сна. Когда вы открываете день, приложение переносит ночь, закончившуюся в этот день: сколько вы спали и оценку качества по доле глубокого сна (1 ниже 8 %, 5 от 20 %), если ваше приложение для сна записывает фазы. Оба значения можно изменить; изменённое или стёртое значение останется таким, как вы его оставили.</string>
+    <string name="diary_sleep_connect_hint">Необязательно. Kladde запрашивает у Health Connect только разрешение на чтение сна. Когда вы открываете день, переносится ночь, закончившаяся в этот день: сколько вы спали и оценка от 1 до 5. Это среднее того, что записывает ваше приложение для сна: длительность в сравнении с вашим обычным сном (медиана 30 предыдущих ночей), глубокий сон, REM и время бодрствования. Оба значения можно изменить; изменённое или удалённое вами остаётся как есть.</string>
     <string name="diary_sleep_allowed">Сон переносится из Health Connect, когда вы открываете день. Разрешение можно посмотреть или отозвать в Health Connect.</string>
     <string name="diary_sleep_settings">Открыть Health Connect</string>
     <string name="diary_sleep_unavailable">На этом устройстве нет Health Connect, поэтому сон можно ввести только вручную.</string>
@@ -91,4 +91,7 @@
     <string name="diary_entries_more">Показать ещё</string>
     <string name="diary_entries_done">Сделано в %1$s: %2$s</string>
     <string name="diary_entries_skipped">Пропущено: %1$s</string>
+    <string name="diary_sleep_rating">Оценка по длительности %1$s · глубокий сон %2$s · REM %3$s · бодрствование %4$s (каждое от 1 = плохо до 5 = хорошо, – = не записано)</string>
+    <string name="diary_sleep_usual">Длительность в сравнении с вашим обычным сном %1$s ч — медианой 30 предыдущих ночей.</string>
+    <string name="diary_sleep_no_usual">Длительность учитывается, когда в Health Connect будет 7 ночей за 30 предыдущих дней.</string>
 </resources>

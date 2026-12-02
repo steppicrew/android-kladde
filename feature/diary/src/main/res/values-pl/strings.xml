@@ -74,7 +74,7 @@
     <string name="diary_sleep_duration">Sen</string>
     <string name="diary_sleep_quality">Jakość snu</string>
     <string name="diary_sleep_connect">Przejmij sen z Health Connect</string>
-    <string name="diary_sleep_connect_hint">Opcjonalnie. Kladde prosi Health Connect o pozwolenie tylko na odczyt snu. Gdy otworzysz dzień, przejmuje noc, która zakończyła się tego dnia: jak długo spałeś oraz ocenę jakości z udziału snu głębokiego (1 poniżej 8 %, 5 od 20 %), jeśli Twoja aplikacja snu zapisuje fazy. Możesz zmienić oba; zmieniona lub wyczyszczona wartość zostaje tak, jak ją zostawiłeś.</string>
+    <string name="diary_sleep_connect_hint">Opcjonalnie. Kladde prosi Health Connect tylko o pozwolenie na odczyt snu. Gdy otworzysz dzień, przejmuje noc, która zakończyła się tego dnia: jak długo spałeś i ocenę od 1 do 5. To średnia z tego, co zapisuje Twoja aplikacja do snu: długość w porównaniu z Twoim zwykłym snem (mediana 30 wcześniejszych nocy), sen głęboki, REM i czas czuwania. Możesz zmienić oba; to, co zmienisz lub usuniesz, zostaje tak.</string>
     <string name="diary_sleep_allowed">Sen jest przejmowany z Health Connect, gdy otwierasz dzień. Pozwolenie możesz sprawdzić lub cofnąć w Health Connect.</string>
     <string name="diary_sleep_settings">Otwórz Health Connect</string>
     <string name="diary_sleep_unavailable">Health Connect nie jest dostępny na tym urządzeniu, więc sen można wpisać tylko ręcznie.</string>
@@ -91,4 +91,7 @@
     <string name="diary_entries_more">Pokaż więcej</string>
     <string name="diary_entries_done">Zrobione o %1$s: %2$s</string>
     <string name="diary_entries_skipped">Pominięte: %1$s</string>
+    <string name="diary_sleep_rating">Ocena z długości %1$s · sen głęboki %2$s · REM %3$s · czuwanie %4$s (każde 1 = słabo do 5 = dobrze, – = nie zapisano)</string>
+    <string name="diary_sleep_usual">Długość w porównaniu z Twoim zwykłym snem %1$s h, medianą 30 wcześniejszych nocy.</string>
+    <string name="diary_sleep_no_usual">Długość liczy się, gdy Health Connect ma 7 nocy z 30 wcześniejszych dni.</string>
 </resources>

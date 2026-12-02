@@ -74,7 +74,7 @@
     <string name="diary_sleep_duration">수면</string>
     <string name="diary_sleep_quality">수면의 질</string>
     <string name="diary_sleep_connect">Health Connect에서 수면 가져오기</string>
-    <string name="diary_sleep_connect_hint">선택 사항입니다. Kladde는 Health Connect에 수면 읽기 권한만 요청합니다. 하루를 열면 그날 끝난 밤을 가져옵니다. 잔 시간과, 수면 앱이 수면 단계를 기록한다면 깊은 수면 비율로 매긴 질 평가(8 % 미만이면 1, 20 % 이상이면 5)입니다. 둘 다 바꿀 수 있으며, 바꾸거나 지운 값은 그대로 유지됩니다.</string>
+    <string name="diary_sleep_connect_hint">선택 사항입니다. Kladde는 Health Connect에 수면 읽기 권한만 요청합니다. 하루를 열면 그날 끝난 밤을 가져옵니다: 잔 시간과 1~5점 평가입니다. 평가는 수면 앱이 기록하는 항목의 평균입니다: 평소 수면(이전 30일 밤의 중앙값)과 비교한 길이, 깊은 수면, REM, 깨어 있던 시간. 둘 다 바꿀 수 있으며, 바꾸거나 지운 값은 그대로 유지됩니다.</string>
     <string name="diary_sleep_allowed">하루를 열면 Health Connect에서 수면을 가져옵니다. 권한은 Health Connect에서 확인하거나 철회할 수 있습니다.</string>
     <string name="diary_sleep_settings">Health Connect 열기</string>
     <string name="diary_sleep_unavailable">이 기기에서는 Health Connect를 사용할 수 없어 수면은 직접 입력해야 합니다.</string>
@@ -91,4 +91,7 @@
     <string name="diary_entries_more">더 보기</string>
     <string name="diary_entries_done">%1$s에 완료: %2$s</string>
     <string name="diary_entries_skipped">건너뜀: %1$s</string>
+    <string name="diary_sleep_rating">평가 근거: 길이 %1$s · 깊은 수면 %2$s · REM %3$s · 깨어 있음 %4$s (각 1 = 나쁨 ~ 5 = 좋음, – = 기록 없음)</string>
+    <string name="diary_sleep_usual">평소 수면 %1$s시간(이전 30일 밤의 중앙값)과 비교한 길이입니다.</string>
+    <string name="diary_sleep_no_usual">길이는 Health Connect에 이전 30일 중 7일 밤의 기록이 있으면 반영됩니다.</string>
 </resources>

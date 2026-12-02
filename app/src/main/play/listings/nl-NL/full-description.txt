@@ -7,7 +7,7 @@ DAGPAGINA
 • Je eigen velden: beoordelingen, getallen met eenheid, ja/nee of tekst – bijv. ‘laat gegeten’, ‘koffie: 3 kopjes’
 • Beoordelingen als cijfers, weer, gezichtjes of hoe uitgerust je je voelt
 • Het weer van de dag, met de hand: lucht, laagste en hoogste temperatuur
-• Slaap: zelf invullen of uit Health Connect overnemen als je dat toestaat – duur en een kwaliteitsbeoordeling op basis van je diepe slaap, met de app waar hij vandaan komt
+• Slaap: zelf invullen of uit Health Connect overnemen als je dat toestaat – duur en een beoordeling op basis van duur, diepe slaap, REM en waaktijd, met de app waar het vandaan komt
 • Een strook van de laatste vier weken toont welke dagen afgerond, begonnen of nog leeg zijn
 • ‘Dag afronden’, ook met lege velden
 • ‘Dag vastleggen’ direct vanaf het app-pictogram

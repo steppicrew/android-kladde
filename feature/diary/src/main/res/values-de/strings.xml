@@ -74,7 +74,7 @@
     <string name="diary_sleep_duration">Schlaf</string>
     <string name="diary_sleep_quality">Schlafqualität</string>
     <string name="diary_sleep_connect">Schlaf aus Health Connect übernehmen</string>
-    <string name="diary_sleep_connect_hint">Freiwillig. Kladde bittet Health Connect nur um Lesezugriff auf Schlaf. Öffnest du einen Tag, übernimmt Kladde die Nacht, die an diesem Tag endete: wie lange du geschlafen hast, und eine Bewertung aus dem Tiefschlafanteil (1 unter 8 %, 5 ab 20 %), wenn deine Schlaf-App Schlafphasen erfasst. Du kannst beides ändern; was du geändert oder gelöscht hast, bleibt so.</string>
+    <string name="diary_sleep_connect_hint">Freiwillig. Kladde bittet Health Connect nur um Lesezugriff auf Schlaf. Öffnest du einen Tag, übernimmt Kladde die Nacht, die an diesem Tag endete: wie lange du geschlafen hast, und eine Bewertung von 1 bis 5. Sie ist der Durchschnitt dessen, was deine Schlaf-App erfasst: die Dauer verglichen mit deinem üblichen Schlaf (dem Median der 30 Nächte davor), Tiefschlaf, REM und Wachzeit. Du kannst beides ändern; was du geändert oder gelöscht hast, bleibt so.</string>
     <string name="diary_sleep_allowed">Schlaf wird aus Health Connect übernommen, wenn du einen Tag öffnest. Den Zugriff siehst du in Health Connect und kannst ihn dort zurücknehmen.</string>
     <string name="diary_sleep_settings">Health Connect öffnen</string>
     <string name="diary_sleep_unavailable">Health Connect gibt es auf diesem Gerät nicht, Schlaf geht hier nur von Hand.</string>
@@ -91,4 +91,7 @@
     <string name="diary_entries_more">Mehr anzeigen</string>
     <string name="diary_entries_done">Erledigt um %1$s: %2$s</string>
     <string name="diary_entries_skipped">Ausgelassen: %1$s</string>
+    <string name="diary_sleep_rating">Bewertung aus Dauer %1$s · Tiefschlaf %2$s · REM %3$s · Wachzeit %4$s (je 1 = schlecht bis 5 = gut, – = nicht erfasst)</string>
+    <string name="diary_sleep_usual">Dauer verglichen mit deinem üblichen Schlaf von %1$s h, dem Median der 30 Nächte davor.</string>
+    <string name="diary_sleep_no_usual">Die Dauer zählt, sobald Health Connect 7 Nächte aus den 30 Tagen davor hat.</string>
 </resources>

@@ -74,7 +74,7 @@
     <string name="diary_sleep_duration">النوم</string>
     <string name="diary_sleep_quality">جودة النوم</string>
     <string name="diary_sleep_connect">استيراد النوم من Health Connect</string>
-    <string name="diary_sleep_connect_hint">اختياري. لا يطلب Kladde من Health Connect إلا إذن قراءة النوم. عندما تفتح يومًا، تُستورد الليلة التي انتهت فيه: مدة نومك، وإذا كان تطبيق النوم يسجّل المراحل، تقييم للجودة من نسبة النوم العميق (أقل من 8 % = 1، من 20 % = 5). يمكنك تعديل كليهما؛ والقيمة التي تعدّلها أو تمسحها تبقى كما تركتها.</string>
+    <string name="diary_sleep_connect_hint">اختياري. لا يطلب Kladde من Health Connect إلا إذن قراءة النوم. عندما تفتح يومًا، تُستورد الليلة التي انتهت فيه: مدة نومك وتقييم من 1 إلى 5. التقييم هو متوسط ما يسجّله تطبيق النوم: المدة مقارنة بنومك المعتاد (وسيط الليالي الثلاثين السابقة)، والنوم العميق، ونوم حركة العين السريعة، ووقت اليقظة. يمكنك تعديل كليهما؛ والقيمة التي تعدّلها أو تمسحها تبقى كما تركتها.</string>
     <string name="diary_sleep_allowed">يُستورد النوم من Health Connect عندما تفتح يومًا. يمكنك مراجعة الإذن أو سحبه في Health Connect.</string>
     <string name="diary_sleep_settings">فتح Health Connect</string>
     <string name="diary_sleep_unavailable">Health Connect غير متاح على هذا الجهاز، لذا يُدخل النوم يدويًا فقط.</string>
@@ -91,4 +91,7 @@
     <string name="diary_entries_more">عرض المزيد</string>
     <string name="diary_entries_done">تم الساعة %1$s: %2$s</string>
     <string name="diary_entries_skipped">تم التخطي: %1$s</string>
+    <string name="diary_sleep_rating">التقييم من المدة %1$s · النوم العميق %2$s · حركة العين السريعة %3$s · اليقظة %4$s (كل منها من 1 = سيئ إلى 5 = جيد، – = غير مسجّل)</string>
+    <string name="diary_sleep_usual">المدة مقارنة بنومك المعتاد البالغ %1$s ساعة، وهو وسيط الليالي الثلاثين السابقة.</string>
+    <string name="diary_sleep_no_usual">تُحتسب المدة عندما يكون في Health Connect سبع ليالٍ من الأيام الثلاثين السابقة.</string>
 </resources>

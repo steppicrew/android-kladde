@@ -10,11 +10,12 @@ import androidx.health.connect.client.permission.HealthPermission
 import androidx.health.connect.client.records.SleepSessionRecord
 import androidx.health.connect.client.request.ReadRecordsRequest
 import androidx.health.connect.client.time.TimeRangeFilter
-import de.steppicrew.kladde.model.SleepNight
+import de.steppicrew.kladde.model.HISTORY_DAYS
+import de.steppicrew.kladde.model.NightReport
 import de.steppicrew.kladde.model.SleepSession
 import de.steppicrew.kladde.model.SleepStage
 import de.steppicrew.kladde.model.SleepStageKind
-import de.steppicrew.kladde.model.sleepFor
+import de.steppicrew.kladde.model.nightReport
 import java.time.LocalDate
 import java.time.ZoneId
 
@@ -41,23 +42,35 @@ class HealthConnectSleep(
         isAvailable &&
             runCatching { client().permissionController.getGrantedPermissions().containsAll(permissions) }.getOrDefault(false)
 
-    /** The night that ended on [day] in [zone], or null if Health Connect has none (or can't be read). */
+    /**
+     * The night that ended on [day] in [zone] with its rating, which compares it with the nights of
+     * the [HISTORY_DAYS] days before; null if Health Connect has none (or can't be read).
+     */
     suspend fun night(
         day: LocalDate,
         zone: ZoneId,
-    ): SleepNight? {
+    ): NightReport? {
         // Nights start the evening before; long ones may start earlier still.
-        val from = day.minusDays(2).atStartOfDay(zone).toInstant()
+        val from = day.minusDays(HISTORY_DAYS + 2).atStartOfDay(zone).toInstant()
         val until = day.plusDays(1).atStartOfDay(zone).toInstant()
         val sessions =
             runCatching {
-                client()
-                    .readRecords(ReadRecordsRequest(SleepSessionRecord::class, TimeRangeFilter.between(from, until)))
-                    .records
-                    .map(::session)
+                readAll(TimeRangeFilter.between(from, until))
             }.onFailure { Log.w(TAG, "health connect: sleep not read (${it.javaClass.simpleName})") }
                 .getOrNull() ?: return null
-        return sleepFor(day, zone, sessions)
+        return nightReport(day, zone, sessions)
+    }
+
+    /** All sessions in [range], page by page: a month of nights may not fit one page. */
+    private suspend fun readAll(range: TimeRangeFilter): List<SleepSession> {
+        val sessions = mutableListOf<SleepSession>()
+        var page: String? = null
+        do {
+            val response = client().readRecords(ReadRecordsRequest(SleepSessionRecord::class, range, pageToken = page))
+            sessions += response.records.map(::session)
+            page = response.pageToken
+        } while (page != null)
+        return sessions
     }
 
     private fun client() = HealthConnectClient.getOrCreate(context)
@@ -69,19 +82,20 @@ class HealthConnectSleep(
             SleepSession(
                 record.startTime,
                 record.endTime,
-                record.stages.map { SleepStage(it.startTime, it.endTime, kind(it.stage)) },
+                record.stages.map { SleepStage(it.startTime, it.endTime, stageKind(it.stage)) },
                 record.metadata.dataOrigin.packageName,
             )
-
-        fun kind(stage: Int) =
-            when (stage) {
-                SleepSessionRecord.STAGE_TYPE_AWAKE, SleepSessionRecord.STAGE_TYPE_AWAKE_IN_BED -> SleepStageKind.AWAKE
-                SleepSessionRecord.STAGE_TYPE_OUT_OF_BED -> SleepStageKind.OUT_OF_BED
-                SleepSessionRecord.STAGE_TYPE_SLEEPING -> SleepStageKind.ASLEEP
-                SleepSessionRecord.STAGE_TYPE_LIGHT -> SleepStageKind.LIGHT
-                SleepSessionRecord.STAGE_TYPE_DEEP -> SleepStageKind.DEEP
-                SleepSessionRecord.STAGE_TYPE_REM -> SleepStageKind.REM
-                else -> SleepStageKind.UNKNOWN
-            }
     }
 }
+
+/** A Health Connect sleep stage as Kladde tells them apart. */
+fun stageKind(stage: Int) =
+    when (stage) {
+        SleepSessionRecord.STAGE_TYPE_AWAKE, SleepSessionRecord.STAGE_TYPE_AWAKE_IN_BED -> SleepStageKind.AWAKE
+        SleepSessionRecord.STAGE_TYPE_OUT_OF_BED -> SleepStageKind.OUT_OF_BED
+        SleepSessionRecord.STAGE_TYPE_SLEEPING -> SleepStageKind.ASLEEP
+        SleepSessionRecord.STAGE_TYPE_LIGHT -> SleepStageKind.LIGHT
+        SleepSessionRecord.STAGE_TYPE_DEEP -> SleepStageKind.DEEP
+        SleepSessionRecord.STAGE_TYPE_REM -> SleepStageKind.REM
+        else -> SleepStageKind.UNKNOWN
+    }

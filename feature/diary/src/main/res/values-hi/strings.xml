@@ -74,7 +74,7 @@
     <string name="diary_sleep_duration">नींद</string>
     <string name="diary_sleep_quality">नींद की गुणवत्ता</string>
     <string name="diary_sleep_connect">Health Connect से नींद लें</string>
-    <string name="diary_sleep_connect_hint">वैकल्पिक। Kladde, Health Connect से सिर्फ़ नींद पढ़ने की अनुमति माँगता है। जब आप कोई दिन खोलते हैं, तो उस दिन खत्म हुई रात ली जाती है: आप कितनी देर सोए, और अगर आपका नींद ऐप चरण दर्ज करता है तो गहरी नींद के हिस्से से गुणवत्ता रेटिंग (8 % से कम पर 1, 20 % से 5)। आप दोनों बदल सकते हैं; बदला या मिटाया गया मान वैसा ही रहता है जैसा आपने छोड़ा।</string>
+    <string name="diary_sleep_connect_hint">वैकल्पिक। Kladde, Health Connect से सिर्फ़ नींद पढ़ने की अनुमति माँगता है। जब आप कोई दिन खोलते हैं, तो उस दिन खत्म हुई रात ली जाती है: आप कितनी देर सोए और 1 से 5 तक की रेटिंग। रेटिंग उसका औसत है जो आपका नींद ऐप दर्ज करता है: आपकी सामान्य नींद (पिछली 30 रातों का माध्यिका) की तुलना में अवधि, गहरी नींद, REM और जागने का समय। आप दोनों बदल सकते हैं; बदला या मिटाया गया मान वैसा ही रहता है जैसा आपने छोड़ा।</string>
     <string name="diary_sleep_allowed">कोई दिन खोलने पर नींद Health Connect से ली जाती है। अनुमति Health Connect में देखी या वापस ली जा सकती है।</string>
     <string name="diary_sleep_settings">Health Connect खोलें</string>
     <string name="diary_sleep_unavailable">इस डिवाइस पर Health Connect उपलब्ध नहीं है, इसलिए नींद सिर्फ़ हाथ से भरी जा सकती है।</string>
@@ -91,4 +91,7 @@
     <string name="diary_entries_more">और दिखाएँ</string>
     <string name="diary_entries_done">%1$s बजे हो गया: %2$s</string>
     <string name="diary_entries_skipped">छोड़ा गया: %1$s</string>
+    <string name="diary_sleep_rating">रेटिंग का आधार: अवधि %1$s · गहरी नींद %2$s · REM %3$s · जागना %4$s (हर एक 1 = खराब से 5 = अच्छा, – = दर्ज नहीं)</string>
+    <string name="diary_sleep_usual">अवधि की तुलना आपकी सामान्य नींद %1$s घंटे से, जो पिछली 30 रातों का माध्यिका है।</string>
+    <string name="diary_sleep_no_usual">अवधि तब गिनी जाती है जब Health Connect में पिछले 30 दिनों की 7 रातें हों।</string>
 </resources>

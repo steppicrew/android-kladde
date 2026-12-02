@@ -327,10 +327,12 @@ Locked vault + notification actions:
 3. **Health Connect** (opt-in). **Built** (ADR 0004). "Schlaf aus Health Connect übernehmen" under
    "Felder verwalten" adds the sleep fields (`SLEEP_ROLES`: hours, quality 1–5 as faces) and asks
    for `READ_SLEEP` only. Opening a day reads the night that ended on it (`HealthConnectSleep`,
-   `sleepFor`; one app per night) and takes it over (`importDayValue`); quality comes from the
-   deep-sleep share. The source is kept and shown under the field ("Aus Health Connect (app)",
+   `sleepFor`; one app per night) and takes it over (`importDayValue`); quality is the average of
+   length against the usual sleep (median of the 30 nights before, from 7 nights), deep, REM and
+   time awake (`nightReport`, ADR 0004), shown factor by factor under the field. The source is kept and shown under the field ("Aus Health Connect (app)",
    "…, von Hand geändert"); a value changed or cleared by hand stays (DB 20). Foreground only, no
-   background permission. Debug: `cmd sleep:demo` writes a made-up night (needs
+   background permission. Debug: `cmd sleep:show` logs the last nights' stages and rating;
+   `cmd sleep:demo` writes a made-up night (needs
    `pm grant … android.permission.health.WRITE_SLEEP`, debug manifest only). **Play Console:** the
    release that ships it needs the Health Connect declaration.
 4. **Entries tab as day cards** (2026-12-02). **Built.** "Einträge" shows one card per day, latest
@@ -496,7 +498,8 @@ Privacy policy (linked from Play): https://steppicrew.github.io/android-kladde/
   crash reporting / ads, data only in app-private storage, cloud backup off
   (`allowBackup="false"`), reminders show the routine's name, also on the lock screen, chosen
   routines go unencrypted into a local Kladde calendar (no account, no other calendar read), sleep is
-  read from Health Connect only if the user turns it on (read only, while a day is open), ADX senders write-only and approved per app + cert, new entry
+  read from Health Connect only if the user turns it on (read only, while a day is open: that night
+  and the 30 before for the usual length), ADX senders write-only and approved per app + cert, new entry
   types asked about in the app and by a notification without details on the lock screen. Adding
   sync, export, a revoke screen or at-rest encryption means updating it.
 - Play Console declarations must match the shipped build — **remind the owner to update

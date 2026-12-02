@@ -134,7 +134,7 @@ private fun DayContent(
         stores.diary.observeStates(today.minusDays(STRIP_DAYS - 1L), today)
     }.collectAsStateWithLifecycle(emptyMap())
     val byTracker = values.associateBy { it.trackerId }
-    SleepImport(stores.sleep, stores.points, date, fields)
+    val sleep = SleepImport(stores.sleep, stores.points, date, fields)
     val set = {
         tracker: Tracker,
         value: FieldValue?,
@@ -155,7 +155,8 @@ private fun DayContent(
             singleLine = false,
         ) { typed -> io { stores.diary.saveText(date, typed, Instant.now()) } }
         for (field in fields.filter { it.role != TrackerRole.DAY_RATING }) {
-            DayField(field, byTracker[field.id], date.toString()) { set(field, it) }
+            val note = sleep?.takeIf { field.role == TrackerRole.SLEEP_QUALITY }?.let { ratingText(it.rating) }
+            DayField(field, byTracker[field.id], date.toString(), note) { set(field, it) }
         }
         if (fields.none {
                 it.role != TrackerRole.DAY_RATING

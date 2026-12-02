@@ -74,7 +74,7 @@
     <string name="diary_sleep_duration">Tidur</string>
     <string name="diary_sleep_quality">Kualitas tidur</string>
     <string name="diary_sleep_connect">Ambil tidur dari Health Connect</string>
-    <string name="diary_sleep_connect_hint">Opsional. Kladde hanya meminta izin membaca tidur dari Health Connect. Saat Anda membuka sebuah hari, malam yang berakhir pada hari itu diambil: berapa lama Anda tidur dan, jika aplikasi tidur Anda mencatat tahapannya, penilaian kualitas dari porsi tidur nyenyak (di bawah 8 % = 1, dari 20 % = 5). Anda bisa mengubah keduanya; nilai yang diubah atau dihapus tetap seperti yang Anda tinggalkan.</string>
+    <string name="diary_sleep_connect_hint">Opsional. Kladde hanya meminta izin membaca tidur dari Health Connect. Saat Anda membuka sebuah hari, malam yang berakhir pada hari itu diambil: berapa lama Anda tidur dan penilaian 1 sampai 5. Penilaian itu adalah rata-rata dari yang dicatat aplikasi tidur Anda: durasi dibandingkan dengan tidur Anda yang biasa (median 30 malam sebelumnya), tidur nyenyak, REM, dan waktu terjaga. Anda bisa mengubah keduanya; nilai yang diubah atau dihapus tetap seperti yang Anda tinggalkan.</string>
     <string name="diary_sleep_allowed">Tidur diambil dari Health Connect saat Anda membuka sebuah hari. Anda bisa melihat atau mencabut izin di Health Connect.</string>
     <string name="diary_sleep_settings">Buka Health Connect</string>
     <string name="diary_sleep_unavailable">Health Connect tidak tersedia di perangkat ini, jadi tidur hanya bisa diisi manual.</string>
@@ -91,4 +91,7 @@
     <string name="diary_entries_more">Tampilkan lebih banyak</string>
     <string name="diary_entries_done">Selesai pukul %1$s: %2$s</string>
     <string name="diary_entries_skipped">Dilewati: %1$s</string>
+    <string name="diary_sleep_rating">Penilaian dari durasi %1$s · tidur nyenyak %2$s · REM %3$s · terjaga %4$s (masing-masing 1 = buruk sampai 5 = baik, – = tidak dicatat)</string>
+    <string name="diary_sleep_usual">Durasi dibandingkan dengan tidur Anda yang biasa %1$s jam, median 30 malam sebelumnya.</string>
+    <string name="diary_sleep_no_usual">Durasi dihitung setelah Health Connect punya 7 malam dari 30 hari sebelumnya.</string>
 </resources>

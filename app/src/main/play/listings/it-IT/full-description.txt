@@ -7,7 +7,7 @@ PAGINA DEL GIORNO
 • Campi tuoi: valutazioni, numeri con unità, sì/no o testo – ad es. «cena tardi», «caffè: 3 tazze»
 • Valutazioni come numeri, meteo, faccine o quanto ti senti riposato
 • Il meteo del giorno, inserito a mano: cielo, temperatura minima e massima
-• Sonno: inseriscilo tu o riprendilo da Health Connect se lo consenti – durata e una valutazione della qualità dal sonno profondo, con l'app da cui proviene
+• Sonno: inseriscilo tu o riprendilo da Health Connect se lo consenti – durata e una valutazione da durata, sonno profondo, REM e tempo da sveglio, con l'app da cui proviene
 • Una striscia delle ultime quattro settimane mostra quali giorni sono completati, iniziati o ancora vuoti
 • «Completa la giornata», anche con campi vuoti
 • «Annota la giornata» direttamente dall'icona dell'app

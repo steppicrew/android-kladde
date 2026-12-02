@@ -7,7 +7,7 @@ PÁGINA DEL DÍA
 • Tus propios campos: valoraciones, números con unidad, sí/no o texto – p. ej. «cena tardía», «café: 3 tazas»
 • Valoraciones como números, tiempo, caras o lo descansado que te sientes
 • El tiempo del día, introducido a mano: cielo, temperatura mínima y máxima
-• Sueño: anótalo tú o tómalo de Health Connect si lo permites – duración y una valoración de calidad según tu sueño profundo, con la app de la que viene
+• Sueño: anótalo tú o tómalo de Health Connect si lo permites – duración y una valoración a partir de la duración, el sueño profundo, el REM y el tiempo despierto, con la app de la que viene
 • Una franja de las últimas cuatro semanas muestra qué días están completos, empezados o vacíos
 • «Completar el día», también con campos vacíos
 • «Anotar el día» directamente desde el icono de la app

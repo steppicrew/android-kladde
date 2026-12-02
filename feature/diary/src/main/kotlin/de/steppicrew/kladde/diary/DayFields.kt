@@ -39,6 +39,8 @@ internal fun DayField(
     point: DataPoint?,
     /** Tells the days apart, so typed text never carries over to another day. */
     dayKey: String,
+    /** A line under the field, such as how a sleep rating came about. */
+    note: String? = null,
     onChange: (FieldValue?) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -58,6 +60,7 @@ internal fun DayField(
             else -> NumberField(tracker, point, dayKey, onChange)
         }
         sourceText(point)?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+        note?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
     }
 }
 

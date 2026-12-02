@@ -7,7 +7,7 @@ STRONA DNIA
 • Własne pola: oceny, liczby z jednostką, tak/nie lub tekst – np. „późny posiłek”, „kawa: 3 filiżanki”
 • Oceny jako liczby, pogoda, buźki albo to, jak bardzo jesteś wyspany
 • Pogoda dnia, wpisywana ręcznie: niebo, najniższa i najwyższa temperatura
-• Sen: wpisz sam albo przejmij z Health Connect, jeśli na to pozwolisz – czas trwania i ocena jakości ze snu głębokiego, z aplikacją, z której pochodzi
+• Sen: wpisz sam albo przejmij z Health Connect, jeśli na to pozwolisz – długość i ocena na podstawie długości, snu głębokiego, REM i czasu czuwania, z aplikacją, z której pochodzi
 • Pasek ostatnich czterech tygodni pokazuje, które dni są zakończone, rozpoczęte lub jeszcze puste
 • „Zakończ dzień”, także z pustymi polami
 • „Zapisz dzień” prosto z ikony aplikacji

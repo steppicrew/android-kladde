@@ -7,7 +7,7 @@ GÜN SAYFASI
 • Kendi alanların: puanlar, birimli sayılar, evet/hayır veya metin – örn. “geç yemek”, “kahve: 3 fincan”
 • Puanlar rakam, hava durumu, yüz ya da ne kadar dinlendiğin olarak
 • Günün havası, elle: gökyüzü, en düşük ve en yüksek sıcaklık
-• Uyku: kendin gir ya da izin verirsen Health Connect'ten al – süre ve derin uykundan bir kalite puanı, geldiği uygulamayla
+• Uyku: kendin gir ya da izin verirsen Health Connect'ten al – süre ve süre, derin uyku, REM ve uyanık geçen süreden bir kalite puanı, geldiği uygulamayla
 • Son dört haftanın şeridi hangi günlerin tamamlandığını, başlandığını veya hâlâ boş olduğunu gösterir
 • Boş alanlarla bile “Günü tamamla”
 • Uygulama simgesinden doğrudan “Günü kaydet”

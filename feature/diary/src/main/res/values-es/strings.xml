@@ -74,7 +74,7 @@
     <string name="diary_sleep_duration">Sueño</string>
     <string name="diary_sleep_quality">Calidad del sueño</string>
     <string name="diary_sleep_connect">Tomar el sueño de Health Connect</string>
-    <string name="diary_sleep_connect_hint">Opcional. Kladde pide a Health Connect permiso solo para leer el sueño. Cuando abres un día, toma la noche que terminó ese día: cuánto dormiste y una valoración de calidad según la proporción de sueño profundo (1 por debajo del 8 %, 5 a partir del 20 %), si tu app de sueño registra las fases. Puedes cambiar ambos; un valor que cambiaste o borraste se queda como lo dejaste.</string>
+    <string name="diary_sleep_connect_hint">Opcional. Kladde solo pide a Health Connect permiso para leer el sueño. Al abrir un día, toma la noche que terminó ese día: cuánto dormiste y una valoración de 1 a 5. Es la media de lo que registra tu app de sueño: la duración comparada con tu sueño habitual (la mediana de las 30 noches anteriores), el sueño profundo, el REM y el tiempo despierto. Puedes cambiar ambos; lo que cambies o borres se queda así.</string>
     <string name="diary_sleep_allowed">El sueño se toma de Health Connect cuando abres un día. Puedes ver o retirar el permiso en Health Connect.</string>
     <string name="diary_sleep_settings">Abrir Health Connect</string>
     <string name="diary_sleep_unavailable">Health Connect no está disponible en este dispositivo, así que el sueño solo se puede introducir a mano.</string>
@@ -91,4 +91,7 @@
     <string name="diary_entries_more">Mostrar más</string>
     <string name="diary_entries_done">Hecho a las %1$s: %2$s</string>
     <string name="diary_entries_skipped">Omitido: %1$s</string>
+    <string name="diary_sleep_rating">Valoración a partir de duración %1$s · sueño profundo %2$s · REM %3$s · despierto %4$s (cada uno 1 = malo a 5 = bueno, – = no registrado)</string>
+    <string name="diary_sleep_usual">Duración comparada con tu sueño habitual de %1$s h, la mediana de las 30 noches anteriores.</string>
+    <string name="diary_sleep_no_usual">La duración cuenta cuando Health Connect tenga 7 noches de los 30 días anteriores.</string>
 </resources>

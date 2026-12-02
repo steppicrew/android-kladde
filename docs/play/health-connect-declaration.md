@@ -31,15 +31,17 @@ routines). Sleep is shown next to the day's diary entry and other day values.
 > day went, a sleep duration and a sleep quality rating. If the user turns on "Take sleep from
 > Health Connect", Kladde reads the sleep session that ended on the day the user has open, and
 > fills in the sleep duration (time asleep, without awake stages) and a 1–5 sleep quality rating
-> derived from the share of deep sleep. The user sees which app recorded the night and can change
+> derived from the night's length compared with the user's usual sleep (the median of the 30
+> nights before, read at the same time and not stored), deep sleep, REM and time awake. The user sees which app recorded the night and can change
 > or clear both values; changed values are kept and marked as changed by hand.
 
 ## Justification for Sleep (read)
 
 > Sleep is the only data type Kladde reads. It is needed to show the user's own sleep next to
 > their diary entry for that day, so they can see how sleep relates to their day. Kladde reads
-> only while the user has a day open in the app, only the night that ended on that day, and never
-> in the background.
+> only while the user has a day open in the app: the night that ended on that day, and the nights
+> of the 30 days before to work out the user's usual sleep length (only their length is used; they
+> are not stored). Never in the background.
 
 ## Data handling
 

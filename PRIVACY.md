@@ -2,7 +2,7 @@
 
 # Kladde · Privacy policy
 
-*Last updated: 2026-12-01*
+*Last updated: 2026-12-02*
 
 Kladde is a private diary and personal data tracker. What you record in it stays on your device.
 
@@ -28,7 +28,7 @@ If you turn on “Show in calendar” for a routine, Kladde asks for access to c
 
 ## Health Connect
 
-Only if you turn it on, Kladde reads your sleep from Health Connect, Android's store for health data on your device, into which apps such as your watch's app write. Kladde asks for permission to read sleep and nothing else, never writes to Health Connect, and reads only while you have a day open in Kladde: the night that ended that day. It keeps how long you slept, a sleep quality rating worked out from the share of deep sleep, and which app recorded the night, encrypted like all your entries. This data is used only to show it to you in Kladde, for example next to your diary; it is never sent anywhere, shared, or used for advertising. You can take the permission back in Health Connect at any time; what Kladde took over until then stays in Kladde until you delete it.
+Only if you turn it on, Kladde reads your sleep from Health Connect, Android's store for health data on your device, into which apps such as your watch's app write. Kladde asks for permission to read sleep and nothing else, never writes to Health Connect, and reads only while you have a day open in Kladde: the night that ended that day, and the nights of the 30 days before, whose length gives your usual sleep; nothing of those earlier nights is kept. It keeps how long you slept, a sleep quality rating worked out from the night's length compared with your usual sleep, deep sleep, REM and time awake, and which app recorded the night, encrypted like all your entries. This data is used only to show it to you in Kladde, for example next to your diary; it is never sent anywhere, shared, or used for advertising. You can take the permission back in Health Connect at any time; what Kladde took over until then stays in Kladde until you delete it.
 
 ## No sharing
 

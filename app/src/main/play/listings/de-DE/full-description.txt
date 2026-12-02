@@ -7,7 +7,7 @@ TAGESSEITE
 • Eigene Felder: Bewertung, Zahl mit Einheit, Ja/Nein oder Text – etwa „spätes Essen“, „Kaffee: 3 Tassen“
 • Bewertungen als Zahlen, Wetter, Gesichter oder wie ausgeschlafen du bist
 • Das Wetter des Tages, von Hand: Himmel, Tiefst- und Höchsttemperatur
-• Schlaf: selbst eintragen oder aus Health Connect übernehmen, wenn du es erlaubst – Dauer und eine Bewertung aus dem Tiefschlaf, mit der App, von der er kommt
+• Schlaf: selbst eintragen oder aus Health Connect übernehmen, wenn du es erlaubst – Dauer und eine Bewertung aus Länge, Tiefschlaf, REM und Wachzeit, mit der App, von der er kommt
 • Ein Streifen der letzten vier Wochen zeigt, welche Tage abgeschlossen, angefangen oder noch leer sind
 • „Tag abschließen“, auch mit leeren Feldern
 • „Tag erfassen“ direkt am App-Symbol

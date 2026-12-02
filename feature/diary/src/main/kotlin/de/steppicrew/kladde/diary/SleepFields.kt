@@ -8,7 +8,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.produceState
@@ -22,10 +21,12 @@ import de.steppicrew.kladde.data.TrackerRepository
 import de.steppicrew.kladde.model.DataPoint
 import de.steppicrew.kladde.model.Ids
 import de.steppicrew.kladde.model.ImportedFrom
+import de.steppicrew.kladde.model.NightReport
 import de.steppicrew.kladde.model.RATING_MAX
 import de.steppicrew.kladde.model.RATING_MIN
 import de.steppicrew.kladde.model.RatingStyle
 import de.steppicrew.kladde.model.SLEEP_ROLES
+import de.steppicrew.kladde.model.SleepRating
 import de.steppicrew.kladde.model.Tracker
 import de.steppicrew.kladde.model.TrackerRole
 import de.steppicrew.kladde.model.TrackerType
@@ -83,6 +84,7 @@ internal fun SleepSection(
 /**
  * Takes over the sleep that ended on [date] from Health Connect into the sleep fields, when they
  * are on the page and the user allowed it. A value entered, changed or cleared by hand stays.
+ * Returns the night read, to show how its rating came about.
  */
 @Composable
 internal fun SleepImport(
@@ -90,21 +92,42 @@ internal fun SleepImport(
     points: DataPointRepository,
     date: LocalDate,
     fields: List<Tracker>,
-) {
+): NightReport? {
     val duration = fields.firstOrNull { it.role == TrackerRole.SLEEP_DURATION }
     val quality = fields.firstOrNull { it.role == TrackerRole.SLEEP_QUALITY }
-    LaunchedEffect(sleep, date, duration?.id, quality?.id) {
+    val report by produceState<NightReport?>(null, sleep, date, duration?.id, quality?.id) {
+        value = null
         val wanted = duration != null || quality != null
-        if (sleep == null || !wanted || !sleep.isAllowed()) return@LaunchedEffect
+        if (sleep == null || !wanted || !sleep.isAllowed()) return@produceState
         val zone = ZoneId.systemDefault()
-        val night = sleep.night(date, zone) ?: return@LaunchedEffect
+        val read = sleep.night(date, zone) ?: return@produceState
+        value = read
+        val night = read.night
         withContext(Dispatchers.IO) {
             duration?.let { points.importDayValue(taken(it, date, zone, night.hours, night.app)) }
-            val rating = night.quality
+            val rating = read.rating.rating
             if (quality != null && rating != null) points.importDayValue(taken(quality, date, zone, rating.toDouble(), night.app))
         }
     }
+    return report
 }
+
+/**
+ * How [rating] came about, for under the sleep quality field: the factors, and what the length
+ * was compared with or why it doesn't count yet.
+ */
+@Composable
+internal fun ratingText(rating: SleepRating): String {
+    val factor = { step: Int? -> step?.toString() ?: "–" }
+    val factors =
+        stringResource(R.string.diary_sleep_rating, factor(rating.duration), factor(rating.deep), factor(rating.rem), factor(rating.awake))
+    val usual =
+        rating.usual?.let { stringResource(R.string.diary_sleep_usual, formatHours(it.toMinutes() / MINUTES_PER_HOUR)) }
+            ?: stringResource(R.string.diary_sleep_no_usual)
+    return "$factors\n$usual"
+}
+
+private const val MINUTES_PER_HOUR = 60.0
 
 private fun taken(
     tracker: Tracker,

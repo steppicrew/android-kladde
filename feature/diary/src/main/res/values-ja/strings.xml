@@ -74,7 +74,7 @@
     <string name="diary_sleep_duration">睡眠</string>
     <string name="diary_sleep_quality">睡眠の質</string>
     <string name="diary_sleep_connect">Health Connect から睡眠を取り込む</string>
-    <string name="diary_sleep_connect_hint">任意です。Kladde は Health Connect に睡眠の読み取り権限だけを求めます。日を開くと、その日に終わった夜を取り込みます。睡眠時間と、睡眠アプリが段階を記録していれば深い睡眠の割合からの質の評価（8 % 未満で 1、20 % 以上で 5）です。どちらも変更でき、変更・消去した値はそのまま残ります。</string>
+    <string name="diary_sleep_connect_hint">任意です。Kladde は Health Connect に睡眠の読み取り権限だけを求めます。日を開くと、その日に終わった夜を取り込みます。睡眠時間と 1〜5 の評価です。評価は睡眠アプリが記録する項目の平均です: 普段の睡眠（前 30 夜の中央値）と比べた長さ、深い睡眠、レム睡眠、覚醒時間。どちらも変更でき、変更・消去した値はそのまま残ります。</string>
     <string name="diary_sleep_allowed">日を開くと Health Connect から睡眠を取り込みます。権限は Health Connect で確認・取り消しできます。</string>
     <string name="diary_sleep_settings">Health Connect を開く</string>
     <string name="diary_sleep_unavailable">この端末では Health Connect を使えないため、睡眠は手入力のみです。</string>
@@ -91,4 +91,7 @@
     <string name="diary_entries_more">もっと見る</string>
     <string name="diary_entries_done">%1$s に完了: %2$s</string>
     <string name="diary_entries_skipped">スキップ: %1$s</string>
+    <string name="diary_sleep_rating">評価の内訳: 長さ %1$s · 深い睡眠 %2$s · レム %3$s · 覚醒 %4$s（各 1 = 悪い〜5 = 良い、– = 記録なし）</string>
+    <string name="diary_sleep_usual">普段の睡眠 %1$s 時間（前 30 夜の中央値）と比べた長さです。</string>
+    <string name="diary_sleep_no_usual">長さは、Health Connect に前 30 日間で 7 夜分の記録がそろうと評価に入ります。</string>
 </resources>

@@ -74,7 +74,7 @@
     <string name="diary_sleep_duration">Sleep</string>
     <string name="diary_sleep_quality">Sleep quality</string>
     <string name="diary_sleep_connect">Take sleep from Health Connect</string>
-    <string name="diary_sleep_connect_hint">Optional. Kladde asks Health Connect for permission to read sleep only. When you open a day, it takes over the night that ended that day: how long you slept, and a quality rating from the share of deep sleep (1 below 8 %, 5 from 20 %), if your sleep app records sleep stages. You can change both; a value you changed or cleared stays as you left it.</string>
+    <string name="diary_sleep_connect_hint">Optional. Kladde asks Health Connect for permission to read sleep only. When you open a day, it takes over the night that ended that day: how long you slept, and a quality rating from 1 to 5. The rating is the average of what your sleep app records: the length compared with your usual sleep (the median of the 30 nights before), deep sleep, REM and time awake. You can change both; a value you changed or cleared stays as you left it.</string>
     <string name="diary_sleep_allowed">Sleep is taken over from Health Connect when you open a day. You can see or take back the permission in Health Connect.</string>
     <string name="diary_sleep_settings">Open Health Connect</string>
     <string name="diary_sleep_unavailable">Health Connect isn\'t available on this device, so sleep can only be entered by hand.</string>
@@ -91,4 +91,7 @@
     <string name="diary_entries_more">Show more</string>
     <string name="diary_entries_done">Done at %1$s: %2$s</string>
     <string name="diary_entries_skipped">Skipped: %1$s</string>
+    <string name="diary_sleep_rating">Rating from length %1$s · deep sleep %2$s · REM %3$s · awake %4$s (each 1 = poor to 5 = good, – = not recorded)</string>
+    <string name="diary_sleep_usual">Length compared with your usual %1$s h, the median of the 30 nights before.</string>
+    <string name="diary_sleep_no_usual">Length counts once Health Connect has 7 nights from the 30 days before.</string>
 </resources>

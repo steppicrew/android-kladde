@@ -7,7 +7,7 @@ PÁGINA DO DIA
 • Seus próprios campos: notas, números com unidade, sim/não ou texto – por ex. “jantar tarde”, “café: 3 xícaras”
 • Notas como números, tempo, rostinhos ou o quanto você se sente descansado
 • O tempo do dia, inserido à mão: céu, temperatura mínima e máxima
-• Sono: anote você mesmo ou importe do Health Connect se permitir – duração e uma nota de qualidade pelo sono profundo, com o app de origem
+• Sono: anote você mesmo ou importe do Health Connect se permitir – duração e uma avaliação a partir da duração, do sono profundo, do REM e do tempo acordado, com o app de origem
 • Uma faixa das últimas quatro semanas mostra quais dias estão concluídos, iniciados ou vazios
 • “Concluir o dia”, mesmo com campos vazios
 • “Registrar o dia” direto do ícone do app

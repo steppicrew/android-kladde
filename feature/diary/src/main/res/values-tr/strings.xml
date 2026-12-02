@@ -74,7 +74,7 @@
     <string name="diary_sleep_duration">Uyku</string>
     <string name="diary_sleep_quality">Uyku kalitesi</string>
     <string name="diary_sleep_connect">Uykuyu Health Connect\'ten al</string>
-    <string name="diary_sleep_connect_hint">İsteğe bağlı. Kladde, Health Connect\'ten yalnızca uykuyu okuma izni ister. Bir günü açtığında o gün sona eren geceyi alır: ne kadar uyuduğunu ve uyku uygulaman evreleri kaydediyorsa derin uyku payından bir kalite puanını (%8\'in altı 1, %20\'den itibaren 5). İkisini de değiştirebilirsin; değiştirdiğin veya sildiğin bir değer bıraktığın gibi kalır.</string>
+    <string name="diary_sleep_connect_hint">İsteğe bağlı. Kladde, Health Connect\'ten yalnızca uyku okuma izni ister. Bir günü açtığında o gün biten geceyi alır: ne kadar uyuduğunu ve 1\'den 5\'e bir puanı. Puan, uyku uygulamanın kaydettiklerinin ortalamasıdır: sürenin olağan uykunla karşılaştırılması (önceki 30 gecenin medyanı), derin uyku, REM ve uyanık geçen süre. İkisini de değiştirebilirsin; değiştirdiğin veya sildiğin değer öyle kalır.</string>
     <string name="diary_sleep_allowed">Bir günü açtığında uyku Health Connect\'ten alınır. İzni Health Connect\'te görebilir veya geri alabilirsin.</string>
     <string name="diary_sleep_settings">Health Connect\'i aç</string>
     <string name="diary_sleep_unavailable">Bu cihazda Health Connect yok, bu yüzden uyku yalnızca elle girilebilir.</string>
@@ -91,4 +91,7 @@
     <string name="diary_entries_more">Daha fazla göster</string>
     <string name="diary_entries_done">%1$s saatinde yapıldı: %2$s</string>
     <string name="diary_entries_skipped">Atlandı: %1$s</string>
+    <string name="diary_sleep_rating">Puan: süre %1$s · derin uyku %2$s · REM %3$s · uyanık %4$s (her biri 1 = kötü ile 5 = iyi arası, – = kaydedilmedi)</string>
+    <string name="diary_sleep_usual">Süre, olağan uykun olan %1$s sa ile, önceki 30 gecenin medyanıyla karşılaştırıldı.</string>
+    <string name="diary_sleep_no_usual">Süre, Health Connect\'te önceki 30 günden 7 gece olunca sayılır.</string>
 </resources>

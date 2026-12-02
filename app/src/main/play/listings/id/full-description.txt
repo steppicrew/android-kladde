@@ -7,7 +7,7 @@ Halaman hari
 • Kolom sendiri: penilaian, angka dengan satuan, ya/tidak atau teks – mis. “Makan malam larut”, “Kopi: 3 cangkir”
 • Penilaian sebagai angka, cuaca, wajah, atau seberapa segar Anda setelah tidur
 • Cuaca hari itu, diisi manual: langit, suhu terendah dan tertinggi
-• Tidur: isi sendiri atau, jika Anda izinkan, ambil dari Health Connect – durasi dan penilaian kualitas dari tidur nyenyak, beserta aplikasi sumbernya
+• Tidur: isi sendiri atau, jika Anda izinkan, ambil dari Health Connect – durasi dan penilaian kualitas dari durasi, tidur nyenyak, REM, dan waktu terjaga, beserta aplikasi sumbernya
 • Pita empat minggu terakhir menunjukkan hari mana yang selesai, dimulai, atau masih kosong
 • “Selesaikan hari” juga dengan kolom kosong
 • “Catat hari ini” langsung dari ikon aplikasi

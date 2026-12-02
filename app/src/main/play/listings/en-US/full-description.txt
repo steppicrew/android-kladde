@@ -7,7 +7,7 @@ DAY PAGE
 • Your own fields: ratings, numbers with a unit, yes/no or text – e.g. "late meal", "coffee: 3 cups"
 • Ratings as numbers, weather, faces or how rested you feel
 • The day's weather, entered by hand: sky, lowest and highest temperature
-• Sleep: enter it yourself, or take it from Health Connect if you allow it – duration and a quality rating from your deep sleep, with the app it came from
+• Sleep: enter it yourself, or take it from Health Connect if you allow it – duration and a quality rating from length, deep sleep, REM and time awake, with the app it came from
 • A strip of the last four weeks shows which days are done, started or still empty
 • "Complete the day", even with fields left empty
 • "Log the day" right from the app icon
