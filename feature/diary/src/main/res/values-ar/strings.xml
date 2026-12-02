@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diary_rating_field">كيف كان يومك؟</string>
+    <string name="diary_text">بكلماتك</string>
+    <string name="diary_today">اليوم، %1$s</string>
+    <string name="diary_yes">نعم</string>
+    <string name="diary_no">لا</string>
+    <string name="diary_no_fields">أضف حقولك الخاصة، مثل «عشاء متأخر» أو «قهوة»، لتدوّنها كل يوم.</string>
+    <string name="diary_manage_fields">إدارة الحقول</string>
+    <string name="diary_fields">حقولك</string>
+    <string name="diary_fields_hint">تُطرح في صفحة اليوم. التقييمات من 1 (الأسوأ) إلى 5 (الأفضل)، معروضة كأرقام أو طقس أو وجوه.</string>
+    <string name="diary_field_add">إضافة حقل</string>
+    <string name="diary_field_new">حقل جديد</string>
+    <string name="diary_field_change">تعديل الحقل</string>
+    <string name="diary_field_name">الاسم</string>
+    <string name="diary_field_unit">الوحدة (اختياري)</string>
+    <string name="diary_field_remove">لا تسأل بعد الآن</string>
+    <string name="diary_field_remove_hint">تبقى القيم المدوّنة حتى الآن.</string>
+    <string name="diary_type_rating">تقييم</string>
+    <string name="diary_type_number">رقم</string>
+    <string name="diary_type_yes_no">نعم / لا</string>
+    <string name="diary_type_text">نص</string>
+    <string name="diary_save">حفظ</string>
+    <string name="diary_cancel">إلغاء</string>
+    <string name="diary_back">رجوع</string>
+    <string-array name="diary_weather">
+        <item>1 من 5: عاصفة رعدية</item>
+        <item>2 من 5: مطر</item>
+        <item>3 من 5: غائم</item>
+        <item>4 من 5: غائم جزئيًا</item>
+        <item>5 من 5: مشمس</item>
+    </string-array>
+    <string name="diary_day_before">اليوم السابق</string>
+    <string name="diary_day_after">اليوم التالي</string>
+    <string name="diary_field_look">المظهر</string>
+    <string-array name="diary_numbers">
+        <item>1 من 5</item>
+        <item>2 من 5</item>
+        <item>3 من 5</item>
+        <item>4 من 5</item>
+        <item>5 من 5</item>
+    </string-array>
+    <string-array name="diary_faces">
+        <item>1 من 5: سيئ جدًا</item>
+        <item>2 من 5: حزين</item>
+        <item>3 من 5: عادي</item>
+        <item>4 من 5: راضٍ</item>
+        <item>5 من 5: سعيد</item>
+    </string-array>
+    <string name="diary_complete">إكمال اليوم</string>
+    <string name="diary_complete_hint">حتى مع حقول فارغة: يحصل اليوم على ✓، ولا يأتي التذكير المرتبط به.</string>
+    <string name="diary_completed">✓ اكتمل اليوم</string>
+    <string name="diary_reopen">إعادة الفتح</string>
+    <string name="diary_state_completed">مكتمل</string>
+    <string name="diary_state_started">بدأ</string>
+    <string name="diary_state_empty">لا شيء بعد</string>
+    <string name="diary_weather_add">إضافة طقس اليوم</string>
+    <string name="diary_weather_add_hint">ثلاثة حقول: السماء ودرجة الحرارة الصغرى والعظمى، تُملأ يدويًا.</string>
+    <string name="diary_weather_sky">الطقس</string>
+    <string name="diary_weather_low">الصغرى</string>
+    <string name="diary_weather_high">العظمى</string>
+    <string name="diary_type_sky">السماء</string>
+    <string-array name="diary_sky">
+        <item>مشمس</item>
+        <item>غائم جزئيًا</item>
+        <item>غائم</item>
+        <item>ضباب</item>
+        <item>مطر</item>
+        <item>ثلج</item>
+        <item>عاصفة رعدية</item>
+    </string-array>
+    <string name="diary_sleep">النوم</string>
+    <string name="diary_sleep_add">إضافة حقول النوم</string>
+    <string name="diary_sleep_duration">النوم</string>
+    <string name="diary_sleep_quality">جودة النوم</string>
+    <string name="diary_sleep_connect">استيراد النوم من Health Connect</string>
+    <string name="diary_sleep_connect_hint">اختياري. لا يطلب Kladde من Health Connect إلا إذن قراءة النوم. عندما تفتح يومًا، تُستورد الليلة التي انتهت فيه: مدة نومك، وإذا كان تطبيق النوم يسجّل المراحل، تقييم للجودة من نسبة النوم العميق (أقل من 8 % = 1، من 20 % = 5). يمكنك تعديل كليهما؛ والقيمة التي تعدّلها أو تمسحها تبقى كما تركتها.</string>
+    <string name="diary_sleep_allowed">يُستورد النوم من Health Connect عندما تفتح يومًا. يمكنك مراجعة الإذن أو سحبه في Health Connect.</string>
+    <string name="diary_sleep_settings">فتح Health Connect</string>
+    <string name="diary_sleep_unavailable">Health Connect غير متاح على هذا الجهاز، لذا يُدخل النوم يدويًا فقط.</string>
+    <string name="diary_source_health_connect">من Health Connect (%1$s)</string>
+    <string name="diary_source_health_connect_edited">من Health Connect (%1$s)، عُدّل يدويًا</string>
+    <string-array name="diary_sleepy">
+        <item>1 من 5: منهك</item>
+        <item>2 من 5: نعسان</item>
+        <item>3 من 5: لا بأس</item>
+        <item>4 من 5: مرتاح</item>
+        <item>5 من 5: منتعش</item>
+    </string-array>
+</resources>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adx_connect_title">يريد %1$s الكتابة في Kladde</string>
+    <string name="adx_connect_explainer">لا يستطيع إلا إضافة إدخالاته وتعديلها وحذفها. لا يمكنه قراءة أي شيء في Kladde. يمكنك سحب ذلك في أي وقت.</string>
+    <string name="adx_connect_stream">%1$s (%2$s)</string>
+    <string name="adx_connect_new_tracker">متتبّع جديد «%1$s»</string>
+    <string name="adx_connect_existing_tracker">أضف إلى «%1$s»</string>
+    <string name="adx_connect_new_tracker_name">اسم المتتبّع الجديد</string>
+    <string name="adx_connect_name_empty">أدخل اسمًا</string>
+    <string name="adx_connect_name_taken">يوجد متتبّع آخر بهذا الاسم</string>
+    <string name="adx_connect_tracker_of_app">%1$s (من %2$s)</string>
+    <string name="adx_connect_decline">عدم السماح</string>
+    <string name="adx_connect_unsupported">لا يستطيع Kladde حفظ هذا النوع من البيانات بعد.</string>
+    <string name="adx_connect_allow">سماح</string>
+    <string name="adx_connect_cancel">إلغاء</string>
+    <string name="adx_connect_locked">افتح قفل Kladde أولًا، ثم أعد المحاولة.</string>
+    <string name="adx_connect_more_title">يريد %1$s كتابة المزيد في Kladde</string>
+    <string name="adx_connect_again_title">%1$s يتصل مجددًا</string>
+    <string name="adx_connect_settled">مُعدّ بالفعل</string>
+    <string name="adx_connect_settled_into">%1$s ← %2$s</string>
+    <string name="adx_connect_settled_declined">%1$s: غير مسموح</string>
+    <string name="adx_connect_change">تعديل</string>
+    <string name="adx_connect_stream_subs">يشمل: %1$s</string>
+    <string name="adx_connect_close">إغلاق</string>
+    <string name="adx_connect_labels_note">إذا أرسل إدخالات لا يعرفها Kladde بعد، يسألك Kladde عنها، بإشعار إذا سمحت بذلك.</string>
+    <string name="adx_labels_title">أنواع إدخالات جديدة</string>
+    <string name="adx_labels_explainer">أرسل تطبيق آخر هذه لأول مرة. سمّها وحدّد ما هي، أو تجاهلها؛ ستُحتسب في كل الأحوال.</string>
+    <string name="adx_labels_sent_as">أُرسل باسم «%1$s»</string>
+    <string name="adx_labels_from">%1$s · من %2$s</string>
+    <string name="adx_labels_name">الاسم</string>
+    <string name="adx_labels_name_taken">نوع إدخال آخر من %1$s يحمل هذا الاسم بالفعل</string>
+    <string name="adx_labels_kind_alcoholic">كحولي</string>
+    <string name="adx_labels_kind_non_alcoholic">بدون كحول</string>
+    <string name="adx_labels_kind_values">بقيم</string>
+    <string name="adx_labels_kind_count_only">العدّ فقط</string>
+    <string name="adx_labels_values_hint">تُستخدم للإدخالات التي تصل دون قيم خاصة بها.</string>
+    <string name="adx_labels_not_a_number">أدخل رقمًا</string>
+    <string name="adx_labels_save">حفظ</string>
+    <string name="adx_labels_ignore">تجاهل</string>
+    <string name="adx_labels_done">لم يبقَ شيء للمراجعة.</string>
+    <string name="adx_labels_close">إغلاق</string>
+    <string name="adx_labels_locked">افتح قفل Kladde أولًا.</string>
+    <plurals name="adx_labels_badge">
+        <item quantity="zero">لا أنواع إدخالات جديدة للمراجعة</item>
+        <item quantity="one">نوع إدخال جديد واحد للمراجعة</item>
+        <item quantity="two">نوعا إدخال جديدان للمراجعة</item>
+        <item quantity="few">%d أنواع إدخالات جديدة للمراجعة</item>
+        <item quantity="many">%d نوع إدخال جديدًا للمراجعة</item>
+        <item quantity="other">%d نوع إدخال جديد للمراجعة</item>
+    </plurals>
+    <string name="adx_attr_volume_ml">الحجم (ml)</string>
+    <string name="adx_attr_abv_pct" formatted="false">الكحول (% vol)</string>
+    <string name="adx_attr_alcohol_g">كحول صافٍ (g)</string>
+    <string name="adx_attr_kcal">الطاقة (kcal)</string>
+    <string name="adx_attr_caffeine_mg">الكافيين (mg)</string>
+    <string name="adx_attr_protein_g">البروتين (g)</string>
+    <string name="adx_attr_carbs_g">الكربوهيدرات (g)</string>
+    <string name="adx_attr_fat_g">الدهون (g)</string>
+    <string name="adx_attr_fibre_g">الألياف (g)</string>
+    <string name="adx_label_channel">أنواع إدخالات جديدة</string>
+    <string name="adx_label_channel_description">عندما يرسل تطبيق آخر إدخالات لا يعرفها Kladde بعد</string>
+    <string name="adx_label_notification_title">نوع إدخال جديد من %1$s</string>
+    <string name="adx_label_notification_text">«%1$s» في %2$s: ما هذا؟</string>
+    <string name="adx_label_notification_public">نوع إدخال جديد للمراجعة</string>
+    <string name="adx_label_specify">تحديد</string>
+    <plurals name="adx_label_summary">
+        <item quantity="zero">لا أنواع إدخالات جديدة</item>
+        <item quantity="one">نوع إدخال جديد واحد</item>
+        <item quantity="two">نوعا إدخال جديدان</item>
+        <item quantity="few">%d أنواع إدخالات جديدة</item>
+        <item quantity="many">%d نوع إدخال جديدًا</item>
+        <item quantity="other">%d نوع إدخال جديد</item>
+    </plurals>
+</resources>

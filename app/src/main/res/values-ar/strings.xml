@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_state">لم يُسجَّل شيء بعد.</string>
+    <string name="source_app">عبر %1$s</string>
+    <string name="tab_entries">الإدخالات</string>
+    <string name="tab_routines">الروتين</string>
+    <string name="done_entry">تم: %1$s</string>
+    <string name="vault_setup_title">شفّر بياناتك</string>
+    <string name="vault_setup_text">من الآن يحفظ Kladde كل شيء على هذا الهاتف مشفّرًا. في الاستخدام اليومي يُفتح تلقائيًا بمفتاح يحفظه هذا الهاتف بأمان. تحتاج إلى عبارة المرور إذا فقد الهاتف ذلك المفتاح (مثلًا بعد إعادة الضبط) ولاحقًا على هاتف آخر. بعد ذلك ستحصل على مفتاح استرداد: مفتاح احتياطي إذا نسيت عبارة المرور. اختر عبارة مرور: الجملة القصيرة سهلة التذكر وصعبة التخمين.</string>
+    <string name="vault_passphrase">عبارة المرور</string>
+    <string name="vault_passphrase_repeat">أعد كتابة عبارة المرور</string>
+    <string name="vault_passphrase_short">%1$d حرفًا على الأقل</string>
+    <string name="vault_passphrase_mismatch">العبارتان غير متطابقتين</string>
+    <string name="vault_create">تشفير</string>
+    <string name="vault_working">لحظة…</string>
+    <string name="vault_recovery_title">مفتاح الاسترداد</string>
+    <string name="vault_recovery_text">يحل محل عبارة المرور إذا نسيتها: به تفتح Kladde وتختار عبارة مرور جديدة. احفظه في مدير كلمات المرور أو اكتبه واحفظه بعيدًا عن الهاتف. لا يُعرض إلا الآن. بدون عبارة المرور ومفتاح الاسترداد لا يستطيع أحد استعادة بياناتك، ولا حتى المطوّر.</string>
+    <string name="vault_recovery_written">حفظته في مكان آمن</string>
+    <string name="vault_done">تم: أعد تشغيل Kladde</string>
+    <string name="vault_unlock_title">فتح قفل Kladde</string>
+    <string name="vault_locked_text">مفتاح Kladde على هذا الهاتف لم يعد موجودًا، مثلًا بعد إعادة ضبط الهاتف. أدخل عبارة المرور أو مفتاح الاسترداد.</string>
+    <string name="vault_unlock">فتح القفل</string>
+    <string name="vault_device_unlock">بصمة الإصبع أو قفل الشاشة</string>
+    <string name="vault_use_recovery">استخدم مفتاح الاسترداد</string>
+    <string name="vault_use_passphrase">استخدم عبارة المرور</string>
+    <string name="vault_recovery_key">مفتاح الاسترداد</string>
+    <string name="vault_wrong_passphrase">عبارة المرور غير صحيحة</string>
+    <string name="vault_mistyped_recovery">في المفتاح خطأ كتابي: راجع كل مجموعة</string>
+    <string name="vault_wrong_recovery">هذا ليس مفتاح الاسترداد لهذا الـ Kladde</string>
+    <string name="vault_failed">تعذّر فتح Kladde</string>
+    <string name="vault_new_passphrase_title">اختر عبارة مرور جديدة</string>
+    <string name="vault_save">حفظ</string>
+    <string name="vault_recovery_copy">نسخ</string>
+    <string name="vault_recovery_copied">تم النسخ</string>
+    <string name="vault_recovery_copied_hint">الصقه الآن في مدير كلمات المرور. يمسح Kladde الحافظة عند النقر على «تم».</string>
+    <string name="vault_new_recovery_title">مفتاح استرداد جديد</string>
+    <string name="vault_new_recovery_text">يحل مفتاح الاسترداد محل عبارة المرور إذا نسيتها. ينشئ Kladde مفتاحًا جديدًا ويعرضه مرة واحدة؛ ويتوقف المفتاح القديم عن العمل. تبقى بياناتك وعبارة المرور كما هي. أدخل عبارة المرور أولًا.</string>
+    <string name="vault_new_recovery_create">إنشاء مفتاح جديد</string>
+    <string name="vault_cancel">إلغاء</string>
+    <string name="menu">القائمة</string>
+    <string name="vault_finished">تم</string>
+    <string name="tab_day">اليوم</string>
+    <string name="shortcut_day">سجّل اليوم</string>
+    <string name="health_policy_link">سياسة الخصوصية كاملة: steppicrew.github.io/android-kladde</string>
+    <string name="health_close">إغلاق</string>
+</resources>

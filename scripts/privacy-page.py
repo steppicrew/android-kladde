@@ -47,6 +47,7 @@ LANGUAGES: dict[str, tuple[str, str, str]] = {
     "zh-rTW": ("zh-TW", "繁體中文", "本頁面也提供繁體中文版。"),
     "hi": ("hi", "हिन्दी", "यह पेज हिन्दी में भी उपलब्ध है।"),
     "in": ("id", "Bahasa Indonesia", "Halaman ini juga tersedia dalam Bahasa Indonesia."),
+    "ar": ("ar", "العربية", "هذه الصفحة متاحة أيضًا باللغة العربية."),
 }
 RTL = {"ar"}
 
