@@ -1,0 +1,6 @@
+İlk sürüm.
+• Gün sayfası: günün nasıl geçti, hava, uyku (Health Connect'ten de), kendi alanların ve metnin
+• Her gün için bir kart olarak kayıtlar
+• Hatırlatıcılı, koşullu, duraklatılabilen rutinler; liste, hafta ve ay görünümü
+• Her şey telefonunda şifreli
+• İstersen parolayla korunan dışa ve içe aktarma

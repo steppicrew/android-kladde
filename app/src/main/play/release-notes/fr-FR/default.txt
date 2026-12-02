@@ -1,0 +1,6 @@
+Première version.
+• Page du jour : comment s'est passée votre journée, météo, sommeil (aussi depuis Health Connect), vos propres champs et texte
+• Entrées sous forme d'une carte par jour
+• Routines avec rappels, conditions, pauses et vues liste, semaine et mois
+• Tout est chiffré sur votre téléphone
+• Export et import, protégés par mot de passe si vous le souhaitez

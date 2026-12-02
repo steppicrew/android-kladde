@@ -1,0 +1,6 @@
+Eerste versie.
+• Dagpagina: hoe was je dag, weer, slaap (ook uit Health Connect), eigen velden en tekst
+• Items als één kaart per dag
+• Routines met herinneringen, voorwaarden, pauzes en lijst-, week- en maandweergave
+• Alles versleuteld op je telefoon
+• Export en import, desgewenst met een wachtwoord beveiligd

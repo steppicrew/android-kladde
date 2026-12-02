@@ -1,0 +1,6 @@
+Primera versión.
+• Página del día: cómo fue tu día, tiempo, sueño (también de Health Connect), tus propios campos y texto
+• Entradas como una tarjeta por día
+• Rutinas con recordatorios, condiciones, pausas y vistas de lista, semana y mes
+• Todo cifrado en tu teléfono
+• Exportación e importación, protegidas con contraseña si quieres

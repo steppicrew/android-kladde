@@ -1,0 +1,6 @@
+Prima versione.
+• Pagina del giorno: com'è andata la giornata, meteo, sonno (anche da Health Connect), campi personali e testo
+• Voci come una scheda per giorno
+• Routine con promemoria, condizioni, pause e viste elenco, settimana e mese
+• Tutto cifrato sul telefono
+• Esportazione e importazione, protette da password se vuoi

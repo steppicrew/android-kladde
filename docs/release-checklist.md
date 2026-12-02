@@ -22,10 +22,11 @@ Agreed with the owner on 2026-12-01. The developer account is an older one, so G
         [play/health-connect-declaration.md](play/health-connect-declaration.md). Google reviews it
         by hand; or ship the first release without Health Connect.
   - [ ] *Data safety* stays **Nein** (nothing leaves the device): re-check against the build.
-- [ ] **Version:** a real `versionName`/`versionCode` and release notes (de, en and every listing
-      language).
-- [ ] **Closed or internal test** of the exact release build (R8 on, release signing) on the
-      owner's phone and the emulator before promoting to production.
+- [x] **Version:** 1.0.0 (versionCode 2; code 1 was the internal test of 2026-11-28), release
+      notes in every listing language under `app/src/main/play/release-notes/` (2026-12-02).
+- [ ] **Closed or internal test** of the exact release build (release signing; R8 stays off for
+      v1, so nothing is stripped that reflection or Room needs) on the owner's phone and the
+      emulator before promoting to production.
 
 ## Should have
 

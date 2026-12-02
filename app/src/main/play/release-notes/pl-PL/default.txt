@@ -1,0 +1,6 @@
+Pierwsza wersja.
+• Strona dnia: jak minął dzień, pogoda, sen (także z Health Connect), własne pola i tekst
+• Wpisy jako jedna karta na dzień
+• Rutyny z przypomnieniami, warunkami, przerwami oraz widokiem listy, tygodnia i miesiąca
+• Wszystko zaszyfrowane na telefonie
+• Eksport i import, jeśli chcesz chronione hasłem
