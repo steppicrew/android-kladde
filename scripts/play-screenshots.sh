@@ -7,7 +7,8 @@
 #
 # Creates the AVD "Kladde_API36" (1080 x 2160: Play allows at most 2:1) on first use, boots it
 # headless, and writes app/src/main/play/listings/{de-DE,en-US}/graphics/phone-screenshots/N.png,
-# where Gradle Play Publisher picks them up (./gw publishListing).
+# where Gradle Play Publisher picks them up (./gw publishListing): the day page, the entries, then
+# the routines as week, month and list.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -118,10 +119,18 @@ for listing in de-DE en-US; do
     # As on a phone where the user allowed exact alarms: no hint card.
     a shell appops set "$PACKAGE" SCHEDULE_EXACT_ALARM allow
     a shell cmd locale set-app-locales "$PACKAGE" --user 0 --locales "$listing"
+    # Past "Encrypt your data": a vault with a made-up passphrase (debug only, refused where one exists).
+    a logcat -c
+    a shell am start -S -n "$ACTIVITY" -e cmd vault:demo >/dev/null
+    for _ in $(seq 60); do
+        a logcat -d -s Kladde | grep -q 'vault:demo: done' && break
+        sleep 1
+    done
     cmd "demo:$lang"
     echo "$listing"
-    cmd view:week; cmd tab:routines; shot "$out/1.png"
-    cmd view:month; cmd tab:routines; shot "$out/2.png"
-    cmd view:list; cmd tab:routines; shot "$out/3.png"
-    cmd tab:entries; shot "$out/4.png"
+    cmd tab:day; shot "$out/1.png"
+    cmd tab:entries; shot "$out/2.png"
+    cmd view:week; cmd tab:routines; shot "$out/3.png"
+    cmd view:month; cmd tab:routines; shot "$out/4.png"
+    cmd view:list; cmd tab:routines; shot "$out/5.png"
 done
