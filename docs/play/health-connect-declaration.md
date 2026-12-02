@@ -47,9 +47,12 @@ routines). Sleep is shown next to the day's diary entry and other day values.
 
 > Data read from Health Connect is stored only on the device, in Kladde's database, which is
 > encrypted with a key protected by the user's passphrase. The app has no internet permission:
-> the data is never transferred off the device, never shared with third parties, never used for
-> advertising, profiling or any purpose other than showing it to the user in the app. The user
-> can revoke the permission in Health Connect at any time.
+> Kladde never transfers the data off the device itself, never shares it with third parties, and
+> never uses it for advertising, profiling or any purpose other than showing it to the user in the
+> app. Only when the user asks for it, "Export data" writes all of the user's own data, sleep
+> included, into one file at a place the user picks (password-protected by default), so the user
+> can keep a backup or move to a new phone. The user can revoke the permission in Health Connect
+> at any time.
 
 ## Limited Use
 
