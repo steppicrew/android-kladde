@@ -142,9 +142,13 @@ private fun save(
 ): Boolean =
     runCatching {
         val plain = export.json(Instant.now(), appName(context))
-        val bytes = sealing?.let { (encryption, password) -> encryption.seal(plain, password).toByteArray(Charsets.UTF_8) } ?: plain
-        plain.fill(0)
-        checkNotNull(context.contentResolver.openOutputStream(uri, "wt")).use { it.write(bytes) }
+        try {
+            // Without a password the file is the plaintext itself, so it is wiped only after writing.
+            val bytes = sealing?.let { (encryption, password) -> encryption.seal(plain, password).toByteArray(Charsets.UTF_8) } ?: plain
+            checkNotNull(context.contentResolver.openOutputStream(uri, "wt")).use { it.write(bytes) }
+        } finally {
+            plain.fill(0)
+        }
     }.isSuccess
 
 /** "Kladde 0.1.0", as the export's `app`. */
