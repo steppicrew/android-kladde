@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diary_rating_field">今天過得如何？</string>
+    <string name="diary_text">用你自己的話</string>
+    <string name="diary_today">今天，%1$s</string>
+    <string name="diary_yes">是</string>
+    <string name="diary_no">否</string>
+    <string name="diary_no_fields">新增你自己的項目，例如「晚餐吃得晚」或「咖啡」，每天記下來。</string>
+    <string name="diary_manage_fields">管理項目</string>
+    <string name="diary_fields">你的項目</string>
+    <string name="diary_fields_hint">它們會在今日頁面上詢問。評分從 1（最差）到 5（最好），以數字、天氣或表情顯示。</string>
+    <string name="diary_field_add">新增項目</string>
+    <string name="diary_field_new">新項目</string>
+    <string name="diary_field_change">修改項目</string>
+    <string name="diary_field_name">名稱</string>
+    <string name="diary_field_unit">單位（選填）</string>
+    <string name="diary_field_remove">不再詢問</string>
+    <string name="diary_field_remove_hint">已記錄的數值會保留。</string>
+    <string name="diary_type_rating">評分</string>
+    <string name="diary_type_number">數字</string>
+    <string name="diary_type_yes_no">是 / 否</string>
+    <string name="diary_type_text">文字</string>
+    <string name="diary_save">儲存</string>
+    <string name="diary_cancel">取消</string>
+    <string name="diary_back">返回</string>
+    <string-array name="diary_weather">
+        <item>5 分中的 1：雷雨</item>
+        <item>5 分中的 2：下雨</item>
+        <item>5 分中的 3：多雲</item>
+        <item>5 分中的 4：晴時多雲</item>
+        <item>5 分中的 5：晴天</item>
+    </string-array>
+    <string name="diary_day_before">前一天</string>
+    <string name="diary_day_after">後一天</string>
+    <string name="diary_field_look">外觀</string>
+    <string-array name="diary_numbers">
+        <item>5 分中的 1</item>
+        <item>5 分中的 2</item>
+        <item>5 分中的 3</item>
+        <item>5 分中的 4</item>
+        <item>5 分中的 5</item>
+    </string-array>
+    <string-array name="diary_faces">
+        <item>5 分中的 1：糟透了</item>
+        <item>5 分中的 2：難過</item>
+        <item>5 分中的 3：普通</item>
+        <item>5 分中的 4：滿意</item>
+        <item>5 分中的 5：開心</item>
+    </string-array>
+    <string name="diary_complete">完成這一天</string>
+    <string name="diary_complete_hint">即使有空白項目也可以：這一天會打上 ✓，與之連結的提醒不會再來。</string>
+    <string name="diary_completed">✓ 這一天已完成</string>
+    <string name="diary_reopen">重新開啟</string>
+    <string name="diary_state_completed">已完成</string>
+    <string name="diary_state_started">已開始</string>
+    <string name="diary_state_empty">還沒有內容</string>
+    <string name="diary_weather_add">新增當天天氣</string>
+    <string name="diary_weather_add_hint">三個項目：天空、最低氣溫和最高氣溫，手動填寫。</string>
+    <string name="diary_weather_sky">天氣</string>
+    <string name="diary_weather_low">最低氣溫</string>
+    <string name="diary_weather_high">最高氣溫</string>
+    <string name="diary_type_sky">天空</string>
+    <string-array name="diary_sky">
+        <item>晴天</item>
+        <item>晴時多雲</item>
+        <item>多雲</item>
+        <item>霧</item>
+        <item>雨</item>
+        <item>雪</item>
+        <item>雷雨</item>
+    </string-array>
+    <string name="diary_sleep">睡眠</string>
+    <string name="diary_sleep_add">新增睡眠項目</string>
+    <string name="diary_sleep_duration">睡眠</string>
+    <string name="diary_sleep_quality">睡眠品質</string>
+    <string name="diary_sleep_connect">從 Health Connect 匯入睡眠</string>
+    <string name="diary_sleep_connect_hint">選用。Kladde 只向 Health Connect 要求讀取睡眠的權限。開啟某一天時，會匯入那天結束的那一夜：你睡了多久，以及（如果你的睡眠應用程式有記錄睡眠階段）依深層睡眠比例給出的品質評分（低於 8 % 為 1，20 % 以上為 5）。兩者都可以修改；你修改或清除的值會維持原樣。</string>
+    <string name="diary_sleep_allowed">開啟某一天時會從 Health Connect 匯入睡眠。你可以在 Health Connect 中查看或撤銷權限。</string>
+    <string name="diary_sleep_settings">開啟 Health Connect</string>
+    <string name="diary_sleep_unavailable">這部裝置上沒有 Health Connect，睡眠只能手動填寫。</string>
+    <string name="diary_source_health_connect">來自 Health Connect（%1$s）</string>
+    <string name="diary_source_health_connect_edited">來自 Health Connect（%1$s），已手動修改</string>
+    <string-array name="diary_sleepy">
+        <item>5 分中的 1：筋疲力盡</item>
+        <item>5 分中的 2：睏</item>
+        <item>5 分中的 3：還好</item>
+        <item>5 分中的 4：睡飽了</item>
+        <item>5 分中的 5：神清氣爽</item>
+    </string-array>
+</resources>

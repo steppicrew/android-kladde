@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_state">還沒有任何紀錄。</string>
+    <string name="source_app">來自 %1$s</string>
+    <string name="tab_entries">紀錄</string>
+    <string name="tab_routines">例行事項</string>
+    <string name="done_entry">已完成：%1$s</string>
+    <string name="vault_setup_title">加密你的資料</string>
+    <string name="vault_setup_text">從現在起，Kladde 會把這支手機上的所有內容加密保存。平常它會用這支手機安全保管的金鑰自動開啟。如果手機遺失了這把金鑰（例如重設之後），或日後在另一支手機上使用，就需要你的密碼短語。接著你會拿到一把復原金鑰：萬一忘記密碼短語時的備用鑰匙。請設定密碼短語：一句短句既好記又難猜。</string>
+    <string name="vault_passphrase">密碼短語</string>
+    <string name="vault_passphrase_repeat">再次輸入密碼短語</string>
+    <string name="vault_passphrase_short">至少 %1$d 個字元</string>
+    <string name="vault_passphrase_mismatch">兩次輸入不一致</string>
+    <string name="vault_create">加密</string>
+    <string name="vault_working">請稍候…</string>
+    <string name="vault_recovery_title">你的復原金鑰</string>
+    <string name="vault_recovery_text">忘記密碼短語時可以用它代替：用它開啟 Kladde 並設定新的密碼短語。請把它存在密碼管理工具中，或寫下來，和手機分開存放。它只會在現在顯示。沒有密碼短語和復原金鑰，任何人都無法取回你的資料，開發者也不行。</string>
+    <string name="vault_recovery_written">我已妥善保存</string>
+    <string name="vault_done">完成：重新啟動 Kladde</string>
+    <string name="vault_unlock_title">解鎖 Kladde</string>
+    <string name="vault_locked_text">這支手機上的 Kladde 金鑰不見了，例如手機重設之後。請輸入你的密碼短語或復原金鑰。</string>
+    <string name="vault_unlock">解鎖</string>
+    <string name="vault_device_unlock">指紋或螢幕鎖定</string>
+    <string name="vault_use_recovery">使用復原金鑰</string>
+    <string name="vault_use_passphrase">使用密碼短語</string>
+    <string name="vault_recovery_key">復原金鑰</string>
+    <string name="vault_wrong_passphrase">密碼短語錯誤</string>
+    <string name="vault_mistyped_recovery">金鑰有輸入錯誤：請逐組檢查</string>
+    <string name="vault_wrong_recovery">這不是這個 Kladde 的復原金鑰</string>
+    <string name="vault_failed">無法開啟 Kladde</string>
+    <string name="vault_new_passphrase_title">設定新的密碼短語</string>
+    <string name="vault_save">儲存</string>
+    <string name="vault_recovery_copy">複製</string>
+    <string name="vault_recovery_copied">已複製</string>
+    <string name="vault_recovery_copied_hint">現在把它貼到密碼管理工具中。輕觸「完成」後，Kladde 會清除剪貼簿。</string>
+    <string name="vault_new_recovery_title">新的復原金鑰</string>
+    <string name="vault_new_recovery_text">忘記密碼短語時，可以用復原金鑰代替。Kladde 會產生一把新的並只顯示一次；舊的隨即失效。你的資料和密碼短語維持不變。請先輸入你的密碼短語。</string>
+    <string name="vault_new_recovery_create">產生新金鑰</string>
+    <string name="vault_cancel">取消</string>
+    <string name="menu">選單</string>
+    <string name="vault_finished">完成</string>
+    <string name="tab_day">今日</string>
+    <string name="shortcut_day">記錄今天</string>
+    <string name="health_policy_link">完整隱私權政策：steppicrew.github.io/android-kladde</string>
+    <string name="health_close">關閉</string>
+</resources>

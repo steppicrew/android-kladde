@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adx_connect_title">%1$s 想要寫入 Kladde</string>
+    <string name="adx_connect_explainer">它只能新增、修改和刪除自己的紀錄，不能讀取 Kladde 中的任何內容。你可以隨時撤銷。</string>
+    <string name="adx_connect_stream">%1$s（%2$s）</string>
+    <string name="adx_connect_new_tracker">新紀錄項目「%1$s」</string>
+    <string name="adx_connect_existing_tracker">加到「%1$s」</string>
+    <string name="adx_connect_new_tracker_name">新紀錄項目的名稱</string>
+    <string name="adx_connect_name_empty">請輸入名稱</string>
+    <string name="adx_connect_name_taken">已有紀錄項目使用這個名稱</string>
+    <string name="adx_connect_tracker_of_app">%1$s（來自 %2$s）</string>
+    <string name="adx_connect_decline">不允許</string>
+    <string name="adx_connect_unsupported">Kladde 還不能儲存這類資料。</string>
+    <string name="adx_connect_allow">允許</string>
+    <string name="adx_connect_cancel">取消</string>
+    <string name="adx_connect_locked">請先解鎖 Kladde，然後再試一次。</string>
+    <string name="adx_connect_more_title">%1$s 想要在 Kladde 中寫入更多內容</string>
+    <string name="adx_connect_again_title">%1$s 再次連線</string>
+    <string name="adx_connect_settled">已設定</string>
+    <string name="adx_connect_settled_into">%1$s → %2$s</string>
+    <string name="adx_connect_settled_declined">%1$s：未允許</string>
+    <string name="adx_connect_change">修改</string>
+    <string name="adx_connect_stream_subs">包括：%1$s</string>
+    <string name="adx_connect_close">關閉</string>
+    <string name="adx_connect_labels_note">如果它傳來 Kladde 還不認得的紀錄類型，Kladde 會問你那是什麼；若你允許通知，會透過通知詢問。</string>
+    <string name="adx_labels_title">新的紀錄類型</string>
+    <string name="adx_labels_explainer">另一個應用程式首次傳來這些內容。替它們取個名字並說明是什麼，或略過；無論如何都會計數。</string>
+    <string name="adx_labels_sent_as">以「%1$s」傳送</string>
+    <string name="adx_labels_from">%1$s · 來自 %2$s</string>
+    <string name="adx_labels_name">名稱</string>
+    <string name="adx_labels_name_taken">%1$s 的另一個紀錄類型已使用這個名稱</string>
+    <string name="adx_labels_kind_alcoholic">含酒精</string>
+    <string name="adx_labels_kind_non_alcoholic">無酒精</string>
+    <string name="adx_labels_kind_values">含數值</string>
+    <string name="adx_labels_kind_count_only">只計數</string>
+    <string name="adx_labels_values_hint">用於沒有自帶數值的紀錄。</string>
+    <string name="adx_labels_not_a_number">請輸入數字</string>
+    <string name="adx_labels_save">儲存</string>
+    <string name="adx_labels_ignore">略過</string>
+    <string name="adx_labels_done">沒有需要檢查的了。</string>
+    <string name="adx_labels_close">關閉</string>
+    <string name="adx_labels_locked">請先解鎖 Kladde。</string>
+    <plurals name="adx_labels_badge">
+        <item quantity="other">有 %d 個新紀錄類型待檢查</item>
+    </plurals>
+    <string name="adx_attr_volume_ml">容量（ml）</string>
+    <string name="adx_attr_abv_pct" formatted="false">酒精濃度（% vol）</string>
+    <string name="adx_attr_alcohol_g">純酒精（g）</string>
+    <string name="adx_attr_kcal">熱量（kcal）</string>
+    <string name="adx_attr_caffeine_mg">咖啡因（mg）</string>
+    <string name="adx_attr_protein_g">蛋白質（g）</string>
+    <string name="adx_attr_carbs_g">碳水化合物（g）</string>
+    <string name="adx_attr_fat_g">脂肪（g）</string>
+    <string name="adx_attr_fibre_g">膳食纖維（g）</string>
+    <string name="adx_label_channel">新的紀錄類型</string>
+    <string name="adx_label_channel_description">當其他應用程式傳來 Kladde 還不認得的紀錄類型時</string>
+    <string name="adx_label_notification_title">來自 %1$s 的新紀錄類型</string>
+    <string name="adx_label_notification_text">%2$s 中的「%1$s」：這是什麼？</string>
+    <string name="adx_label_notification_public">有新的紀錄類型待檢查</string>
+    <string name="adx_label_specify">說明</string>
+    <plurals name="adx_label_summary">
+        <item quantity="other">%d 個新紀錄類型</item>
+    </plurals>
+</resources>

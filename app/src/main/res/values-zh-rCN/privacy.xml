@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_title">隐私政策</string>
+    <string name="privacy_summary">Kladde 是一款私人日记和个人数据记录应用。你记录的内容都留在你的设备上。</string>
+    <string name="privacy_updated">最后更新：%1$s</string>
+    <string name="privacy_language">语言</string>
+    <string name="privacy_no_network_title">你的数据从不离开你的设备</string>
+    <string name="privacy_no_network_body">本应用完全没有联网权限。这不只是承诺：Android 系统本身就会阻止应用建立任何网络连接。没有任何服务器能接收你的数据，也没有任何分析、跟踪、崩溃报告或广告代码。</string>
+    <string name="privacy_storage_title">保存什么，保存在哪里</string>
+    <string name="privacy_storage_body">你的记录项和你记下的内容（可能包括血压等健康数据）只保存在设备上本应用的私有存储中，你选择在日历中显示的例行事项除外（见下文）。Android 会阻止其他应用访问它。在设备存储加密之外，Kladde 还会自行加密它的数据库，其密钥只能用你的密码短语、恢复密钥，或保存在设备安全硬件中、无法被复制出来的密钥解锁。为了让提醒持续有效，你在开机后解锁一次手机后，Kladde 就会自行使用这个硬件密钥。你的密码短语和恢复密钥从不被保存或发送到任何地方。只有当你点按“复制”时，Kladde 才会把恢复密钥放到剪贴板供密码管理器使用，并在你离开该页面时再次清空剪贴板。当你用指纹或屏幕锁打开 Kladde 时，Android 只告诉 Kladde 是否成功。本应用关闭了 Android 云备份，因此不会有任何内容被复制到在线备份。</string>
+    <string name="privacy_other_apps_title">来自其他应用的数据</string>
+    <string name="privacy_other_apps_body">你可以允许设备上的其他应用向 Kladde 写入记录，例如饮品计数器。在你批准某个应用并选择接受它的哪些数据之前，什么都不会发生；批准与该应用的签名证书绑定。这样的应用只能添加、修改和删除自己的记录，永远无法读取 Kladde 中的任何内容。这种交换只在你的设备上进行。Kladde 会记住你批准了哪些应用、它们的数据进入哪个记录项，以及每条记录来自哪个应用。当某个应用发送了 Kladde 还不认识的记录类型时，Kladde 会问你那是什么：在应用内询问，如果你允许通知，还会在设备上发通知。在锁屏上，这条通知不显示详细内容。</string>
+    <string name="privacy_reminders_title">提醒</string>
+    <string name="privacy_reminders_body">如果你为某个例行事项开启提醒，Kladde 会在到点时显示一条带有其名称的通知（锁屏上也会显示），并附有勾选按钮。为此应用会向 Android 申请闹钟；如果你允许精确闹钟，它会准时到分钟。这同样只在你的设备上进行。</string>
+    <string name="privacy_calendar_title">日历</string>
+    <string name="privacy_calendar_body">如果你为某个例行事项开启“在日历中显示”，Kladde 会请求日历访问权限，并把该例行事项的日期和时间，以其名称或你选择的标题，写入设备上 Kladde 自己的日历，范围从一周前到八周后。日历应用会显示它，你允许读取日历的应用也能读取它：在那里它没有加密。Kladde 不会把这个日历同步到任何账户，也不会读取其他日历。在所有例行事项上关闭该开关会删除 Kladde 的日历。</string>
+    <string name="privacy_health_title">Health Connect</string>
+    <string name="privacy_health_body">只有在你开启后，Kladde 才会从 Health Connect 读取你的睡眠数据。Health Connect 是设备上 Android 的健康数据存储区，你的手表应用等会写入其中。Kladde 只请求读取睡眠的权限，从不写入 Health Connect，并且只在你在 Kladde 中打开某一天时读取：那一天结束的那一夜。它会保存你睡了多久、根据深睡比例算出的睡眠质量评分，以及记录这一夜的应用，并像你所有的记录一样加密保存。这些数据仅用于在 Kladde 中展示给你，例如显示在你的日记旁边；绝不会被发送到任何地方、共享或用于广告。你可以随时在 Health Connect 中撤销权限；在此之前 Kladde 已导入的数据会保留在 Kladde 中，直到你删除。</string>
+    <string name="privacy_sharing_title">不共享</string>
+    <string name="privacy_sharing_body">你的数据从不与任何人共享，包括开发者。本应用不包含任何会接收这些数据的第三方代码。</string>
+    <string name="privacy_control_title">一切由你掌控</string>
+    <string name="privacy_control_body">卸载本应用，或在 Android 设置中清除其存储，会删除它保存的一切。卸载后 Android 可能会保留 Kladde 的日历，因此请先关闭“在日历中显示”。</string>
+    <string name="privacy_changes_title">变更</string>
+    <string name="privacy_changes_body">如果本应用将来以不同方式处理你的数据，例如在你的设备之间同步，本页面会事先说明，并更新日期。</string>
+    <string name="privacy_contact_title">源代码与联系方式</string>
+    <string name="privacy_contact_body">源代码是公开的，因此本页的每一项说法都可以核实。如有问题，请发邮件至 kladde@steppicrew.de。</string>
+</resources>
