@@ -5,6 +5,8 @@ import de.steppicrew.adx.receiver.AdxReceiver
 import de.steppicrew.kladde.adx.KladdeAdxHost
 import de.steppicrew.kladde.adx.KladdeAdxStore
 import de.steppicrew.kladde.adx.LabelNotifications
+import de.steppicrew.kladde.crypto.Sodium
+import de.steppicrew.kladde.data.DataExport
 import de.steppicrew.kladde.data.DataPointRepository
 import de.steppicrew.kladde.data.DiaryRepository
 import de.steppicrew.kladde.data.KladdeDatabase
@@ -22,6 +24,7 @@ import de.steppicrew.kladde.model.answeredByDayPage
 import de.steppicrew.kladde.routines.CalendarMirror
 import de.steppicrew.kladde.routines.Reminders
 import de.steppicrew.kladde.routines.RoutinesHost
+import de.steppicrew.kladde.vault.AndroidSodium
 import de.steppicrew.kladde.vault.AppVault
 import de.steppicrew.kladde.vault.Gate
 import kotlinx.coroutines.CoroutineScope
@@ -38,7 +41,9 @@ class KladdeApp :
     Application(),
     KladdeAdxHost,
     RoutinesHost {
-    val vault by lazy { AppVault(this) }
+    /** libsodium, shared by the vault and the export. */
+    val sodium: Sodium by lazy { AndroidSodium() }
+    val vault by lazy { AppVault(this, sodium) }
     val gate by lazy { Gate(this) }
 
     /** Encrypted once a vault exists; opening it while locked throws (receivers check first). */
@@ -58,6 +63,7 @@ class KladdeApp :
     override val routinePauseRepository by lazy { RoutinePauseRepository(database) }
     override val routineExtraRepository by lazy { RoutineExtraRepository(database) }
     val routineHistoryRepository by lazy { RoutineHistoryRepository(database) }
+    val dataExport by lazy { DataExport(database) }
     val diaryStores by lazy {
         DiaryStores(
             trackerRepository,

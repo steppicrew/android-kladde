@@ -47,6 +47,7 @@ import de.steppicrew.kladde.adx.LabelsActivity
 import de.steppicrew.kladde.adx.showSystemBars
 import de.steppicrew.kladde.diary.DayScreen
 import de.steppicrew.kladde.diary.EntriesScreen
+import de.steppicrew.kladde.export.ExportScreen
 import de.steppicrew.kladde.routines.Reminders
 import de.steppicrew.kladde.routines.RoutinesScreen
 import de.steppicrew.kladde.vault.AppVault
@@ -81,6 +82,7 @@ class MainActivity : ComponentActivity() {
             val needsNewPassphrase by app.vault.needsNewPassphrase.collectAsStateWithLifecycle()
             var gateOpen by remember { mutableStateOf(app.gate.passed) }
             var newRecoveryKey by rememberSaveable { mutableStateOf(false) }
+            var exporting by rememberSaveable { mutableStateOf(false) }
             val pass = {
                 app.gate.pass()
                 gateOpen = true
@@ -104,7 +106,8 @@ class MainActivity : ComponentActivity() {
                             UnlockScreen(app.vault, locked = false, device, onOpened = pass)
                         }
                         newRecoveryKey -> NewRecoveryKeyScreen(app.vault) { newRecoveryKey = false }
-                        else -> MainScreen(app, onNewRecoveryKey = { newRecoveryKey = true })
+                        exporting -> ExportScreen(app.dataExport, app.sodium) { exporting = false }
+                        else -> MainScreen(app, onNewRecoveryKey = { newRecoveryKey = true }, onExport = { exporting = true })
                     }
                 }
             }
@@ -116,6 +119,7 @@ class MainActivity : ComponentActivity() {
     private fun MainScreen(
         app: KladdeApp,
         onNewRecoveryKey: () -> Unit,
+        onExport: () -> Unit,
     ) {
         val labels by app.subTypeLabelRepository.observeAll().collectAsStateWithLifecycle(emptyList())
         val open by app.subTypeLabelRepository.observeOpen().collectAsStateWithLifecycle(emptyList())
@@ -128,7 +132,7 @@ class MainActivity : ComponentActivity() {
         Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Tabs(tab, Modifier.weight(1f)) { tab = it }
-                MainMenu(onNewRecoveryKey)
+                MainMenu(onNewRecoveryKey, onExport)
             }
             when (tab) {
                 MainTab.ENTRIES -> {
@@ -213,15 +217,25 @@ private fun Tabs(
     }
 }
 
-/** The menu beside the tabs: for now only a new recovery key. */
+/** The menu beside the tabs: export, and a new recovery key. */
 @Composable
-private fun MainMenu(onNewRecoveryKey: () -> Unit) {
+private fun MainMenu(
+    onNewRecoveryKey: () -> Unit,
+    onExport: () -> Unit,
+) {
     var open by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { open = true }) {
             Icon(painterResource(R.drawable.ic_kladde_more), contentDescription = stringResource(R.string.menu))
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.export_menu)) },
+                onClick = {
+                    open = false
+                    onExport()
+                },
+            )
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.vault_new_recovery_title)) },
                 onClick = {

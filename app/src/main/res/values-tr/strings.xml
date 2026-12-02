@@ -40,4 +40,15 @@
     <string name="shortcut_day">Günü kaydet</string>
     <string name="health_policy_link">Gizlilik politikasının tamamı: steppicrew.github.io/android-kladde</string>
     <string name="health_close">Kapat</string>
+    <string name="export_menu">Verileri dışa aktar</string>
+    <string name="export_title">Verileri dışa aktar</string>
+    <string name="export_text">Kladde\'deki her şey tek bir JSON dosyasında: girdiler, günlük, gün değerleri, rutinler ve geçmişleri. Her metin düzenleyici okuyabilir; Kladde onu henüz geri yükleyemez.</string>
+    <string name="export_encrypt">Parolayla koru</string>
+    <string name="export_encrypt_hint">Bu parola olmadan dosyayı kimse açamaz, geliştirici bile. Kladde parolayı saklamaz. Bilgisayarda github.com/steppicrew/android-kladde\'deki scripts/decrypt-export.py dosyayı açar.</string>
+    <string name="export_plain_warning">Dosya şifrelenmeyecek: onu ele geçiren herkes içindeki her şeyi, sağlık verilerini de okuyabilir. Yalnızca güvendiğin bir yere kaydet.</string>
+    <string name="export_save">Farklı kaydet …</string>
+    <string name="export_saved">Dışa aktarma kaydedildi.</string>
+    <string name="export_failed">Dosya kaydedilemedi.</string>
+    <string name="export_password">Parola</string>
+    <string name="export_password_repeat">Parolayı tekrarla</string>
 </resources>

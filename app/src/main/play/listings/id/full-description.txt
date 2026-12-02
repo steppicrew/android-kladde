@@ -34,7 +34,8 @@ Catatan
 • Nilai dari aplikasi lain, mis. minuman dari “Steppi's Beer Counter” – hanya dari aplikasi yang Anda izinkan satu per satu, yang hanya bisa menulis, tidak membaca
 
 Pribadi
-• Kladde tidak punya izin internet: data Anda tidak bisa meninggalkan ponsel
+• Kladde tidak punya izin internet: Kladde tidak bisa mengirim data Anda ke mana pun
+• Ekspor semuanya sebagai satu file JSON, dilindungi kata sandi jika mau
 • Basis datanya terenkripsi dan hanya terbuka dengan kunci dari perangkat keras aman ponsel, frasa sandi, atau kunci pemulihan Anda
 • Tanpa iklan, analitik, laporan error, akun, atau cadangan cloud
 • Kebijakan privasi: https://steppicrew.github.io/android-kladde/

@@ -34,7 +34,8 @@ EINTRÄGE
 • Werte aus anderen Apps, etwa Getränke aus „Steppi's Beer Counter“ – nur von Apps, die du einzeln erlaubst, und die nur schreiben, nie lesen können
 
 PRIVAT
-• Kladde hat keine Internet-Berechtigung: Deine Daten können dein Handy nicht verlassen
+• Kladde hat keine Internet-Berechtigung: Es kann deine Daten nirgendwohin senden
+• Alles als eine JSON-Datei exportieren, auf Wunsch mit Passwort geschützt
 • Die Datenbank ist verschlüsselt und lässt sich nur mit einem Schlüssel aus der sicheren Hardware deines Handys, deiner Passphrase oder deinem Wiederherstellungsschlüssel öffnen
 • Keine Werbung, keine Analyse, keine Absturzberichte, kein Konto, keine Cloud-Sicherung
 • Datenschutzerklärung: https://steppicrew.github.io/android-kladde/

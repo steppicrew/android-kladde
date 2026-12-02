@@ -34,7 +34,8 @@ WPISY
 • Wartości z innych aplikacji, np. napoje ze „Steppi's Beer Counter” – tylko z aplikacji, na które pozwolisz pojedynczo, i które mogą tylko zapisywać, nigdy czytać
 
 PRYWATNIE
-• Kladde nie ma uprawnienia do internetu: Twoje dane nie mogą opuścić telefonu
+• Kladde nie ma uprawnienia do internetu: nie może nigdzie wysłać Twoich danych
+• Eksportuj wszystko jako jeden plik JSON, jeśli chcesz chroniony hasłem
 • Baza danych jest zaszyfrowana i otwiera się tylko kluczem z bezpiecznego sprzętu telefonu, hasłem frazowym lub kluczem odzyskiwania
 • Bez reklam, bez analityki, bez raportów awarii, bez konta, bez kopii w chmurze
 • Polityka prywatności: https://steppicrew.github.io/android-kladde/

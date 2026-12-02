@@ -34,7 +34,8 @@ VOCI
 • Valori da altre app, ad es. bevande da «Steppi's Beer Counter» – solo da app che consenti una per una, e che possono solo scrivere, mai leggere
 
 PRIVATO
-• Kladde non ha il permesso internet: i tuoi dati non possono lasciare il telefono
+• Kladde non ha il permesso internet: non può inviare i tuoi dati da nessuna parte
+• Esporta tutto in un file JSON, protetto da password se vuoi
 • Il suo database è cifrato e si apre solo con una chiave dell'hardware sicuro del telefono, la tua passphrase o la tua chiave di recupero
 • Niente pubblicità, niente analisi, niente segnalazioni di arresti, niente account, niente backup nel cloud
 • Informativa sulla privacy: https://steppicrew.github.io/android-kladde/

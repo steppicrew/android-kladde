@@ -182,7 +182,7 @@ private fun NewPassphrase(
 }
 
 @Composable
-private fun SecretField(
+internal fun SecretField(
     label: String,
     value: String,
     visible: Boolean,

@@ -135,6 +135,28 @@ Kept as small as possible and listed here so nothing joins silently:
 - SharedPreferences: view choice, reminder sound, hint flags — no user content.
 - The vault header and device slot (public or encrypted).
 
+## Export file
+
+A password-protected export (`ExportEncryption` in `core/crypto`, ADR 0005; the JSON inside is
+[export.md](export.md)). Deliberately **not** tied to the vault: no VK, no slot, so the file opens
+on a new phone or a computer with only its password.
+
+```json
+{"format":"kladde-export-encrypted","version":1,"kdf":"argon2id13",
+ "salt":"…","ops":3,"mem":67108864,"nonce":"…","cipher":"…"}
+```
+
+- Password: NFC-normalised, UTF-8, at least 8 characters (the UI asks for it twice).
+- Key: `crypto_pwhash` Argon2id13, 16-byte random salt, the vault's default cost (`ops` 3,
+  `mem` 64 MiB, stored in the file), 32-byte output.
+- Payload: `crypto_aead_xchacha20poly1305_ietf` over the export JSON, 24-byte random nonce, AD
+  `"kladde/1/export"` (UTF-8). `cipher` includes the 16-byte tag.
+- Binary fields are base64url without padding.
+- Opening: unknown `format`/`version`/`kdf` or a bad salt → not an export; failed decryption →
+  wrong password (or a changed file; the two can't be told apart).
+- Frozen vector in `ExportEncryptionTest` (fixed salt and nonce, `ops` 1, `mem` 8 KiB), checked
+  against `scripts/decrypt-export.py` (PyNaCl).
+
 ## Later steps (same format)
 
 - **Auto-lock:** drop VK after N minutes in the background. Then reminders need their own small
@@ -150,7 +172,7 @@ Kept as small as possible and listed here so nothing joins silently:
   XChaCha20-Poly1305 vector of `draft-irtf-cfrg-xchacha-03` A.3.1 through our binding
   (`SodiumVectorsTest`); format 1 frozen with fixed "random" bytes (`FormatVectorTest`: header,
   recovery key text, DB key), the recovery text and DB key cross-checked with Python's base32 and
-  BLAKE2b.
+  BLAKE2b; the export file likewise (`ExportEncryptionTest`, cross-checked with PyNaCl).
 - Round trip: create → unlock with each slot → same VK; change passphrase; new device slot.
 - Tamper: any changed byte of nonce, ciphertext, AD, vault ID or slot type fails; a slot copied
   into another vault fails; wrong passphrase and mistyped recovery key give `Result` failures.

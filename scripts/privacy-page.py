@@ -59,6 +59,7 @@ SECTIONS = [
     "reminders",
     "calendar",
     "health",
+    "export",
     "sharing",
     "control",
     "changes",

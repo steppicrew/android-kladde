@@ -80,6 +80,8 @@ abstract class KladdeDatabase : RoomDatabase() {
 
     internal abstract fun diary(): DiaryDao
 
+    internal abstract fun export(): ExportDao
+
     companion object {
         const val NAME = "kladde.db"
 

@@ -8,13 +8,10 @@ Agreed with the owner on 2026-12-01. The developer account is an older one, so G
 - [ ] **Merge and use it:** fold the fixups, merge `feat/calendar-mirror` into `main` (DB 18–21:
       diary, completed days, linked reminders, weather, Health Connect, rating looks), and use it
       on the owner's phone for about a week.
-- [ ] **Export:** a full JSON export of everything (documented, versioned schema) through the
-      share sheet / SAF, with a plaintext warning. Without it, a lost phone or a forgotten
-      passphrase plus a lost recovery key loses everything, and the "no lock-in" promise isn't
-      kept. Privacy policy: add an export section in the same commit.
-- [ ] **Name:** decide on "Kladde" (or the runner-up) after the Play Store, trademark
-      (DPMA / EUIPO / TMview, classes 9 and 42) and domain checks. Rename before production, not
-      after.
+- [x] **Export:** a full JSON export of everything (`docs/export.md`, ADR 0005) through SAF,
+      password-protected by default, a plaintext warning without; privacy policy and listing
+      updated (2026-12-02). Import comes later.
+- [x] **Name:** "Kladde", checked by the owner (Play Store, trademarks, domain) on 2026-12-02.
 - [ ] **Store listing:** new screenshots (Tag tab, routines, calendar, Health Connect) from the
       emulator with demo data; texts checked against the shipped build (`title.txt`,
       `short-description.txt`, `full-description.txt`, all languages).

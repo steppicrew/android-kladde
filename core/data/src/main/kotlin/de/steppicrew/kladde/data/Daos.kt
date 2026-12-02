@@ -257,3 +257,44 @@ internal interface RoutineGroupDao {
     @Query("DELETE FROM routine_groups WHERE routine_id = :routineId")
     fun deleteAllOf(routineId: String)
 }
+
+/** Every row of every table, tombstones included, for the export (docs/export.md). */
+@Dao
+@Suppress("TooManyFunctions") // One read per table.
+internal interface ExportDao {
+    @Query("SELECT * FROM trackers ORDER BY created_at, id")
+    fun trackers(): List<TrackerEntity>
+
+    @Query("SELECT * FROM data_points ORDER BY at, id")
+    fun dataPoints(): List<DataPointEntity>
+
+    @Query("SELECT * FROM diary_days ORDER BY date")
+    fun diaryDays(): List<DiaryDayEntity>
+
+    @Query("SELECT * FROM sub_type_labels ORDER BY created_at, id")
+    fun labels(): List<SubTypeLabelEntity>
+
+    @Query("SELECT * FROM routines ORDER BY created_at, id")
+    fun routines(): List<RoutineEntity>
+
+    @Query("SELECT * FROM routine_schedule_versions ORDER BY routine_id, valid_from")
+    fun scheduleChanges(): List<ScheduleVersionEntity>
+
+    @Query("SELECT * FROM routine_groups ORDER BY routine_id, name")
+    fun groups(): List<RoutineGroupEntity>
+
+    @Query("SELECT * FROM routine_completions ORDER BY date, routine_id")
+    fun completions(): List<RoutineCompletionEntity>
+
+    @Query("SELECT * FROM block_rules ORDER BY routine_id, blocker_id")
+    fun blockRules(): List<BlockRuleEntity>
+
+    @Query("SELECT * FROM occurrence_overrides ORDER BY routine_id, original_date")
+    fun overrides(): List<OccurrenceOverrideEntity>
+
+    @Query("SELECT * FROM routine_extras ORDER BY routine_id, date")
+    fun extras(): List<RoutineExtraEntity>
+
+    @Query("SELECT * FROM routine_pauses ORDER BY from_date, id")
+    fun pauses(): List<RoutinePauseEntity>
+}

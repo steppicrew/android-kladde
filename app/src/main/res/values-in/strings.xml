@@ -40,4 +40,15 @@
     <string name="shortcut_day">Catat hari ini</string>
     <string name="health_policy_link">Kebijakan privasi lengkap: steppicrew.github.io/android-kladde</string>
     <string name="health_close">Tutup</string>
+    <string name="export_menu">Ekspor data</string>
+    <string name="export_title">Ekspor data</string>
+    <string name="export_text">Semua isi Kladde dalam satu file JSON: catatan, buku harian, nilai harian, rutinitas, dan riwayatnya. Editor teks apa pun bisa membacanya; Kladde belum bisa mengimpornya kembali.</string>
+    <string name="export_encrypt">Lindungi dengan kata sandi</string>
+    <string name="export_encrypt_hint">Tanpa kata sandi ini tidak ada yang bisa membuka file, termasuk pengembang. Kladde tidak menyimpannya. Di komputer, scripts/decrypt-export.py dari github.com/steppicrew/android-kladde membuka file ini.</string>
+    <string name="export_plain_warning">File tidak akan dienkripsi: siapa pun yang mendapatkannya bisa membaca semua isinya, termasuk data kesehatan. Simpan hanya di tempat yang Anda percayai.</string>
+    <string name="export_save">Simpan sebagai …</string>
+    <string name="export_saved">Ekspor tersimpan.</string>
+    <string name="export_failed">File tidak bisa disimpan.</string>
+    <string name="export_password">Kata sandi</string>
+    <string name="export_password_repeat">Ulangi kata sandi</string>
 </resources>

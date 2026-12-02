@@ -40,4 +40,15 @@
     <string name="shortcut_day">سجّل اليوم</string>
     <string name="health_policy_link">سياسة الخصوصية كاملة: steppicrew.github.io/android-kladde</string>
     <string name="health_close">إغلاق</string>
+    <string name="export_menu">تصدير البيانات</string>
+    <string name="export_title">تصدير البيانات</string>
+    <string name="export_text">كل ما في Kladde في ملف JSON واحد: الإدخالات واليوميات وقيم اليوم والروتين وسجله. يمكن لأي محرر نصوص قراءته؛ لا يستطيع Kladde استيراده مرة أخرى بعد.</string>
+    <string name="export_encrypt">الحماية بكلمة مرور</string>
+    <string name="export_encrypt_hint">بدون كلمة المرور هذه لا يستطيع أحد فتح الملف، ولا حتى المطوّر. لا يحفظها Kladde. على الحاسوب يفتح الملفَّ scripts/decrypt-export.py من github.com/steppicrew/android-kladde.</string>
+    <string name="export_plain_warning">لن يُشفَّر الملف: من يحصل عليه يستطيع قراءة كل ما فيه، بما في ذلك البيانات الصحية. احفظه فقط حيث تثق.</string>
+    <string name="export_save">حفظ باسم …</string>
+    <string name="export_saved">تم حفظ التصدير.</string>
+    <string name="export_failed">تعذّر حفظ الملف.</string>
+    <string name="export_password">كلمة المرور</string>
+    <string name="export_password_repeat">أعد كتابة كلمة المرور</string>
 </resources>

@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-# Kladde — private diary and data tracker (working name)
+# Kladde — private diary and data tracker
 
 Repo: `steppicrew/android-kladde` (**public**, no licence yet). Package / namespace:
 `de.steppicrew.kladde`; debug builds install side by side as `de.steppicrew.kladde.debug`.
@@ -37,7 +37,7 @@ owner before treating them as fixed. Record decisions in `docs/decisions/` (ADR 
 
 What exists so far: the Gradle skeleton, a minimal `core/model` + `core/data` (trackers and
 data points in Room), the ADX receiver in `integration/adx`, routines in `feature/routines` (see
-"Routines & reminders"), the day page in `feature/diary` (see "Diary and day page") and **encryption at rest** (built 2026-11-29, `docs/crypto.md` format 1,
+"Routines & reminders"), the day page in `feature/diary` (see "Diary and day page"), the export (see "Export") and **encryption at rest** (built 2026-11-29, `docs/crypto.md` format 1,
 ADR 0003): `core/crypto` (vault key, passphrase and recovery slots, pure Kotlin on a `Sodium`
 interface; the Lazysodium adapter in `core/crypto/src/lazysodium` is compiled into the tests and the
 app), `AppVault` + `DeviceKey` + `Gate` + setup/unlock screens in `app/…/vault`, and SQLCipher in
@@ -471,12 +471,20 @@ Goal: work on "dumb" storage (plain WebDAV) without a smart server.
 - Sync must be resumable, idempotent and safe to interrupt at any point.
 ## Export
 
+**Built (2026-12-02, ADR 0005):** "Daten exportieren" in the menu beside the tabs writes everything
+as one JSON file (`DataExport` in `core/data`, schema in `docs/export.md`, format `kladde-export` 1),
+password-protected by default (`ExportEncryption` in `core/crypto`, `docs/crypto.md` "Export file":
+Argon2id + XChaCha20-Poly1305, not tied to the vault; `scripts/decrypt-export.py` opens it on a
+computer), plain JSON after a warning when the password is turned off. Saved through SAF
+(`CreateDocument`), no cache copy. **A new table or column must go into the export**
+(`DataExportTest` checks the tables). Not yet: import, CSV, PDF.
+
 - CSV per tracker (one row per data point, ISO-8601 timestamps, explicit unit columns).
 - Full JSON export of everything (documented schema, versioned) — this is the user's
   "no lock-in" guarantee, so keep it complete and stable.
 - PDF reports (e.g. blood pressure for the last N weeks: table + chart + min/avg/max).
-- Exports produce plaintext: always warn the user and use the Android share sheet /
-  SAF; never write exports silently to shared storage.
+- Plaintext exports: always warn the user and save through SAF; never write exports silently
+  to shared storage.
 ## Privacy & legal
 
 - Blood pressure and similar values are health data (GDPR Art. 9). The E2EE design is
@@ -500,8 +508,9 @@ Privacy policy (linked from Play): https://steppicrew.github.io/android-kladde/
   routines go unencrypted into a local Kladde calendar (no account, no other calendar read), sleep is
   read from Health Connect only if the user turns it on (read only, while a day is open: that night
   and the 30 before for the usual length), ADX senders write-only and approved per app + cert, new entry
-  types asked about in the app and by a notification without details on the lock screen. Adding
-  sync, export, a revoke screen or at-rest encryption means updating it.
+  types asked about in the app and by a notification without details on the lock screen, an export
+  only when asked, to a place the user picks, password-protected unless turned off. Adding
+  sync, a revoke screen or at-rest encryption means updating it.
 - Play Console declarations must match the shipped build — **remind the owner to update
   them in the same release as the behaviour change:**
   - *App access* ("Zugriff auf die App") is **Nein** (nothing restricted). The release that
@@ -511,7 +520,7 @@ Privacy policy (linked from Play): https://steppicrew.github.io/android-kladde/
   - *Data safety* ("Datenerhebung und Sicherheit") is **Nein** (no data collected — nothing
     leaves the device). The release that adds sync (WebDAV or hosted) must re-check it
     against Google's current definition of "collected", even for E2EE data; the hosted
-    service most likely needs **Ja**. User-initiated share-sheet export should not change it.
+    service most likely needs **Ja**. The user-initiated SAF export does not change it.
   - *Health Connect* (ADR 0004): the release that ships `READ_SLEEP` needs the Health Connect
     declaration in the Play Console (sleep, read, why) and the policy's Health Connect section live.
 - A new language needs a complete `values-<lang>/privacy.xml` and an entry in the
@@ -637,12 +646,10 @@ The way to the first production release is tracked in `docs/release-checklist.md
 
 ## Open questions
 
-- App name — current favourite: **Kladde**. Runner-up: **Tageslauf** (English:
-  "Course of the Day"). Not final until Play Store, trademark (DPMA/EUIPO/TMview,
-  classes 9 and 42) and domain checks are done.
-  Dropped: Kalendarium (Play Store already has "Kalendarium" by Akstar Mobile, a holiday
-  calendar in Productivity), Ephemeris (hard to remember/spell), Tagwerk (existing brands),
-  Daybook and Diarium (existing diary apps).
+- App name: **Kladde** — the owner checked Play Store, trademarks and domain and found it free
+  (2026-12-02). Runner-up was **Tageslauf**. Dropped: Kalendarium (Play Store already has one),
+  Ephemeris (hard to remember/spell), Tagwerk (existing brands), Daybook and Diarium (existing
+  diary apps).
 - Licence: open source (GPL/AGPL) vs. source-available vs. closed. Affects F-Droid and trust.
 - Monetization split: free BYO-storage + paid hosted sync? One-time "Pro" unlock?
 - Chart library choice.

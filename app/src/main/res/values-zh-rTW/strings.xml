@@ -40,4 +40,15 @@
     <string name="shortcut_day">記錄今天</string>
     <string name="health_policy_link">完整隱私權政策：steppicrew.github.io/android-kladde</string>
     <string name="health_close">關閉</string>
+    <string name="export_menu">匯出資料</string>
+    <string name="export_title">匯出資料</string>
+    <string name="export_text">把 Kladde 中的一切匯出為一個 JSON 檔案：紀錄、日記、每日數值、例行事項及其歷程。任何文字編輯器都能開啟；Kladde 暫時還不能把它匯入回來。</string>
+    <string name="export_encrypt">用密碼保護</string>
+    <string name="export_encrypt_hint">沒有這個密碼，任何人都無法開啟檔案，開發者也不行。Kladde 不會保存密碼。在電腦上，可用 github.com/steppicrew/android-kladde 中的 scripts/decrypt-export.py 開啟檔案。</string>
+    <string name="export_plain_warning">檔案將不加密：拿到它的人可以讀取其中的一切，包括健康資料。請只儲存在你信任的地方。</string>
+    <string name="export_save">另存新檔 …</string>
+    <string name="export_saved">匯出已儲存。</string>
+    <string name="export_failed">無法儲存檔案。</string>
+    <string name="export_password">密碼</string>
+    <string name="export_password_repeat">再次輸入密碼</string>
 </resources>
