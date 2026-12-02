@@ -35,8 +35,11 @@ Agreed with the owner on 2026-12-01. The developer account is an older one, so G
 - [ ] Add and edit trackers by hand (today only ADX senders and day fields create them).
 - [ ] A screen to see and revoke ADX senders (`AdxReceiver.revoke` exists).
 - [ ] App names instead of package names in the entries list and the Health Connect source line.
-- [ ] Translations into the app-kerf languages, checked by a native speaker at least for the
-      privacy policy; listing texts in every language.
+- [x] Translations into the app-kerf languages, app, privacy policy and listing (2026-12-02,
+      machine-translated; Arabic checked right-to-left on the emulator).
+- [ ] A native speaker checks them, at least the privacy policy.
+- [ ] Publish the 15 new listing languages **texts only** first (move each `graphics/` aside), then
+      the graphics: the plugin fails uploading images to a listing that doesn't exist yet.
 - [ ] A licence for the repo (open question in CLAUDE.md), and one for ADX.
 
 ## Not needed for the first release

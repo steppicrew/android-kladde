@@ -504,7 +504,14 @@ Privacy policy (linked from Play): https://steppicrew.github.io/android-kladde/
 - No business logic in ViewModels beyond orchestration — put it in use cases / repositories.
 - Prefer `Result`/sealed types over exceptions for expected failures (wrong passphrase,
   network down, conflict).
-- Strings in `strings.xml`; the app ships in **German and English** from the start.
+- Strings in `strings.xml`. German and English are written by hand; since 2026-12-02 the app,
+  privacy policy and Play listing also ship in the 15 languages of `../app-kerf` (es, fr, it, pt-BR,
+  nl, pl, tr, ru, ja, ko, zh-CN, zh-TW, hi, id as `values-in`, ar), machine-translated and not yet
+  reviewed by native speakers. A new or changed English string needs all of them: the translation
+  tool is outside the repo in `../kladde-i18n-work` (`extract.py` dumps English, `generate.py <lang>
+  <file>` writes every module's `values-*`, the listing, `locales_config.xml`, `localeFilters` and
+  privacy-page `LANGUAGES`, and checks placeholders, plurals and the 80-character short description).
+  Arabic is right-to-left (`supportsRtl`): wrap user-typed names shown as headings in `isolated()`.
 - Accessibility: content descriptions, sufficient contrast, scalable text.
 ## Testing
 
