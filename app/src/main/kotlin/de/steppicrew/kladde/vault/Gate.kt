@@ -18,9 +18,11 @@ class Gate(
 
     val passed: Boolean get() = prefs.getInt(PASSED_BOOT, NEVER) == boot
 
-    fun pass() {
-        prefs.edit().putInt(PASSED_BOOT, boot).apply()
-    }
+    /**
+     * Written at once, not in the background: right after setup the app restarts its process,
+     * which would drop a pending write and ask for the passphrase that was just typed.
+     */
+    fun pass(): Boolean = prefs.edit().putInt(PASSED_BOOT, boot).commit()
 
     /** Debug builds: asks again without a restart of the phone. */
     fun close() {
