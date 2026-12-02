@@ -41,6 +41,8 @@ LANGUAGES: dict[str, tuple[str, str, str]] = {
     "pl": ("pl", "Polski", "Ta strona jest dostępna również po polsku."),
     "tr": ("tr", "Türkçe", "Bu sayfa Türkçe olarak da mevcuttur."),
     "ru": ("ru", "Русский", "Эта страница также доступна на русском языке."),
+    "ja": ("ja", "日本語", "このページは日本語でもご覧いただけます。"),
+    "ko": ("ko", "한국어", "이 페이지는 한국어로도 보실 수 있습니다."),
 }
 RTL = {"ar"}
 

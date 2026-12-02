@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diary_rating_field">오늘 하루는 어땠나요?</string>
+    <string name="diary_text">내 말로</string>
+    <string name="diary_today">오늘, %1$s</string>
+    <string name="diary_yes">예</string>
+    <string name="diary_no">아니요</string>
+    <string name="diary_no_fields">“늦은 식사”나 “커피” 같은 나만의 항목을 추가해 매일 기록하세요.</string>
+    <string name="diary_manage_fields">항목 관리</string>
+    <string name="diary_fields">내 항목</string>
+    <string name="diary_fields_hint">하루 페이지에서 묻습니다. 평가는 1(최악)부터 5(최고)까지이며 숫자, 날씨, 얼굴로 표시됩니다.</string>
+    <string name="diary_field_add">항목 추가</string>
+    <string name="diary_field_new">새 항목</string>
+    <string name="diary_field_change">항목 변경</string>
+    <string name="diary_field_name">이름</string>
+    <string name="diary_field_unit">단위(선택)</string>
+    <string name="diary_field_remove">더 이상 묻지 않기</string>
+    <string name="diary_field_remove_hint">지금까지 기록한 값은 유지됩니다.</string>
+    <string name="diary_type_rating">평가</string>
+    <string name="diary_type_number">숫자</string>
+    <string name="diary_type_yes_no">예 / 아니요</string>
+    <string name="diary_type_text">텍스트</string>
+    <string name="diary_save">저장</string>
+    <string name="diary_cancel">취소</string>
+    <string name="diary_back">뒤로</string>
+    <string-array name="diary_weather">
+        <item>5점 중 1: 뇌우</item>
+        <item>5점 중 2: 비</item>
+        <item>5점 중 3: 흐림</item>
+        <item>5점 중 4: 구름 조금</item>
+        <item>5점 중 5: 맑음</item>
+    </string-array>
+    <string name="diary_day_before">전날</string>
+    <string name="diary_day_after">다음 날</string>
+    <string name="diary_field_look">모양</string>
+    <string-array name="diary_numbers">
+        <item>5점 중 1</item>
+        <item>5점 중 2</item>
+        <item>5점 중 3</item>
+        <item>5점 중 4</item>
+        <item>5점 중 5</item>
+    </string-array>
+    <string-array name="diary_faces">
+        <item>5점 중 1: 최악</item>
+        <item>5점 중 2: 슬픔</item>
+        <item>5점 중 3: 보통</item>
+        <item>5점 중 4: 만족</item>
+        <item>5점 중 5: 행복</item>
+    </string-array>
+    <string name="diary_complete">하루 완료</string>
+    <string name="diary_complete_hint">빈 항목이 있어도 됩니다. 그날에 ✓가 붙고, 연결된 알림은 오지 않습니다.</string>
+    <string name="diary_completed">✓ 하루 완료됨</string>
+    <string name="diary_reopen">다시 열기</string>
+    <string name="diary_state_completed">완료</string>
+    <string name="diary_state_started">작성 중</string>
+    <string name="diary_state_empty">아직 없음</string>
+    <string name="diary_weather_add">그날 날씨 추가</string>
+    <string name="diary_weather_add_hint">세 항목: 하늘, 최저 기온, 최고 기온을 직접 입력합니다.</string>
+    <string name="diary_weather_sky">날씨</string>
+    <string name="diary_weather_low">최저 기온</string>
+    <string name="diary_weather_high">최고 기온</string>
+    <string name="diary_type_sky">하늘</string>
+    <string-array name="diary_sky">
+        <item>맑음</item>
+        <item>구름 조금</item>
+        <item>흐림</item>
+        <item>안개</item>
+        <item>비</item>
+        <item>눈</item>
+        <item>뇌우</item>
+    </string-array>
+    <string name="diary_sleep">수면</string>
+    <string name="diary_sleep_add">수면 항목 추가</string>
+    <string name="diary_sleep_duration">수면</string>
+    <string name="diary_sleep_quality">수면의 질</string>
+    <string name="diary_sleep_connect">Health Connect에서 수면 가져오기</string>
+    <string name="diary_sleep_connect_hint">선택 사항입니다. Kladde는 Health Connect에 수면 읽기 권한만 요청합니다. 하루를 열면 그날 끝난 밤을 가져옵니다. 잔 시간과, 수면 앱이 수면 단계를 기록한다면 깊은 수면 비율로 매긴 질 평가(8 % 미만이면 1, 20 % 이상이면 5)입니다. 둘 다 바꿀 수 있으며, 바꾸거나 지운 값은 그대로 유지됩니다.</string>
+    <string name="diary_sleep_allowed">하루를 열면 Health Connect에서 수면을 가져옵니다. 권한은 Health Connect에서 확인하거나 철회할 수 있습니다.</string>
+    <string name="diary_sleep_settings">Health Connect 열기</string>
+    <string name="diary_sleep_unavailable">이 기기에서는 Health Connect를 사용할 수 없어 수면은 직접 입력해야 합니다.</string>
+    <string name="diary_source_health_connect">Health Connect에서(%1$s)</string>
+    <string name="diary_source_health_connect_edited">Health Connect에서(%1$s), 직접 변경함</string>
+    <string-array name="diary_sleepy">
+        <item>5점 중 1: 녹초</item>
+        <item>5점 중 2: 피곤함</item>
+        <item>5점 중 3: 그럭저럭</item>
+        <item>5점 중 4: 푹 잠</item>
+        <item>5점 중 5: 상쾌함</item>
+    </string-array>
+</resources>

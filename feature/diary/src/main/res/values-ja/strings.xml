@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diary_rating_field">今日はどんな日でしたか？</string>
+    <string name="diary_text">自分の言葉で</string>
+    <string name="diary_today">今日、%1$s</string>
+    <string name="diary_yes">はい</string>
+    <string name="diary_no">いいえ</string>
+    <string name="diary_no_fields">「遅い夕食」や「コーヒー」など、自分の項目を追加して毎日記録しましょう。</string>
+    <string name="diary_manage_fields">項目を管理</string>
+    <string name="diary_fields">あなたの項目</string>
+    <string name="diary_fields_hint">1日のページで尋ねます。評価は 1（最悪）から 5（最高）まで、数字・天気・顔で表示します。</string>
+    <string name="diary_field_add">項目を追加</string>
+    <string name="diary_field_new">新しい項目</string>
+    <string name="diary_field_change">項目を変更</string>
+    <string name="diary_field_name">名前</string>
+    <string name="diary_field_unit">単位（任意）</string>
+    <string name="diary_field_remove">もう尋ねない</string>
+    <string name="diary_field_remove_hint">これまでに記録した値は残ります。</string>
+    <string name="diary_type_rating">評価</string>
+    <string name="diary_type_number">数値</string>
+    <string name="diary_type_yes_no">はい / いいえ</string>
+    <string name="diary_type_text">テキスト</string>
+    <string name="diary_save">保存</string>
+    <string name="diary_cancel">キャンセル</string>
+    <string name="diary_back">戻る</string>
+    <string-array name="diary_weather">
+        <item>5 段階中 1: 雷雨</item>
+        <item>5 段階中 2: 雨</item>
+        <item>5 段階中 3: くもり</item>
+        <item>5 段階中 4: 晴れときどきくもり</item>
+        <item>5 段階中 5: 晴れ</item>
+    </string-array>
+    <string name="diary_day_before">前日</string>
+    <string name="diary_day_after">翌日</string>
+    <string name="diary_field_look">表示</string>
+    <string-array name="diary_numbers">
+        <item>5 段階中 1</item>
+        <item>5 段階中 2</item>
+        <item>5 段階中 3</item>
+        <item>5 段階中 4</item>
+        <item>5 段階中 5</item>
+    </string-array>
+    <string-array name="diary_faces">
+        <item>5 段階中 1: 最悪</item>
+        <item>5 段階中 2: 悲しい</item>
+        <item>5 段階中 3: ふつう</item>
+        <item>5 段階中 4: まあ満足</item>
+        <item>5 段階中 5: 幸せ</item>
+    </string-array>
+    <string name="diary_complete">1日を完了</string>
+    <string name="diary_complete_hint">空欄があっても大丈夫です。その日に ✓ が付き、関連するリマインダーは来ません。</string>
+    <string name="diary_completed">✓ 1日完了</string>
+    <string name="diary_reopen">再び開く</string>
+    <string name="diary_state_completed">完了</string>
+    <string name="diary_state_started">記入中</string>
+    <string name="diary_state_empty">まだなし</string>
+    <string name="diary_weather_add">その日の天気を追加</string>
+    <string name="diary_weather_add_hint">3 つの項目: 空模様、最低気温、最高気温を手入力します。</string>
+    <string name="diary_weather_sky">天気</string>
+    <string name="diary_weather_low">最低気温</string>
+    <string name="diary_weather_high">最高気温</string>
+    <string name="diary_type_sky">空模様</string>
+    <string-array name="diary_sky">
+        <item>晴れ</item>
+        <item>晴れときどきくもり</item>
+        <item>くもり</item>
+        <item>霧</item>
+        <item>雨</item>
+        <item>雪</item>
+        <item>雷雨</item>
+    </string-array>
+    <string name="diary_sleep">睡眠</string>
+    <string name="diary_sleep_add">睡眠の項目を追加</string>
+    <string name="diary_sleep_duration">睡眠</string>
+    <string name="diary_sleep_quality">睡眠の質</string>
+    <string name="diary_sleep_connect">Health Connect から睡眠を取り込む</string>
+    <string name="diary_sleep_connect_hint">任意です。Kladde は Health Connect に睡眠の読み取り権限だけを求めます。日を開くと、その日に終わった夜を取り込みます。睡眠時間と、睡眠アプリが段階を記録していれば深い睡眠の割合からの質の評価（8 % 未満で 1、20 % 以上で 5）です。どちらも変更でき、変更・消去した値はそのまま残ります。</string>
+    <string name="diary_sleep_allowed">日を開くと Health Connect から睡眠を取り込みます。権限は Health Connect で確認・取り消しできます。</string>
+    <string name="diary_sleep_settings">Health Connect を開く</string>
+    <string name="diary_sleep_unavailable">この端末では Health Connect を使えないため、睡眠は手入力のみです。</string>
+    <string name="diary_source_health_connect">Health Connect から（%1$s）</string>
+    <string name="diary_source_health_connect_edited">Health Connect から（%1$s）、手動で変更</string>
+    <string-array name="diary_sleepy">
+        <item>5 段階中 1: ぐったり</item>
+        <item>5 段階中 2: 眠い</item>
+        <item>5 段階中 3: まあまあ</item>
+        <item>5 段階中 4: よく眠れた</item>
+        <item>5 段階中 5: すっきり</item>
+    </string-array>
+</resources>

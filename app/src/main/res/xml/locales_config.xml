@@ -15,4 +15,6 @@
     <locale android:name="pl" />
     <locale android:name="tr" />
     <locale android:name="ru" />
+    <locale android:name="ja" />
+    <locale android:name="ko" />
 </locale-config>

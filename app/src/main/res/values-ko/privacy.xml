@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_title">개인정보처리방침</string>
+    <string name="privacy_summary">Kladde는 개인 일기이자 개인 데이터 기록 앱입니다. 기록한 내용은 기기에 남습니다.</string>
+    <string name="privacy_updated">최종 업데이트: %1$s</string>
+    <string name="privacy_language">언어</string>
+    <string name="privacy_no_network_title">데이터는 절대 기기를 벗어나지 않습니다</string>
+    <string name="privacy_no_network_body">이 앱에는 인터넷 권한이 전혀 없습니다. 단순한 약속이 아닙니다. Android 자체가 앱의 모든 네트워크 연결을 막습니다. 데이터를 받을 수 있는 서버도 없고, 분석, 추적, 오류 보고, 광고 코드도 전혀 없습니다.</string>
+    <string name="privacy_storage_title">무엇을 어디에 저장하나요</string>
+    <string name="privacy_storage_body">기록 항목과 기록한 내용(혈압 같은 건강 데이터가 포함될 수 있음)은 기기의 앱 전용 저장소에만 저장됩니다. 단, 캘린더에 표시하기로 한 루틴은 예외입니다(아래 참고). Android는 다른 앱이 그곳에 접근하지 못하게 합니다. 기기 저장소 암호화에 더해 Kladde는 자체 데이터베이스를 직접 암호화하며, 그 키는 암호 문구, 복구 키, 또는 기기의 보안 하드웨어에 보관되어 밖으로 복사할 수 없는 키로만 열 수 있습니다. 알림이 계속 작동하도록, 휴대전화를 켠 뒤 한 번 잠금을 해제하면 Kladde가 그 하드웨어 키를 스스로 사용합니다. 암호 문구와 복구 키는 어디에도 저장되거나 전송되지 않습니다. “복사”를 누를 때만 Kladde가 비밀번호 관리자용으로 복구 키를 클립보드에 넣고, 그 화면을 벗어나면 클립보드를 다시 비웁니다. 지문이나 화면 잠금으로 Kladde를 열면 Android는 성공 여부만 Kladde에 알려 줍니다. 이 앱은 Android 클라우드 백업이 꺼져 있어 온라인 백업에 아무것도 복사되지 않습니다.</string>
+    <string name="privacy_other_apps_title">다른 앱의 데이터</string>
+    <string name="privacy_other_apps_body">기기의 다른 앱(예: 음료 카운터)이 Kladde에 기록하도록 허용할 수 있습니다. 앱을 승인하고 받아들일 데이터를 고르기 전에는 아무 일도 일어나지 않으며, 승인은 그 앱의 서명 인증서에 연결됩니다. 그런 앱은 자기 기록만 추가, 변경, 삭제할 수 있고 Kladde에서 아무것도 읽을 수 없습니다. 이 교환은 기기 안에서만 이루어집니다. Kladde는 승인한 앱, 각 앱의 데이터가 들어가는 기록 항목, 각 기록이 어느 앱에서 왔는지를 기억합니다. Kladde가 아직 모르는 종류의 기록을 앱이 보내면 Kladde가 그것이 무엇인지 묻습니다. 앱 안에서, 그리고 알림을 허용했다면 기기 알림으로 묻습니다. 잠금 화면에서는 그 알림에 세부 내용이 표시되지 않습니다.</string>
+    <string name="privacy_reminders_title">알림</string>
+    <string name="privacy_reminders_body">루틴의 알림을 켜면 Kladde가 그 시각에 루틴 이름과 완료 버튼이 있는 알림을 잠금 화면에도 표시합니다. 이를 위해 앱이 Android에 알람을 요청하며, 정확한 알람을 허용하면 분 단위로 정확히 옵니다. 이 역시 기기 안에서만 이루어집니다.</string>
+    <string name="privacy_calendar_title">캘린더</string>
+    <string name="privacy_calendar_body">루틴에서 “캘린더에 표시”를 켜면 Kladde가 캘린더 접근 권한을 요청하고, 그 루틴의 날짜와 시간을 이름이나 직접 정한 제목으로 기기의 Kladde 전용 캘린더에 1주 전부터 8주 후까지 넣습니다. 캘린더 앱이 이를 표시하고, 캘린더 읽기를 허용한 앱은 이를 읽을 수 있습니다. 그곳에서는 암호화되지 않습니다. Kladde는 이 캘린더를 어떤 계정과도 동기화하지 않으며 다른 캘린더를 읽지 않습니다. 모든 루틴에서 스위치를 끄면 Kladde의 캘린더가 삭제됩니다.</string>
+    <string name="privacy_health_title">Health Connect</string>
+    <string name="privacy_health_body">직접 켠 경우에만 Kladde가 Health Connect에서 수면을 읽습니다. Health Connect는 기기에 있는 Android의 건강 데이터 저장소로, 스마트워치 앱 같은 앱이 여기에 씁니다. Kladde는 수면 읽기 권한만 요청하고, Health Connect에 절대 쓰지 않으며, Kladde에서 하루를 열어 둔 동안에만 그날 끝난 밤을 읽습니다. 수면 시간, 깊은 수면 비율로 계산한 수면 질 평가, 그 밤을 기록한 앱을 다른 기록처럼 암호화해 보관합니다. 이 데이터는 예를 들어 일기 옆에 보여 주는 등 Kladde에서 보여 주는 데에만 쓰이며, 어디로도 전송되거나 공유되거나 광고에 쓰이지 않습니다. 권한은 Health Connect에서 언제든 철회할 수 있고, 그때까지 Kladde가 가져온 것은 삭제할 때까지 Kladde에 남습니다.</string>
+    <string name="privacy_sharing_title">공유하지 않음</string>
+    <string name="privacy_sharing_body">데이터는 개발자를 포함해 누구와도 공유되지 않습니다. 앱에는 데이터를 받는 제3자 코드가 없습니다.</string>
+    <string name="privacy_control_title">통제권은 사용자에게</string>
+    <string name="privacy_control_body">앱을 삭제하거나 Android 설정에서 저장소를 지우면 앱에 있는 모든 것이 삭제됩니다. Android는 앱 삭제 후에도 Kladde의 캘린더를 남길 수 있으니 먼저 “캘린더에 표시”를 끄세요.</string>
+    <string name="privacy_changes_title">변경</string>
+    <string name="privacy_changes_body">예를 들어 기기 간 동기화처럼 앱이 데이터를 다르게 다루게 되면, 이 페이지에서 새 날짜와 함께 먼저 알립니다.</string>
+    <string name="privacy_contact_title">소스 코드와 연락처</string>
+    <string name="privacy_contact_body">소스 코드가 공개되어 있어 이 페이지의 모든 내용을 확인할 수 있습니다. 문의는 kladde@steppicrew.de로 이메일을 보내 주세요.</string>
+</resources>

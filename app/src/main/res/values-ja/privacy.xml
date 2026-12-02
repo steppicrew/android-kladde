@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_title">プライバシーポリシー</string>
+    <string name="privacy_summary">Kladde はプライベートな日記と個人データの記録アプリです。記録した内容はあなたの端末に残ります。</string>
+    <string name="privacy_updated">最終更新: %1$s</string>
+    <string name="privacy_language">言語</string>
+    <string name="privacy_no_network_title">データが端末の外に出ることはありません</string>
+    <string name="privacy_no_network_body">このアプリにはインターネットの権限が一切ありません。単なる約束ではなく、Android 自体がアプリのネットワーク接続を防いでいます。データを受け取れるサーバーはなく、分析、トラッキング、クラッシュレポート、広告のコードも一切ありません。</string>
+    <string name="privacy_storage_title">何をどこに保存するか</string>
+    <string name="privacy_storage_body">記録項目と記録した内容（血圧などの健康データを含むことがあります）は、端末上のアプリ専用ストレージにのみ保存されます。ただし、カレンダーに表示することにしたルーティンは除きます（下記参照）。Android はほかのアプリがそこに入れないようにしています。端末のストレージ暗号化に加えて、Kladde は自分のデータベースを暗号化します。その鍵を開けられるのは、あなたのパスフレーズ、復元キー、または端末のセキュアなハードウェアに保管され外にコピーできない鍵だけです。リマインダーが動き続けるように、起動後に一度スマートフォンのロックを解除すると、Kladde はそのハードウェア鍵を自動で使います。パスフレーズと復元キーはどこにも保存も送信もされません。「コピー」をタップしたときだけ、Kladde はパスワードマネージャー用に復元キーをクリップボードに置き、その画面を離れるとクリップボードを再び消去します。指紋や画面ロックで Kladde を開くとき、Android は成功したかどうかだけを Kladde に伝えます。このアプリでは Android のクラウドバックアップが無効なので、オンラインのバックアップには何もコピーされません。</string>
+    <string name="privacy_other_apps_title">ほかのアプリからのデータ</string>
+    <string name="privacy_other_apps_body">端末上のほかのアプリ（例えば飲み物カウンター）に、Kladde への記録を許可できます。アプリを承認し、受け入れるデータを選ぶまでは何も起こりません。承認はそのアプリの署名証明書に結び付けられます。そうしたアプリは自分の記録の追加・変更・削除しかできず、Kladde から何かを読むことは決してできません。このやり取りは端末内だけで行われます。Kladde は、承認したアプリ、それぞれのデータの記録先、各記録がどのアプリから来たかを覚えています。Kladde がまだ知らない種類の記録が送られてくると、Kladde はそれが何かをアプリ内で、また通知を許可していれば端末の通知で尋ねます。ロック画面ではこの通知に詳細は表示されません。</string>
+    <string name="privacy_reminders_title">リマインダー</string>
+    <string name="privacy_reminders_body">ルーティンのリマインダーをオンにすると、Kladde はその時刻に、ルーティン名と完了ボタン付きの通知をロック画面にも表示します。そのためにアプリは Android にアラームを依頼します。正確なアラームを許可すれば、分単位で届きます。これも端末内だけで行われます。</string>
+    <string name="privacy_calendar_title">カレンダー</string>
+    <string name="privacy_calendar_body">ルーティンで「カレンダーに表示」をオンにすると、Kladde はカレンダーへのアクセスを求め、そのルーティンの日時を、名前または選んだタイトルで、端末上の Kladde 専用カレンダーに 1 週間前から 8 週間先まで書き込みます。カレンダーアプリはそれを表示し、カレンダーの読み取りを許可したアプリはそれを読めます。そこでは暗号化されていません。Kladde はこのカレンダーをどのアカウントとも同期せず、ほかのカレンダーも読みません。すべてのルーティンでスイッチをオフにすると、Kladde のカレンダーは削除されます。</string>
+    <string name="privacy_health_title">Health Connect</string>
+    <string name="privacy_health_body">オンにした場合に限り、Kladde は Health Connect から睡眠を読み取ります。Health Connect は端末上の Android の健康データ保管場所で、スマートウォッチのアプリなどが書き込みます。Kladde が求めるのは睡眠の読み取り権限だけで、Health Connect に書き込むことはなく、Kladde で日を開いている間だけ、その日に終わった夜を読み取ります。睡眠時間、深い睡眠の割合から算出した睡眠の質の評価、その夜を記録したアプリを、ほかの記録と同様に暗号化して保存します。このデータは、日記の横に表示するなど Kladde であなたに見せるためだけに使われ、どこにも送信・共有されず、広告にも使われません。権限は Health Connect でいつでも取り消せます。それまでに Kladde が取り込んだものは、削除するまで Kladde に残ります。</string>
+    <string name="privacy_sharing_title">共有しません</string>
+    <string name="privacy_sharing_body">データは開発者を含め誰とも共有されません。データを受け取るサードパーティのコードはアプリに含まれていません。</string>
+    <string name="privacy_control_title">管理するのはあなたです</string>
+    <string name="privacy_control_body">アプリをアンインストールするか、Android の設定でストレージを消去すると、アプリ内のすべてが削除されます。Android はアンインストール後も Kladde のカレンダーを残すことがあるため、先に「カレンダーに表示」をオフにしてください。</string>
+    <string name="privacy_changes_title">変更</string>
+    <string name="privacy_changes_body">端末間で同期するなど、アプリがデータを別の方法で扱うようになる場合は、新しい日付とともにまずこのページでお知らせします。</string>
+    <string name="privacy_contact_title">ソースコードと連絡先</string>
+    <string name="privacy_contact_body">ソースコードは公開されているので、このページの内容はすべて確認できます。ご質問は kladde@steppicrew.de までメールでお送りください。</string>
+</resources>

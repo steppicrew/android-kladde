@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_state">まだ何も記録されていません。</string>
+    <string name="source_app">%1$s から</string>
+    <string name="tab_entries">記録</string>
+    <string name="tab_routines">ルーティン</string>
+    <string name="done_entry">完了: %1$s</string>
+    <string name="vault_setup_title">データを暗号化する</string>
+    <string name="vault_setup_text">これから Kladde はこのスマートフォン上のすべてを暗号化して保存します。普段は、このスマートフォンが安全に保管する鍵で自動的に開きます。スマートフォンがその鍵を失った場合（リセット後など）や、将来ほかのスマートフォンで使う場合にはパスフレーズが必要です。次に復元キーが表示されます。パスフレーズを忘れたときの予備です。パスフレーズを決めてください。短い文は覚えやすく、推測されにくいです。</string>
+    <string name="vault_passphrase">パスフレーズ</string>
+    <string name="vault_passphrase_repeat">パスフレーズ（確認）</string>
+    <string name="vault_passphrase_short">%1$d 文字以上</string>
+    <string name="vault_passphrase_mismatch">2つが一致しません</string>
+    <string name="vault_create">暗号化する</string>
+    <string name="vault_working">少々お待ちください…</string>
+    <string name="vault_recovery_title">復元キー</string>
+    <string name="vault_recovery_text">パスフレーズを忘れたときの代わりになります。これで Kladde を開き、新しいパスフレーズを設定できます。パスワードマネージャーに保存するか、スマートフォンとは別の場所に書き留めてください。表示されるのは今だけです。パスフレーズと復元キーの両方がなければ、開発者を含め誰もデータを取り戻せません。</string>
+    <string name="vault_recovery_written">安全な場所に保管しました</string>
+    <string name="vault_done">完了: Kladde を再起動</string>
+    <string name="vault_unlock_title">Kladde のロックを解除</string>
+    <string name="vault_locked_text">このスマートフォンの Kladde 用の鍵がなくなりました（スマートフォンのリセット後など）。パスフレーズか復元キーを入力してください。</string>
+    <string name="vault_unlock">ロック解除</string>
+    <string name="vault_device_unlock">指紋または画面ロック</string>
+    <string name="vault_use_recovery">復元キーを使う</string>
+    <string name="vault_use_passphrase">パスフレーズを使う</string>
+    <string name="vault_recovery_key">復元キー</string>
+    <string name="vault_wrong_passphrase">パスフレーズが違います</string>
+    <string name="vault_mistyped_recovery">キーに入力ミスがあります。各グループを確認してください</string>
+    <string name="vault_wrong_recovery">これはこの Kladde の復元キーではありません</string>
+    <string name="vault_failed">Kladde を開けませんでした</string>
+    <string name="vault_new_passphrase_title">新しいパスフレーズを設定</string>
+    <string name="vault_save">保存</string>
+    <string name="vault_recovery_copy">コピー</string>
+    <string name="vault_recovery_copied">コピーしました</string>
+    <string name="vault_recovery_copied_hint">今すぐパスワードマネージャーに貼り付けてください。「完了」をタップすると Kladde はクリップボードを消去します。</string>
+    <string name="vault_new_recovery_title">新しい復元キー</string>
+    <string name="vault_new_recovery_text">復元キーは、パスフレーズを忘れたときの代わりになります。Kladde は新しいキーを作って一度だけ表示し、古いキーは使えなくなります。データとパスフレーズはそのままです。まずパスフレーズを入力してください。</string>
+    <string name="vault_new_recovery_create">新しいキーを作成</string>
+    <string name="vault_cancel">キャンセル</string>
+    <string name="menu">メニュー</string>
+    <string name="vault_finished">完了</string>
+    <string name="tab_day">1日</string>
+    <string name="shortcut_day">今日を記録</string>
+    <string name="health_policy_link">プライバシーポリシー全文: steppicrew.github.io/android-kladde</string>
+    <string name="health_close">閉じる</string>
+</resources>

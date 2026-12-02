@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adx_connect_title">%1$s が Kladde への記録を求めています</string>
+    <string name="adx_connect_explainer">自分の記録の追加・変更・削除しかできません。Kladde の内容は何も読めません。いつでも取り消せます。</string>
+    <string name="adx_connect_stream">%1$s（%2$s）</string>
+    <string name="adx_connect_new_tracker">新しい記録項目「%1$s」</string>
+    <string name="adx_connect_existing_tracker">「%1$s」に追加</string>
+    <string name="adx_connect_new_tracker_name">新しい記録項目の名前</string>
+    <string name="adx_connect_name_empty">名前を入力してください</string>
+    <string name="adx_connect_name_taken">同じ名前の記録項目がすでにあります</string>
+    <string name="adx_connect_tracker_of_app">%1$s（%2$s より）</string>
+    <string name="adx_connect_decline">許可しない</string>
+    <string name="adx_connect_unsupported">Kladde はこの種類のデータをまだ保存できません。</string>
+    <string name="adx_connect_allow">許可</string>
+    <string name="adx_connect_cancel">キャンセル</string>
+    <string name="adx_connect_locked">まず Kladde のロックを解除してから、もう一度お試しください。</string>
+    <string name="adx_connect_more_title">%1$s が Kladde への追加の記録を求めています</string>
+    <string name="adx_connect_again_title">%1$s が再接続しています</string>
+    <string name="adx_connect_settled">設定済み</string>
+    <string name="adx_connect_settled_into">%1$s → %2$s</string>
+    <string name="adx_connect_settled_declined">%1$s: 許可していません</string>
+    <string name="adx_connect_change">変更</string>
+    <string name="adx_connect_stream_subs">含まれるもの: %1$s</string>
+    <string name="adx_connect_close">閉じる</string>
+    <string name="adx_connect_labels_note">Kladde がまだ知らない種類の記録が送られてきたら、Kladde がそれが何かを尋ねます。通知を許可していれば通知でお知らせします。</string>
+    <string name="adx_labels_title">新しい記録の種類</string>
+    <string name="adx_labels_explainer">ほかのアプリがこれらを初めて送ってきました。名前を付けて何かを指定するか、無視してください。いずれにしても数えられます。</string>
+    <string name="adx_labels_sent_as">「%1$s」として送信</string>
+    <string name="adx_labels_from">%1$s · %2$s より</string>
+    <string name="adx_labels_name">名前</string>
+    <string name="adx_labels_name_taken">%1$s の別の記録の種類にすでにこの名前があります</string>
+    <string name="adx_labels_kind_alcoholic">アルコールあり</string>
+    <string name="adx_labels_kind_non_alcoholic">ノンアルコール</string>
+    <string name="adx_labels_kind_values">値あり</string>
+    <string name="adx_labels_kind_count_only">数えるだけ</string>
+    <string name="adx_labels_values_hint">値の付いていない記録に使われます。</string>
+    <string name="adx_labels_not_a_number">数値を入力してください</string>
+    <string name="adx_labels_save">保存</string>
+    <string name="adx_labels_ignore">無視</string>
+    <string name="adx_labels_done">確認するものはもうありません。</string>
+    <string name="adx_labels_close">閉じる</string>
+    <string name="adx_labels_locked">まず Kladde のロックを解除してください。</string>
+    <plurals name="adx_labels_badge">
+        <item quantity="other">確認が必要な新しい記録の種類: %d 件</item>
+    </plurals>
+    <string name="adx_attr_volume_ml">量（ml）</string>
+    <string name="adx_attr_abv_pct" formatted="false">アルコール度数（% vol）</string>
+    <string name="adx_attr_alcohol_g">純アルコール（g）</string>
+    <string name="adx_attr_kcal">エネルギー（kcal）</string>
+    <string name="adx_attr_caffeine_mg">カフェイン（mg）</string>
+    <string name="adx_attr_protein_g">たんぱく質（g）</string>
+    <string name="adx_attr_carbs_g">炭水化物（g）</string>
+    <string name="adx_attr_fat_g">脂質（g）</string>
+    <string name="adx_attr_fibre_g">食物繊維（g）</string>
+    <string name="adx_label_channel">新しい記録の種類</string>
+    <string name="adx_label_channel_description">Kladde がまだ知らない種類の記録をほかのアプリが送ってきたとき</string>
+    <string name="adx_label_notification_title">%1$s からの新しい記録の種類</string>
+    <string name="adx_label_notification_text">%2$s の「%1$s」: これは何ですか？</string>
+    <string name="adx_label_notification_public">確認が必要な新しい記録の種類</string>
+    <string name="adx_label_specify">指定する</string>
+    <plurals name="adx_label_summary">
+        <item quantity="other">新しい記録の種類: %d 件</item>
+    </plurals>
+</resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_state">아직 기록한 것이 없습니다.</string>
+    <string name="source_app">%1$s 통해</string>
+    <string name="tab_entries">기록</string>
+    <string name="tab_routines">루틴</string>
+    <string name="done_entry">완료: %1$s</string>
+    <string name="vault_setup_title">데이터 암호화</string>
+    <string name="vault_setup_text">이제부터 Kladde는 이 휴대전화의 모든 것을 암호화해 보관합니다. 평소에는 이 휴대전화가 안전하게 보관하는 키로 저절로 열립니다. 휴대전화가 그 키를 잃어버렸을 때(예: 초기화 후)와 나중에 다른 휴대전화에서 쓸 때 암호 문구가 필요합니다. 다음으로 복구 키를 받습니다. 암호 문구를 잊었을 때를 위한 예비 키입니다. 암호 문구를 정하세요. 짧은 문장은 기억하기 쉽고 추측하기 어렵습니다.</string>
+    <string name="vault_passphrase">암호 문구</string>
+    <string name="vault_passphrase_repeat">암호 문구 다시 입력</string>
+    <string name="vault_passphrase_short">%1$d자 이상</string>
+    <string name="vault_passphrase_mismatch">두 값이 일치하지 않습니다</string>
+    <string name="vault_create">암호화</string>
+    <string name="vault_working">잠시만요…</string>
+    <string name="vault_recovery_title">복구 키</string>
+    <string name="vault_recovery_text">암호 문구를 잊었을 때 대신 사용합니다. 이 키로 Kladde를 열고 새 암호 문구를 정할 수 있습니다. 비밀번호 관리자에 저장하거나 휴대전화와 떨어진 곳에 적어 두세요. 지금 한 번만 표시됩니다. 암호 문구와 복구 키가 모두 없으면 개발자를 포함해 누구도 데이터를 되찾을 수 없습니다.</string>
+    <string name="vault_recovery_written">안전한 곳에 보관했습니다</string>
+    <string name="vault_done">완료: Kladde 다시 시작</string>
+    <string name="vault_unlock_title">Kladde 잠금 해제</string>
+    <string name="vault_locked_text">이 휴대전화의 Kladde 키가 사라졌습니다(예: 휴대전화 초기화 후). 암호 문구나 복구 키를 입력하세요.</string>
+    <string name="vault_unlock">잠금 해제</string>
+    <string name="vault_device_unlock">지문 또는 화면 잠금</string>
+    <string name="vault_use_recovery">복구 키 사용</string>
+    <string name="vault_use_passphrase">암호 문구 사용</string>
+    <string name="vault_recovery_key">복구 키</string>
+    <string name="vault_wrong_passphrase">암호 문구가 틀렸습니다</string>
+    <string name="vault_mistyped_recovery">키에 오타가 있습니다. 각 그룹을 확인하세요</string>
+    <string name="vault_wrong_recovery">이 Kladde의 복구 키가 아닙니다</string>
+    <string name="vault_failed">Kladde를 열 수 없습니다</string>
+    <string name="vault_new_passphrase_title">새 암호 문구 정하기</string>
+    <string name="vault_save">저장</string>
+    <string name="vault_recovery_copy">복사</string>
+    <string name="vault_recovery_copied">복사됨</string>
+    <string name="vault_recovery_copied_hint">지금 비밀번호 관리자에 붙여 넣으세요. “완료”를 누르면 Kladde가 클립보드를 비웁니다.</string>
+    <string name="vault_new_recovery_title">새 복구 키</string>
+    <string name="vault_new_recovery_text">복구 키는 암호 문구를 잊었을 때 대신 사용합니다. Kladde가 새 키를 만들어 한 번만 보여 주며, 이전 키는 더 이상 작동하지 않습니다. 데이터와 암호 문구는 그대로입니다. 먼저 암호 문구를 입력하세요.</string>
+    <string name="vault_new_recovery_create">새 키 만들기</string>
+    <string name="vault_cancel">취소</string>
+    <string name="menu">메뉴</string>
+    <string name="vault_finished">완료</string>
+    <string name="tab_day">하루</string>
+    <string name="shortcut_day">하루 기록</string>
+    <string name="health_policy_link">전체 개인정보처리방침: steppicrew.github.io/android-kladde</string>
+    <string name="health_close">닫기</string>
+</resources>
