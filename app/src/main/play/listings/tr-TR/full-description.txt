@@ -35,7 +35,7 @@ KAYITLAR
 
 ÖZEL
 • Kladde'nin internet izni yok: verilerini hiçbir yere gönderemez
-• Her şeyi tek bir JSON dosyası olarak dışa aktar, istersen parolayla korunmuş
+• Her şeyi tek bir JSON dosyası olarak dışa aktar, istersen parolayla korunmuş, ve yeniden içe aktar
 • Veritabanı şifrelidir ve yalnızca telefonunun güvenli donanımındaki bir anahtarla, parola cümlenle veya kurtarma anahtarınla açılır
 • Reklam yok, analiz yok, çökme raporu yok, hesap yok, bulut yedeği yok
 • Gizlilik politikası: https://steppicrew.github.io/android-kladde/

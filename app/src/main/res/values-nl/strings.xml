@@ -42,7 +42,7 @@
     <string name="health_close">Sluiten</string>
     <string name="export_menu">Gegevens exporteren</string>
     <string name="export_title">Gegevens exporteren</string>
-    <string name="export_text">Alles uit Kladde als één JSON-bestand: items, dagboek, dagwaarden, routines en hun geschiedenis. Elke teksteditor kan het lezen; Kladde kan het nog niet terug inlezen.</string>
+    <string name="export_text">Alles uit Kladde als één JSON-bestand: items, dagboek, dagwaarden, routines en hun geschiedenis. Elke teksteditor kan het lezen, en Kladde kan het weer importeren, op deze telefoon of een nieuwe.</string>
     <string name="export_encrypt">Beveiligen met een wachtwoord</string>
     <string name="export_encrypt_hint">Zonder dit wachtwoord kan niemand het bestand openen, ook de ontwikkelaar niet. Kladde bewaart het niet. Op een computer opent scripts/decrypt-export.py van github.com/steppicrew/android-kladde het bestand.</string>
     <string name="export_plain_warning">Het bestand wordt niet versleuteld: wie het krijgt, kan alles erin lezen, ook gezondheidsgegevens. Sla het alleen op waar je het vertrouwt.</string>
@@ -53,4 +53,19 @@
     <string name="export_password_repeat">Wachtwoord herhalen</string>
     <string name="secret_show">Wachtwoord tonen</string>
     <string name="secret_hide">Wachtwoord verbergen</string>
+    <string name="import_menu">Gegevens importeren</string>
+    <string name="import_title">Gegevens importeren</string>
+    <string name="import_text">Leest een exportbestand weer in. Alleen wat ontbreekt wordt toegevoegd: niets in Kladde wordt gewijzigd of verwijderd, en hetzelfde bestand nog eens importeren voegt niets toe. Op een nieuwe telefoon komt zo alles terug.</string>
+    <string name="import_pick">Bestand kiezen …</string>
+    <string name="import_password_text">Dit bestand is beveiligd met een wachtwoord.</string>
+    <string name="import_open">Openen</string>
+    <string name="import_found">Geëxporteerd op %1$s · Items: %2$d · Dagboekdagen: %3$d · Routines: %4$d</string>
+    <string name="import_do">Importeren</string>
+    <string name="import_done">Geïmporteerd. Toegevoegd: %1$d · al aanwezig: %2$d</string>
+    <string name="import_wrong_password">Verkeerd wachtwoord, of het bestand is gewijzigd.</string>
+    <string name="import_not_export">Dit is geen Kladde-export.</string>
+    <string name="import_too_new">Dit bestand komt van een nieuwere versie van Kladde. Werk eerst de app bij.</string>
+    <string name="import_damaged">Het bestand is beschadigd.</string>
+    <string name="import_failed">Het bestand kon niet worden gelezen.</string>
+    <string name="import_out_of_memory">Niet genoeg geheugen om het bestand te openen.</string>
 </resources>

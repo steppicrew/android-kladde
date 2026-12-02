@@ -297,4 +297,45 @@ internal interface ExportDao {
 
     @Query("SELECT * FROM routine_pauses ORDER BY from_date, id")
     fun pauses(): List<RoutinePauseEntity>
+
+    // Import: rows already there (same key) stay as they are; -1 marks one that was kept.
+
+    @Query("SELECT * FROM trackers WHERE role IS NOT NULL")
+    fun roleTrackers(): List<TrackerEntity>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    fun addTrackers(rows: List<TrackerEntity>): List<Long>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    fun addDataPoints(rows: List<DataPointEntity>): List<Long>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    fun addDiaryDays(rows: List<DiaryDayEntity>): List<Long>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    fun addLabels(rows: List<SubTypeLabelEntity>): List<Long>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    fun addRoutines(rows: List<RoutineEntity>): List<Long>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    fun addScheduleChanges(rows: List<ScheduleVersionEntity>): List<Long>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    fun addGroups(rows: List<RoutineGroupEntity>): List<Long>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    fun addCompletions(rows: List<RoutineCompletionEntity>): List<Long>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    fun addBlockRules(rows: List<BlockRuleEntity>): List<Long>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    fun addOverrides(rows: List<OccurrenceOverrideEntity>): List<Long>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    fun addExtras(rows: List<RoutineExtraEntity>): List<Long>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    fun addPauses(rows: List<RoutinePauseEntity>): List<Long>
 }

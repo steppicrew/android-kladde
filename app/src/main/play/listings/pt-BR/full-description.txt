@@ -35,7 +35,7 @@ REGISTROS
 
 PRIVADO
 • O Kladde não tem permissão de internet: não consegue enviar seus dados a lugar nenhum
-• Exporte tudo como um arquivo JSON, protegido com senha se quiser
+• Exporte tudo como um arquivo JSON, protegido com senha se quiser, e importe de novo
 • O banco de dados é criptografado e só abre com uma chave do hardware seguro do celular, sua frase-senha ou sua chave de recuperação
 • Sem anúncios, sem análises, sem relatórios de falhas, sem conta, sem backup na nuvem
 • Política de privacidade: https://steppicrew.github.io/android-kladde/

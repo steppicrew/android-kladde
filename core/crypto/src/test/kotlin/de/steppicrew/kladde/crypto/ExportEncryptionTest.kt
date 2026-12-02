@@ -7,7 +7,9 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ExportEncryptionTest {
@@ -98,5 +100,12 @@ class ExportEncryptionTest {
                 "\"salt\":\"AAECAwQFBgcICQoLDA0ODw\",\"ops\":1,\"mem\":8192," +
                 "\"nonce\":\"EBESExQVFhcYGRobHB0eHyAhIiMkJSYn\"," +
                 "\"cipher\":\"LfZesZy_xHQYV2SUzc9IYhXQqc_KT5bFLsinM6Uh922QUQcGKni2RzL9nPXZy1gpvJI2gKfF\"}"
+    }
+
+    @Test
+    fun `a sealed file is told apart from a plain export`() {
+        assertTrue(ExportEncryption.isSealed(SEALED))
+        assertFalse(ExportEncryption.isSealed("""{"format":"kladde-export","version":1}"""))
+        assertFalse(ExportEncryption.isSealed("not json"))
     }
 }

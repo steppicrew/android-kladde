@@ -42,7 +42,7 @@
     <string name="health_close">閉じる</string>
     <string name="export_menu">データをエクスポート</string>
     <string name="export_title">データをエクスポート</string>
-    <string name="export_text">Kladde のすべてを 1 つの JSON ファイルに: 記録、日記、1日の値、ルーティンとその履歴。どのテキストエディターでも読めます。Kladde はまだ読み込み直せません。</string>
+    <string name="export_text">Kladde のすべてを 1 つの JSON ファイルに: 記録、日記、1日の値、ルーティンとその履歴。どのテキストエディターでも読め、Kladde でこのスマートフォンにも新しいスマートフォンにも再びインポートできます。</string>
     <string name="export_encrypt">パスワードで保護</string>
     <string name="export_encrypt_hint">このパスワードがなければ、開発者を含め誰もファイルを開けません。Kladde はパスワードを保存しません。パソコンでは github.com/steppicrew/android-kladde の scripts/decrypt-export.py でファイルを開けます。</string>
     <string name="export_plain_warning">ファイルは暗号化されません。入手した人は健康データを含むすべてを読めます。信頼できる場所にだけ保存してください。</string>
@@ -53,4 +53,19 @@
     <string name="export_password_repeat">パスワード（確認）</string>
     <string name="secret_show">パスワードを表示</string>
     <string name="secret_hide">パスワードを隠す</string>
+    <string name="import_menu">データをインポート</string>
+    <string name="import_title">データをインポート</string>
+    <string name="import_text">エクスポートしたファイルを読み込みます。足りないものだけが追加され、Kladde の中のものは変更も削除もされません。同じファイルをもう一度インポートしても何も追加されません。新しいスマートフォンでは、これですべてが戻ります。</string>
+    <string name="import_pick">ファイルを選択 …</string>
+    <string name="import_password_text">このファイルはパスワードで保護されています。</string>
+    <string name="import_open">開く</string>
+    <string name="import_found">エクスポート日時 %1$s · 記録: %2$d · 日記の日: %3$d · ルーティン: %4$d</string>
+    <string name="import_do">インポート</string>
+    <string name="import_done">インポートしました。追加: %1$d · 既存: %2$d</string>
+    <string name="import_wrong_password">パスワードが違うか、ファイルが変更されています。</string>
+    <string name="import_not_export">これは Kladde のエクスポートではありません。</string>
+    <string name="import_too_new">このファイルは新しいバージョンの Kladde で作られました。先にアプリを更新してください。</string>
+    <string name="import_damaged">ファイルが壊れています。</string>
+    <string name="import_failed">ファイルを読み込めませんでした。</string>
+    <string name="import_out_of_memory">ファイルを開くためのメモリが足りません。</string>
 </resources>

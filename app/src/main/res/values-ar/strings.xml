@@ -42,7 +42,7 @@
     <string name="health_close">إغلاق</string>
     <string name="export_menu">تصدير البيانات</string>
     <string name="export_title">تصدير البيانات</string>
-    <string name="export_text">كل ما في Kladde في ملف JSON واحد: الإدخالات واليوميات وقيم اليوم والروتين وسجله. يمكن لأي محرر نصوص قراءته؛ لا يستطيع Kladde استيراده مرة أخرى بعد.</string>
+    <string name="export_text">كل ما في Kladde في ملف JSON واحد: الإدخالات واليوميات وقيم اليوم والروتين وسجله. يمكن لأي محرر نصوص قراءته، ويمكن لـ Kladde استيراده مرة أخرى على هذا الهاتف أو على هاتف جديد.</string>
     <string name="export_encrypt">الحماية بكلمة مرور</string>
     <string name="export_encrypt_hint">بدون كلمة المرور هذه لا يستطيع أحد فتح الملف، ولا حتى المطوّر. لا يحفظها Kladde. على الحاسوب يفتح الملفَّ scripts/decrypt-export.py من github.com/steppicrew/android-kladde.</string>
     <string name="export_plain_warning">لن يُشفَّر الملف: من يحصل عليه يستطيع قراءة كل ما فيه، بما في ذلك البيانات الصحية. احفظه فقط حيث تثق.</string>
@@ -53,4 +53,19 @@
     <string name="export_password_repeat">أعد كتابة كلمة المرور</string>
     <string name="secret_show">إظهار كلمة المرور</string>
     <string name="secret_hide">إخفاء كلمة المرور</string>
+    <string name="import_menu">استيراد البيانات</string>
+    <string name="import_title">استيراد البيانات</string>
+    <string name="import_text">يقرأ ملف تصدير من جديد. لا يُضاف إلا ما ينقص: لا يُغيَّر ولا يُحذف شيء في Kladde، واستيراد الملف نفسه مرة أخرى لا يضيف شيئًا. على هاتف جديد يعود كل شيء بهذه الطريقة.</string>
+    <string name="import_pick">اختيار ملف …</string>
+    <string name="import_password_text">هذا الملف محمي بكلمة مرور.</string>
+    <string name="import_open">فتح</string>
+    <string name="import_found">تم التصدير في %1$s · الإدخالات: %2$d · أيام اليوميات: %3$d · الروتين: %4$d</string>
+    <string name="import_do">استيراد</string>
+    <string name="import_done">تم الاستيراد. أُضيف: %1$d · موجود مسبقًا: %2$d</string>
+    <string name="import_wrong_password">كلمة المرور خاطئة، أو تم تغيير الملف.</string>
+    <string name="import_not_export">هذا ليس ملف تصدير من Kladde.</string>
+    <string name="import_too_new">هذا الملف من إصدار أحدث من Kladde. حدّث التطبيق أولًا.</string>
+    <string name="import_damaged">الملف تالف.</string>
+    <string name="import_failed">تعذّرت قراءة الملف.</string>
+    <string name="import_out_of_memory">لا توجد ذاكرة كافية لفتح الملف.</string>
 </resources>

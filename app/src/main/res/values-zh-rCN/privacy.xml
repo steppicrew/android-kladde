@@ -16,8 +16,8 @@
     <string name="privacy_calendar_body">如果你为某个例行事项开启“在日历中显示”，Kladde 会请求日历访问权限，并把该例行事项的日期和时间，以其名称或你选择的标题，写入设备上 Kladde 自己的日历，范围从一周前到八周后。日历应用会显示它，你允许读取日历的应用也能读取它：在那里它没有加密。Kladde 不会把这个日历同步到任何账户，也不会读取其他日历。在所有例行事项上关闭该开关会删除 Kladde 的日历。</string>
     <string name="privacy_health_title">Health Connect</string>
     <string name="privacy_health_body">只有在你开启后，Kladde 才会从 Health Connect 读取你的睡眠数据。Health Connect 是设备上 Android 的健康数据存储区，你的手表应用等会写入其中。Kladde 只请求读取睡眠的权限，从不写入 Health Connect，并且只在你在 Kladde 中打开某一天时读取：那一天结束的那一夜，以及之前 30 天的夜晚，用它们的时长得出你平常的睡眠时长；之前那些夜晚的数据不会保留。它会保存你睡了多久、根据时长与平常睡眠的对比、深睡、快速眼动睡眠和清醒时间算出的睡眠质量评分，以及记录这一夜的应用，并像你所有的记录一样加密保存。这些数据仅用于在 Kladde 中展示给你，例如显示在你的日记旁边；绝不会被发送到任何地方、共享或用于广告。你可以随时在 Health Connect 中撤销权限；在此之前 Kladde 已导入的数据会保留在 Kladde 中，直到你删除。</string>
-    <string name="privacy_export_title">导出</string>
-    <string name="privacy_export_body">只有在你要求时，Kladde 才会把它保存的一切写入一个文件，存到你选择的位置，例如手机的“下载”文件夹或某个云存储应用；Kladde 本身不会把它发送到任何地方。默认情况下，文件由你设定的密码保护：它是加密的，没有密码任何人都无法打开，开发者也不行；Kladde 不保存密码。如果你关闭密码，文件就是明文，拿到它的人可以读取其中的一切，包括健康数据。之后文件会怎样，取决于你以及你保存它的位置。</string>
+    <string name="privacy_export_title">导出与导入</string>
+    <string name="privacy_export_body">只有在你要求时，Kladde 才会把它保存的一切写入一个文件，存到你选择的位置，例如手机的“下载”文件夹或某个云存储应用；Kladde 本身不会把它发送到任何地方。默认情况下，文件由你设定的密码保护：它是加密的，没有密码任何人都无法打开，开发者也不行；Kladde 不保存密码。如果你关闭密码，文件就是明文，拿到它的人可以读取其中的一切，包括健康数据。之后文件会怎样，取决于你以及你保存它的位置。 导入时，Kladde 只读取你选择的文件：添加缺少的内容，不更改或删除其他任何内容。</string>
     <string name="privacy_sharing_title">不共享</string>
     <string name="privacy_sharing_body">你的数据从不与任何人共享，包括开发者。本应用不包含任何会接收这些数据的第三方代码。</string>
     <string name="privacy_control_title">一切由你掌控</string>

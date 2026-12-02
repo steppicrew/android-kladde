@@ -42,7 +42,7 @@
     <string name="health_close">Tutup</string>
     <string name="export_menu">Ekspor data</string>
     <string name="export_title">Ekspor data</string>
-    <string name="export_text">Semua isi Kladde dalam satu file JSON: catatan, buku harian, nilai harian, rutinitas, dan riwayatnya. Editor teks apa pun bisa membacanya; Kladde belum bisa mengimpornya kembali.</string>
+    <string name="export_text">Semua isi Kladde dalam satu file JSON: catatan, buku harian, nilai harian, rutinitas, dan riwayatnya. Editor teks apa pun bisa membacanya, dan Kladde bisa mengimpornya kembali, di ponsel ini atau ponsel baru.</string>
     <string name="export_encrypt">Lindungi dengan kata sandi</string>
     <string name="export_encrypt_hint">Tanpa kata sandi ini tidak ada yang bisa membuka file, termasuk pengembang. Kladde tidak menyimpannya. Di komputer, scripts/decrypt-export.py dari github.com/steppicrew/android-kladde membuka file ini.</string>
     <string name="export_plain_warning">File tidak akan dienkripsi: siapa pun yang mendapatkannya bisa membaca semua isinya, termasuk data kesehatan. Simpan hanya di tempat yang Anda percayai.</string>
@@ -53,4 +53,19 @@
     <string name="export_password_repeat">Ulangi kata sandi</string>
     <string name="secret_show">Tampilkan kata sandi</string>
     <string name="secret_hide">Sembunyikan kata sandi</string>
+    <string name="import_menu">Impor data</string>
+    <string name="import_title">Impor data</string>
+    <string name="import_text">Membaca kembali file ekspor. Hanya yang belum ada yang ditambahkan: tidak ada yang diubah atau dihapus di Kladde, dan mengimpor file yang sama lagi tidak menambahkan apa pun. Di ponsel baru, dengan ini semuanya kembali.</string>
+    <string name="import_pick">Pilih file …</string>
+    <string name="import_password_text">File ini dilindungi kata sandi.</string>
+    <string name="import_open">Buka</string>
+    <string name="import_found">Diekspor pada %1$s · Catatan: %2$d · Hari buku harian: %3$d · Rutinitas: %4$d</string>
+    <string name="import_do">Impor</string>
+    <string name="import_done">Diimpor. Ditambahkan: %1$d · sudah ada: %2$d</string>
+    <string name="import_wrong_password">Kata sandi salah, atau file telah diubah.</string>
+    <string name="import_not_export">Ini bukan ekspor Kladde.</string>
+    <string name="import_too_new">File ini berasal dari versi Kladde yang lebih baru. Perbarui aplikasi terlebih dahulu.</string>
+    <string name="import_damaged">File rusak.</string>
+    <string name="import_failed">File tidak bisa dibaca.</string>
+    <string name="import_out_of_memory">Memori tidak cukup untuk membuka file.</string>
 </resources>

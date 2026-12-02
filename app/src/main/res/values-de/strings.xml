@@ -42,7 +42,7 @@
     <string name="health_close">Schließen</string>
     <string name="export_menu">Daten exportieren</string>
     <string name="export_title">Daten exportieren</string>
-    <string name="export_text">Alles aus Kladde als eine JSON-Datei: Einträge, Tagebuch, Tageswerte, Routinen und ihr Verlauf. Jeder Texteditor kann sie lesen; Kladde kann sie noch nicht wieder einlesen.</string>
+    <string name="export_text">Alles aus Kladde als eine JSON-Datei: Einträge, Tagebuch, Tageswerte, Routinen und ihr Verlauf. Jeder Texteditor kann sie lesen, und Kladde kann sie wieder importieren, auf diesem oder einem neuen Handy.</string>
     <string name="export_encrypt">Mit Passwort schützen</string>
     <string name="export_encrypt_hint">Ohne dieses Passwort kann niemand die Datei öffnen, auch nicht der Entwickler. Kladde speichert es nicht. Am Computer öffnet scripts/decrypt-export.py aus github.com/steppicrew/android-kladde die Datei.</string>
     <string name="export_plain_warning">Die Datei wird nicht verschlüsselt: Wer sie bekommt, kann alles darin lesen, auch Gesundheitsdaten. Speichere sie nur dort, wo du ihr vertraust.</string>
@@ -53,4 +53,19 @@
     <string name="export_password_repeat">Passwort wiederholen</string>
     <string name="secret_show">Passwort anzeigen</string>
     <string name="secret_hide">Passwort verbergen</string>
+    <string name="import_menu">Daten importieren</string>
+    <string name="import_title">Daten importieren</string>
+    <string name="import_text">Liest eine Exportdatei wieder ein. Nur was fehlt, wird ergänzt: Nichts in Kladde wird geändert oder gelöscht, und dieselbe Datei noch einmal einzulesen ergänzt nichts. Auf einem neuen Handy kommt so alles zurück.</string>
+    <string name="import_pick">Datei auswählen …</string>
+    <string name="import_password_text">Diese Datei ist mit einem Passwort geschützt.</string>
+    <string name="import_open">Öffnen</string>
+    <string name="import_found">Exportiert am %1$s · Einträge: %2$d · Tagebuchtage: %3$d · Routinen: %4$d</string>
+    <string name="import_do">Importieren</string>
+    <string name="import_done">Importiert. Ergänzt: %1$d · schon vorhanden: %2$d</string>
+    <string name="import_wrong_password">Falsches Passwort, oder die Datei wurde verändert.</string>
+    <string name="import_not_export">Das ist kein Kladde-Export.</string>
+    <string name="import_too_new">Diese Datei stammt aus einer neueren Kladde-Version. Aktualisiere zuerst die App.</string>
+    <string name="import_damaged">Die Datei ist beschädigt.</string>
+    <string name="import_failed">Die Datei konnte nicht gelesen werden.</string>
+    <string name="import_out_of_memory">Nicht genug Speicher, um die Datei zu öffnen.</string>
 </resources>

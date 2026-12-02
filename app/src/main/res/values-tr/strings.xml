@@ -42,7 +42,7 @@
     <string name="health_close">Kapat</string>
     <string name="export_menu">Verileri dışa aktar</string>
     <string name="export_title">Verileri dışa aktar</string>
-    <string name="export_text">Kladde\'deki her şey tek bir JSON dosyasında: girdiler, günlük, gün değerleri, rutinler ve geçmişleri. Her metin düzenleyici okuyabilir; Kladde onu henüz geri yükleyemez.</string>
+    <string name="export_text">Kladde\'deki her şey tek bir JSON dosyasında: girdiler, günlük, gün değerleri, rutinler ve geçmişleri. Her metin düzenleyici okuyabilir, Kladde de onu bu telefonda ya da yeni bir telefonda yeniden içe aktarabilir.</string>
     <string name="export_encrypt">Parolayla koru</string>
     <string name="export_encrypt_hint">Bu parola olmadan dosyayı kimse açamaz, geliştirici bile. Kladde parolayı saklamaz. Bilgisayarda github.com/steppicrew/android-kladde\'deki scripts/decrypt-export.py dosyayı açar.</string>
     <string name="export_plain_warning">Dosya şifrelenmeyecek: onu ele geçiren herkes içindeki her şeyi, sağlık verilerini de okuyabilir. Yalnızca güvendiğin bir yere kaydet.</string>
@@ -53,4 +53,19 @@
     <string name="export_password_repeat">Parolayı tekrarla</string>
     <string name="secret_show">Parolayı göster</string>
     <string name="secret_hide">Parolayı gizle</string>
+    <string name="import_menu">Verileri içe aktar</string>
+    <string name="import_title">Verileri içe aktar</string>
+    <string name="import_text">Dışa aktarılmış bir dosyayı yeniden okur. Yalnızca eksik olanlar eklenir: Kladde\'deki hiçbir şey değiştirilmez veya silinmez, aynı dosyayı yeniden içe aktarmak hiçbir şey eklemez. Yeni bir telefonda böylece her şey geri gelir.</string>
+    <string name="import_pick">Dosya seç …</string>
+    <string name="import_password_text">Bu dosya bir parolayla korunuyor.</string>
+    <string name="import_open">Aç</string>
+    <string name="import_found">Dışa aktarma: %1$s · Girdiler: %2$d · Günlük günleri: %3$d · Rutinler: %4$d</string>
+    <string name="import_do">İçe aktar</string>
+    <string name="import_done">İçe aktarıldı. Eklenen: %1$d · zaten var: %2$d</string>
+    <string name="import_wrong_password">Parola yanlış veya dosya değiştirilmiş.</string>
+    <string name="import_not_export">Bu bir Kladde dışa aktarımı değil.</string>
+    <string name="import_too_new">Bu dosya Kladde\'nin daha yeni bir sürümünden. Önce uygulamayı güncelle.</string>
+    <string name="import_damaged">Dosya bozuk.</string>
+    <string name="import_failed">Dosya okunamadı.</string>
+    <string name="import_out_of_memory">Dosyayı açmak için yeterli bellek yok.</string>
 </resources>

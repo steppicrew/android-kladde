@@ -35,7 +35,7 @@ ENTRÉES
 
 PRIVÉ
 • Kladde n'a pas d'autorisation internet : il ne peut envoyer vos données nulle part
-• Exportez tout dans un fichier JSON, protégé par mot de passe si vous le souhaitez
+• Exportez tout dans un fichier JSON, protégé par mot de passe si vous le souhaitez, et réimportez-le
 • Sa base de données est chiffrée et ne s'ouvre qu'avec une clé du matériel sécurisé de votre téléphone, votre phrase secrète ou votre clé de récupération
 • Pas de publicité, pas d'analyse, pas de rapports de plantage, pas de compte, pas de sauvegarde cloud
 • Politique de confidentialité : https://steppicrew.github.io/android-kladde/

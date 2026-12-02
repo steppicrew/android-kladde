@@ -48,6 +48,7 @@ import de.steppicrew.kladde.adx.showSystemBars
 import de.steppicrew.kladde.diary.DayScreen
 import de.steppicrew.kladde.diary.EntriesScreen
 import de.steppicrew.kladde.export.ExportScreen
+import de.steppicrew.kladde.export.ImportScreen
 import de.steppicrew.kladde.routines.Reminders
 import de.steppicrew.kladde.routines.RoutinesScreen
 import de.steppicrew.kladde.vault.AppVault
@@ -83,6 +84,7 @@ class MainActivity : ComponentActivity() {
             var gateOpen by remember { mutableStateOf(app.gate.passed) }
             var newRecoveryKey by rememberSaveable { mutableStateOf(false) }
             var exporting by rememberSaveable { mutableStateOf(false) }
+            var importing by rememberSaveable { mutableStateOf(false) }
             val pass = {
                 app.gate.pass()
                 gateOpen = true
@@ -107,7 +109,12 @@ class MainActivity : ComponentActivity() {
                         }
                         newRecoveryKey -> NewRecoveryKeyScreen(app.vault) { newRecoveryKey = false }
                         exporting -> ExportScreen(app.dataExport, app.sodium) { exporting = false }
-                        else -> MainScreen(app, onNewRecoveryKey = { newRecoveryKey = true }, onExport = { exporting = true })
+                        importing -> ImportScreen(app.dataImport, app.sodium) { importing = false }
+                        else ->
+                            MainScreen(app, onNewRecoveryKey = { newRecoveryKey = true }, onExport = { exporting = true }, onImport = {
+                                importing =
+                                    true
+                            })
                     }
                 }
             }
@@ -120,6 +127,7 @@ class MainActivity : ComponentActivity() {
         app: KladdeApp,
         onNewRecoveryKey: () -> Unit,
         onExport: () -> Unit,
+        onImport: () -> Unit,
     ) {
         val labels by app.subTypeLabelRepository.observeAll().collectAsStateWithLifecycle(emptyList())
         val open by app.subTypeLabelRepository.observeOpen().collectAsStateWithLifecycle(emptyList())
@@ -132,7 +140,7 @@ class MainActivity : ComponentActivity() {
         Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Tabs(tab, Modifier.weight(1f)) { tab = it }
-                MainMenu(onNewRecoveryKey, onExport)
+                MainMenu(onNewRecoveryKey, onExport, onImport)
             }
             when (tab) {
                 MainTab.ENTRIES -> {
@@ -217,11 +225,12 @@ private fun Tabs(
     }
 }
 
-/** The menu beside the tabs: export, and a new recovery key. */
+/** The menu beside the tabs: export, import, and a new recovery key. */
 @Composable
 private fun MainMenu(
     onNewRecoveryKey: () -> Unit,
     onExport: () -> Unit,
+    onImport: () -> Unit,
 ) {
     var open by remember { mutableStateOf(false) }
     Box {
@@ -234,6 +243,13 @@ private fun MainMenu(
                 onClick = {
                     open = false
                     onExport()
+                },
+            )
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.import_menu)) },
+                onClick = {
+                    open = false
+                    onImport()
                 },
             )
             DropdownMenuItem(

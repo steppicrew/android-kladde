@@ -7,6 +7,7 @@ import de.steppicrew.kladde.adx.KladdeAdxStore
 import de.steppicrew.kladde.adx.LabelNotifications
 import de.steppicrew.kladde.crypto.Sodium
 import de.steppicrew.kladde.data.DataExport
+import de.steppicrew.kladde.data.DataImport
 import de.steppicrew.kladde.data.DataPointRepository
 import de.steppicrew.kladde.data.DiaryRepository
 import de.steppicrew.kladde.data.KladdeDatabase
@@ -64,6 +65,7 @@ class KladdeApp :
     override val routineExtraRepository by lazy { RoutineExtraRepository(database) }
     val routineHistoryRepository by lazy { RoutineHistoryRepository(database) }
     val dataExport by lazy { DataExport(database) }
+    val dataImport by lazy { DataImport(database) }
     val diaryStores by lazy {
         DiaryStores(
             trackerRepository,

@@ -1,4 +1,4 @@
-# 0005 — Export file with an optional password
+# 0005 — Export file with an optional password, and import
 
 - Status: accepted
 - Date: 2026-12-02
@@ -22,15 +22,21 @@ the system: the user picks where it goes.
 - **Own crypto envelope, not a zip/7z/age file:** Argon2id + XChaCha20-Poly1305 from libsodium,
   the same constructions and cost as the vault (`docs/crypto.md`, "Export file"), so no new
   dependency and nothing hand-made. Not tied to the vault key, so the file opens anywhere with
-  only its password. `scripts/decrypt-export.py` (PyNaCl) opens it on a computer; an import into
-  Kladde will use `ExportEncryption.open`.
+  only its password. `scripts/decrypt-export.py` (PyNaCl) opens it on a computer.
   - Rejected: password-protected zip (ZipCrypto is broken; AES zip needs a new library and many
     tools can't open it), `age` (needs a Kotlin implementation as a dependency), OpenPGP
     (heavy library, many options to get wrong).
 - **Saved through the Storage Access Framework** (`CreateDocument`), written straight into the
   chosen file: no copy in the app's cache or shared storage, no share sheet (which would hand
   the plaintext to another app's cache).
-- **Privacy policy:** a new "Export" section; the listing's "your data can't leave your phone"
+- **Import (owner, 2026-12-02): a merge that only adds.** Rows the phone lacks are added, rows it
+  has stay; nothing is changed or deleted, so importing can never lose data and is safe to repeat.
+  Into an empty app that is a full restore. Role trackers (day rating, weather, sleep) are matched
+  by role, so a new phone's own day rating field gets the old values instead of a twin.
+  - Rejected: "replace everything" (one wrong tap deletes the phone's data) and "newest wins"
+    (most tables have no change time, and two phones' edits would silently overwrite each other;
+    that belongs to sync).
+- **Privacy policy:** a new "Export and import" section; the listing's "your data can't leave your phone"
   became "it can't send your data anywhere", since the user now can take it out.
 - Play *Data safety* stays **Nein**: a user-initiated export to a place the user picks is not
   collection.

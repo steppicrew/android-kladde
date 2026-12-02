@@ -42,7 +42,7 @@
     <string name="health_close">關閉</string>
     <string name="export_menu">匯出資料</string>
     <string name="export_title">匯出資料</string>
-    <string name="export_text">把 Kladde 中的一切匯出為一個 JSON 檔案：紀錄、日記、每日數值、例行事項及其歷程。任何文字編輯器都能開啟；Kladde 暫時還不能把它匯入回來。</string>
+    <string name="export_text">把 Kladde 中的一切匯出為一個 JSON 檔案：紀錄、日記、每日數值、例行事項及其歷程。任何文字編輯器都能開啟，Kladde 也能把它重新匯入到這支手機或新手機上。</string>
     <string name="export_encrypt">用密碼保護</string>
     <string name="export_encrypt_hint">沒有這個密碼，任何人都無法開啟檔案，開發者也不行。Kladde 不會保存密碼。在電腦上，可用 github.com/steppicrew/android-kladde 中的 scripts/decrypt-export.py 開啟檔案。</string>
     <string name="export_plain_warning">檔案將不加密：拿到它的人可以讀取其中的一切，包括健康資料。請只儲存在你信任的地方。</string>
@@ -53,4 +53,19 @@
     <string name="export_password_repeat">再次輸入密碼</string>
     <string name="secret_show">顯示密碼</string>
     <string name="secret_hide">隱藏密碼</string>
+    <string name="import_menu">匯入資料</string>
+    <string name="import_title">匯入資料</string>
+    <string name="import_text">重新讀入匯出檔案。只新增缺少的內容：Kladde 中的任何內容都不會被變更或刪除，再次匯入同一檔案也不會新增任何內容。在新手機上，這樣就能找回一切。</string>
+    <string name="import_pick">選擇檔案 …</string>
+    <string name="import_password_text">此檔案受密碼保護。</string>
+    <string name="import_open">開啟</string>
+    <string name="import_found">匯出於 %1$s · 紀錄：%2$d · 日記天數：%3$d · 例行事項：%4$d</string>
+    <string name="import_do">匯入</string>
+    <string name="import_done">已匯入。新增：%1$d · 已存在：%2$d</string>
+    <string name="import_wrong_password">密碼錯誤，或檔案已被修改。</string>
+    <string name="import_not_export">這不是 Kladde 的匯出檔案。</string>
+    <string name="import_too_new">此檔案來自較新版本的 Kladde。請先更新應用程式。</string>
+    <string name="import_damaged">檔案已損壞。</string>
+    <string name="import_failed">無法讀取檔案。</string>
+    <string name="import_out_of_memory">記憶體不足，無法開啟檔案。</string>
 </resources>

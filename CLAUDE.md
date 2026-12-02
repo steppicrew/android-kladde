@@ -476,8 +476,10 @@ as one JSON file (`DataExport` in `core/data`, schema in `docs/export.md`, forma
 password-protected by default (`ExportEncryption` in `core/crypto`, `docs/crypto.md` "Export file":
 Argon2id + XChaCha20-Poly1305, not tied to the vault; `scripts/decrypt-export.py` opens it on a
 computer), plain JSON after a warning when the password is turned off. Saved through SAF
-(`CreateDocument`), no cache copy. **A new table or column must go into the export**
-(`DataExportTest` checks the tables). Not yet: import, CSV, PDF.
+(`CreateDocument`), no cache copy. "Daten importieren" reads it back (`DataImport`): a merge that
+only adds (the phone's rows win, nothing is changed or deleted, the same file twice adds nothing),
+role trackers matched by role. **A new table or column must go into export and import**
+(`DataExportTest` checks the tables, `DataImportTest` the round trip). Not yet: CSV, PDF.
 
 - CSV per tracker (one row per data point, ISO-8601 timestamps, explicit unit columns).
 - Full JSON export of everything (documented schema, versioned) — this is the user's
@@ -509,7 +511,8 @@ Privacy policy (linked from Play): https://steppicrew.github.io/android-kladde/
   read from Health Connect only if the user turns it on (read only, while a day is open: that night
   and the 30 before for the usual length), ADX senders write-only and approved per app + cert, new entry
   types asked about in the app and by a notification without details on the lock screen, an export
-  only when asked, to a place the user picks, password-protected unless turned off. Adding
+  only when asked, to a place the user picks, password-protected unless turned off, and an import
+  reads only a file the user picks and only adds. Adding
   sync, a revoke screen or at-rest encryption means updating it.
 - Play Console declarations must match the shipped build — **remind the owner to update
   them in the same release as the behaviour change:**

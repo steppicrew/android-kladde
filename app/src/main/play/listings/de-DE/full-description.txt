@@ -35,7 +35,7 @@ EINTRÄGE
 
 PRIVAT
 • Kladde hat keine Internet-Berechtigung: Es kann deine Daten nirgendwohin senden
-• Alles als eine JSON-Datei exportieren, auf Wunsch mit Passwort geschützt
+• Alles als eine JSON-Datei exportieren, auf Wunsch mit Passwort geschützt, und wieder importieren
 • Die Datenbank ist verschlüsselt und lässt sich nur mit einem Schlüssel aus der sicheren Hardware deines Handys, deiner Passphrase oder deinem Wiederherstellungsschlüssel öffnen
 • Keine Werbung, keine Analyse, keine Absturzberichte, kein Konto, keine Cloud-Sicherung
 • Datenschutzerklärung: https://steppicrew.github.io/android-kladde/

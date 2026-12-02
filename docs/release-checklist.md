@@ -10,7 +10,7 @@ Agreed with the owner on 2026-12-01. The developer account is an older one, so G
       on the owner's phone for about a week.
 - [x] **Export:** a full JSON export of everything (`docs/export.md`, ADR 0005) through SAF,
       password-protected by default, a plaintext warning without; privacy policy and listing
-      updated (2026-12-02). Import comes later.
+      updated (2026-12-02). Import (a merge that only adds) the same day.
 - [x] **Name:** "Kladde", checked by the owner (Play Store, trademarks, domain) on 2026-12-02.
 - [ ] **Store listing:** new screenshots (Tag tab, routines, calendar, Health Connect) from the
       emulator with demo data; texts checked against the shipped build (`title.txt`,

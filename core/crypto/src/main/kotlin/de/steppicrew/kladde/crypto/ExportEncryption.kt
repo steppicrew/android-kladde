@@ -63,6 +63,10 @@ class ExportEncryption(
     }
 
     companion object {
+        /** Whether [text] looks like an encrypted export, so the password is asked for first. */
+        fun isSealed(text: String): Boolean =
+            runCatching { json.decodeFromString(ExportEnvelope.serializer(), text).format == FORMAT }.getOrDefault(false)
+
         const val FORMAT = "kladde-export-encrypted"
         const val VERSION = 1
         const val KDF = "argon2id13"

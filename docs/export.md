@@ -1,8 +1,8 @@
 # Export file (format 1)
 
 "Daten exportieren" in the menu beside the tabs writes everything in Kladde into one file, saved
-where the user picks (Storage Access Framework; Kladde itself sends it nowhere). Built 2026-12-02,
-ADR 0005. Kladde can't read it back in yet; import comes later.
+where the user picks (Storage Access Framework; Kladde itself sends it nowhere). "Daten
+importieren" reads it back (see "Import" below). Built 2026-12-02, ADR 0005.
 
 Two kinds of file:
 
@@ -47,6 +47,22 @@ Every field is always present; absent values are `null`. Times are ISO-8601 inst
 | `routineMoves` | moved or cancelled occurrence | `routineId`, `originalDate`, `newDate` (null = cancelled), `newTime` |
 | `routineExtraDays` | extra one-off day | `routineId`, `date` |
 | `routinePauses` | pause | `id`, `from`, `until` (null = open), `routineIds` (empty with no `groups` = all routines), `groups`, `note` |
+
+## Import (`DataImport` in `core/data`)
+
+A merge that only adds: a row whose key the database doesn't have yet is added, a row it has
+stays as it is (the phone wins). Nothing is changed or deleted, and the same file twice adds
+nothing the second time; into an empty app it is a full restore. Before anything is added the
+screen shows when the file was exported and what it holds. An encrypted file asks for its
+password first.
+
+- Keys: the IDs, `date` for diary days, and `(routineId, …)` for the routine tables. A day value
+  for a field and day the phone already has stays the phone's (one value per field and day).
+- Trackers with a `role` (day rating, weather, sleep) are matched by role: when the phone already
+  made its own, the file's values go into that one instead of a second field.
+- Not in the file, so not restored: which apps may send through ADX (they ask again), Health
+  Connect and calendar permissions, reminder sound and the routines view.
+- A newer `version` than the app knows is refused ("update the app first").
 
 Rules:
 

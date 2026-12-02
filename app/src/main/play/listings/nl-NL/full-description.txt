@@ -35,7 +35,7 @@ ITEMS
 
 PRIVÉ
 • Kladde heeft geen internettoestemming: het kan je gegevens nergens heen sturen
-• Exporteer alles als één JSON-bestand, desgewenst met een wachtwoord beveiligd
+• Exporteer alles als één JSON-bestand, desgewenst met een wachtwoord beveiligd, en importeer het weer
 • De database is versleuteld en opent alleen met een sleutel uit de beveiligde hardware van je telefoon, je wachtzin of je herstelsleutel
 • Geen advertenties, geen analyse, geen crashrapporten, geen account, geen cloudback-up
 • Privacybeleid: https://steppicrew.github.io/android-kladde/

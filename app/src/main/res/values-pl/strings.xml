@@ -42,7 +42,7 @@
     <string name="health_close">Zamknij</string>
     <string name="export_menu">Eksportuj dane</string>
     <string name="export_title">Eksportuj dane</string>
-    <string name="export_text">Wszystko z Kladde w jednym pliku JSON: wpisy, dziennik, wartości dnia, rutyny i ich historia. Każdy edytor tekstu go odczyta; Kladde nie potrafi go jeszcze wczytać z powrotem.</string>
+    <string name="export_text">Wszystko z Kladde w jednym pliku JSON: wpisy, dziennik, wartości dnia, rutyny i ich historia. Każdy edytor tekstu go odczyta, a Kladde może go ponownie zaimportować, na tym lub nowym telefonie.</string>
     <string name="export_encrypt">Chroń hasłem</string>
     <string name="export_encrypt_hint">Bez tego hasła nikt nie otworzy pliku, nawet twórca aplikacji. Kladde go nie przechowuje. Na komputerze plik otwiera scripts/decrypt-export.py z github.com/steppicrew/android-kladde.</string>
     <string name="export_plain_warning">Plik nie zostanie zaszyfrowany: każdy, kto go zdobędzie, przeczyta wszystko, także dane zdrowotne. Zapisz go tylko tam, gdzie mu ufasz.</string>
@@ -53,4 +53,19 @@
     <string name="export_password_repeat">Powtórz hasło</string>
     <string name="secret_show">Pokaż hasło</string>
     <string name="secret_hide">Ukryj hasło</string>
+    <string name="import_menu">Importuj dane</string>
+    <string name="import_title">Importuj dane</string>
+    <string name="import_text">Wczytuje z powrotem plik eksportu. Dodawane jest tylko to, czego brakuje: nic w Kladde nie zostaje zmienione ani usunięte, a ponowny import tego samego pliku niczego nie dodaje. Na nowym telefonie wszystko w ten sposób wraca.</string>
+    <string name="import_pick">Wybierz plik …</string>
+    <string name="import_password_text">Ten plik jest chroniony hasłem.</string>
+    <string name="import_open">Otwórz</string>
+    <string name="import_found">Wyeksportowano %1$s · Wpisy: %2$d · Dni dziennika: %3$d · Rutyny: %4$d</string>
+    <string name="import_do">Importuj</string>
+    <string name="import_done">Zaimportowano. Dodano: %1$d · już było: %2$d</string>
+    <string name="import_wrong_password">Nieprawidłowe hasło albo plik został zmieniony.</string>
+    <string name="import_not_export">To nie jest eksport Kladde.</string>
+    <string name="import_too_new">Ten plik pochodzi z nowszej wersji Kladde. Najpierw zaktualizuj aplikację.</string>
+    <string name="import_damaged">Plik jest uszkodzony.</string>
+    <string name="import_failed">Nie udało się odczytać pliku.</string>
+    <string name="import_out_of_memory">Za mało pamięci, aby otworzyć plik.</string>
 </resources>
