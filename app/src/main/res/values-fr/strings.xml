@@ -51,4 +51,6 @@
     <string name="export_failed">Le fichier n\'a pas pu être enregistré.</string>
     <string name="export_password">Mot de passe</string>
     <string name="export_password_repeat">Répéter le mot de passe</string>
+    <string name="secret_show">Afficher le mot de passe</string>
+    <string name="secret_hide">Masquer le mot de passe</string>
 </resources>

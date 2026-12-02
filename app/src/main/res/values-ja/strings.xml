@@ -51,4 +51,6 @@
     <string name="export_failed">ファイルを保存できませんでした。</string>
     <string name="export_password">パスワード</string>
     <string name="export_password_repeat">パスワード（確認）</string>
+    <string name="secret_show">パスワードを表示</string>
+    <string name="secret_hide">パスワードを隠す</string>
 </resources>

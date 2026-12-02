@@ -51,4 +51,6 @@
     <string name="export_failed">파일을 저장할 수 없습니다.</string>
     <string name="export_password">비밀번호</string>
     <string name="export_password_repeat">비밀번호 다시 입력</string>
+    <string name="secret_show">비밀번호 표시</string>
+    <string name="secret_hide">비밀번호 숨기기</string>
 </resources>

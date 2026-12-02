@@ -51,4 +51,6 @@
     <string name="export_failed">फ़ाइल सहेजी नहीं जा सकी।</string>
     <string name="export_password">पासवर्ड</string>
     <string name="export_password_repeat">पासवर्ड दोबारा</string>
+    <string name="secret_show">पासवर्ड दिखाएँ</string>
+    <string name="secret_hide">पासवर्ड छिपाएँ</string>
 </resources>

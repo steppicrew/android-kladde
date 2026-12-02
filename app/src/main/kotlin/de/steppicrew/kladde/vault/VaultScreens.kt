@@ -8,6 +8,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -19,10 +21,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import de.steppicrew.kladde.R
 import de.steppicrew.kladde.crypto.UnlockFailure
@@ -181,6 +185,10 @@ private fun NewPassphrase(
     }
 }
 
+/**
+ * A text field for a secret. A hidden one ([visible] false: passphrases, passwords) has an eye to
+ * show what was typed; a visible one is the recovery key, typed in capitals.
+ */
 @Composable
 internal fun SecretField(
     label: String,
@@ -189,6 +197,7 @@ internal fun SecretField(
     error: String?,
     onChange: (String) -> Unit,
 ) {
+    var shown by remember { mutableStateOf(false) }
     OutlinedTextField(
         value,
         onChange,
@@ -197,7 +206,20 @@ internal fun SecretField(
         singleLine = true,
         isError = error != null,
         supportingText = error?.let { { Text(it) } },
-        visualTransformation = if (visible) androidx.compose.ui.text.input.VisualTransformation.None else PasswordVisualTransformation(),
+        visualTransformation = if (visible || shown) VisualTransformation.None else PasswordVisualTransformation(),
+        trailingIcon =
+            if (visible) {
+                null
+            } else {
+                {
+                    IconButton(onClick = { shown = !shown }) {
+                        Icon(
+                            painterResource(if (shown) R.drawable.ic_kladde_hide else R.drawable.ic_kladde_show),
+                            stringResource(if (shown) R.string.secret_hide else R.string.secret_show),
+                        )
+                    }
+                }
+            },
         keyboardOptions =
             KeyboardOptions(
                 capitalization = if (visible) KeyboardCapitalization.Characters else KeyboardCapitalization.None,

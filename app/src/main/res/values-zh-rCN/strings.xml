@@ -51,4 +51,6 @@
     <string name="export_failed">无法保存文件。</string>
     <string name="export_password">密码</string>
     <string name="export_password_repeat">再次输入密码</string>
+    <string name="secret_show">显示密码</string>
+    <string name="secret_hide">隐藏密码</string>
 </resources>

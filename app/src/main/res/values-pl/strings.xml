@@ -51,4 +51,6 @@
     <string name="export_failed">Nie udało się zapisać pliku.</string>
     <string name="export_password">Hasło</string>
     <string name="export_password_repeat">Powtórz hasło</string>
+    <string name="secret_show">Pokaż hasło</string>
+    <string name="secret_hide">Ukryj hasło</string>
 </resources>

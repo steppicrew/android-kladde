@@ -51,4 +51,6 @@
     <string name="export_failed">Die Datei konnte nicht gespeichert werden.</string>
     <string name="export_password">Passwort</string>
     <string name="export_password_repeat">Passwort wiederholen</string>
+    <string name="secret_show">Passwort anzeigen</string>
+    <string name="secret_hide">Passwort verbergen</string>
 </resources>

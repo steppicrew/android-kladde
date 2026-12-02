@@ -51,4 +51,6 @@
     <string name="export_failed">Dosya kaydedilemedi.</string>
     <string name="export_password">Parola</string>
     <string name="export_password_repeat">Parolayı tekrarla</string>
+    <string name="secret_show">Parolayı göster</string>
+    <string name="secret_hide">Parolayı gizle</string>
 </resources>

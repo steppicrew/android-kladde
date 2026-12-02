@@ -51,4 +51,6 @@
     <string name="export_failed">File tidak bisa disimpan.</string>
     <string name="export_password">Kata sandi</string>
     <string name="export_password_repeat">Ulangi kata sandi</string>
+    <string name="secret_show">Tampilkan kata sandi</string>
+    <string name="secret_hide">Sembunyikan kata sandi</string>
 </resources>

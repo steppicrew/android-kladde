@@ -51,4 +51,6 @@
     <string name="export_failed">تعذّر حفظ الملف.</string>
     <string name="export_password">كلمة المرور</string>
     <string name="export_password_repeat">أعد كتابة كلمة المرور</string>
+    <string name="secret_show">إظهار كلمة المرور</string>
+    <string name="secret_hide">إخفاء كلمة المرور</string>
 </resources>
