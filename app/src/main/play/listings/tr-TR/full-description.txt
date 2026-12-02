@@ -1,0 +1,40 @@
+Kladde gündelik hayatın için özel bir defter: gününün nasıl geçtiği için bir gün sayfası, sana hatırlatan rutinler ve diğer uygulamalardan gelen kayıtlar. Her şey telefonunda, şifreli kalır.
+
+Kladde yeni. Grafikli kendi takipçilerin, ilişkiler, dışa aktarma ve cihazlar arasında şifreli eşitleme planlanıyor.
+
+GÜN SAYFASI
+• Puan olarak “Günün nasıl geçti?” ve kendi sözlerin
+• Kendi alanların: puanlar, birimli sayılar, evet/hayır veya metin – örn. “geç yemek”, “kahve: 3 fincan”
+• Puanlar rakam, hava durumu, yüz ya da ne kadar dinlendiğin olarak
+• Günün havası, elle: gökyüzü, en düşük ve en yüksek sıcaklık
+• Uyku: kendin gir ya da izin verirsen Health Connect'ten al – süre ve derin uykundan bir kalite puanı, geldiği uygulamayla
+• Son dört haftanın şeridi hangi günlerin tamamlandığını, başlandığını veya hâlâ boş olduğunu gösterir
+• Boş alanlarla bile “Günü tamamla”
+• Uygulama simgesinden doğrudan “Günü kaydet”
+
+RUTİNLER
+• Her gün, seçili hafta günlerinde, birkaç günde bir, aylık (“1. ve 3. pazartesi”, “ayın son günü”) veya yıllık (“1–12 Aralık”)
+• Saatli veya saatsiz – işaretle ya da randevu gibi kendiliğinden olsun
+• Koşullar: “spor, ama koro provası olan günlerde değil” – koro iptal olursa spor geri gelir
+• Tek tek günleri taşı veya iptal et ya da ek bir gün ekle
+• Tüm rutinler veya yalnızca bazıları için aralar ve tatiller, “İş” gibi gruplar için de
+• Geçmişi yeniden yazmadan bir tarihten itibaren planı değiştir
+• Saat dilimleri: “nerede olursam olayım 18:00” ya da seyahatte sabit “Berlin saatiyle 18:00”
+• Görünümler: liste, hafta veya ay ve tüm rutinlerin listesi
+• İstersen telefonunda Kladde'ye ait bir takvimde
+
+HATIRLATICILAR
+• Zamanında veya 5 ila 60 dakika önce, izin verirsen dakikası dakikasına
+• Bildirimde doğrudan “Yapıldı”, “Atla” ve “10 dk sonra”
+• Gün tamamlandığında gelmeyen günlük bir gün sayfası hatırlatıcısı
+• Kendi hatırlatıcı sesin
+
+KAYITLAR
+• İşaretlediğin veya not ettiğin her şey, saatiyle
+• Diğer uygulamalardan değerler, örn. “Steppi's Beer Counter”dan içecekler – yalnızca tek tek izin verdiğin ve yalnızca yazabilen, asla okuyamayan uygulamalardan
+
+ÖZEL
+• Kladde'nin internet izni yok: verilerin telefonundan çıkamaz
+• Veritabanı şifrelidir ve yalnızca telefonunun güvenli donanımındaki bir anahtarla, parola cümlenle veya kurtarma anahtarınla açılır
+• Reklam yok, analiz yok, çökme raporu yok, hesap yok, bulut yedeği yok
+• Gizlilik politikası: https://steppicrew.github.io/android-kladde/

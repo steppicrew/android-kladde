@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adx_connect_title">%1$s, Kladde\'ye kayıt yapmak istiyor</string>
+    <string name="adx_connect_explainer">Yalnızca kendi girişlerini ekleyebilir, değiştirebilir ve silebilir. Kladde\'de hiçbir şey okuyamaz. Bunu istediğin zaman geri alabilirsin.</string>
+    <string name="adx_connect_stream">%1$s (%2$s)</string>
+    <string name="adx_connect_new_tracker">Yeni takipçi “%1$s”</string>
+    <string name="adx_connect_existing_tracker">“%1$s” içine ekle</string>
+    <string name="adx_connect_new_tracker_name">Yeni takipçinin adı</string>
+    <string name="adx_connect_name_empty">Bir ad gir</string>
+    <string name="adx_connect_name_taken">Başka bir takipçi bu adı zaten kullanıyor</string>
+    <string name="adx_connect_tracker_of_app">%1$s (%2$s\'den)</string>
+    <string name="adx_connect_decline">İzin verme</string>
+    <string name="adx_connect_unsupported">Kladde bu tür verileri henüz saklayamıyor.</string>
+    <string name="adx_connect_allow">İzin ver</string>
+    <string name="adx_connect_cancel">İptal</string>
+    <string name="adx_connect_locked">Önce Kladde\'nin kilidini aç, sonra tekrar dene.</string>
+    <string name="adx_connect_more_title">%1$s, Kladde\'ye daha fazla kayıt yapmak istiyor</string>
+    <string name="adx_connect_again_title">%1$s yeniden bağlanıyor</string>
+    <string name="adx_connect_settled">Zaten ayarlandı</string>
+    <string name="adx_connect_settled_into">%1$s → %2$s</string>
+    <string name="adx_connect_settled_declined">%1$s: izin verilmedi</string>
+    <string name="adx_connect_change">Değiştir</string>
+    <string name="adx_connect_stream_subs">İçerir: %1$s</string>
+    <string name="adx_connect_close">Kapat</string>
+    <string name="adx_connect_labels_note">Kladde\'nin henüz tanımadığı bir giriş türü gönderirse, Kladde sana bunun ne olduğunu sorar; bildirimlere izin verirsen bir bildirimle.</string>
+    <string name="adx_labels_title">Yeni giriş türleri</string>
+    <string name="adx_labels_explainer">Başka bir uygulama bunları ilk kez gönderdi. Onlara bir ad ver ve ne olduklarını söyle ya da yok say; her durumda sayılırlar.</string>
+    <string name="adx_labels_sent_as">“%1$s” olarak gönderildi</string>
+    <string name="adx_labels_from">%1$s · %2$s\'den</string>
+    <string name="adx_labels_name">Ad</string>
+    <string name="adx_labels_name_taken">%1$s\'in başka bir giriş türü bu adı zaten kullanıyor</string>
+    <string name="adx_labels_kind_alcoholic">Alkollü</string>
+    <string name="adx_labels_kind_non_alcoholic">Alkolsüz</string>
+    <string name="adx_labels_kind_values">Değerlerle</string>
+    <string name="adx_labels_kind_count_only">Yalnızca say</string>
+    <string name="adx_labels_values_hint">Kendi değerleri olmadan gelen girişler için kullanılır.</string>
+    <string name="adx_labels_not_a_number">Bir sayı gir</string>
+    <string name="adx_labels_save">Kaydet</string>
+    <string name="adx_labels_ignore">Yok say</string>
+    <string name="adx_labels_done">Kontrol edilecek bir şey kalmadı.</string>
+    <string name="adx_labels_close">Kapat</string>
+    <string name="adx_labels_locked">Önce Kladde\'nin kilidini aç.</string>
+    <plurals name="adx_labels_badge">
+        <item quantity="one">Kontrol edilecek %d yeni giriş türü</item>
+        <item quantity="other">Kontrol edilecek %d yeni giriş türü</item>
+    </plurals>
+    <string name="adx_attr_volume_ml">Hacim (ml)</string>
+    <string name="adx_attr_abv_pct" formatted="false">Alkol (% hacim)</string>
+    <string name="adx_attr_alcohol_g">Saf alkol (g)</string>
+    <string name="adx_attr_kcal">Enerji (kcal)</string>
+    <string name="adx_attr_caffeine_mg">Kafein (mg)</string>
+    <string name="adx_attr_protein_g">Protein (g)</string>
+    <string name="adx_attr_carbs_g">Karbonhidrat (g)</string>
+    <string name="adx_attr_fat_g">Yağ (g)</string>
+    <string name="adx_attr_fibre_g">Lif (g)</string>
+    <string name="adx_label_channel">Yeni giriş türleri</string>
+    <string name="adx_label_channel_description">Başka bir uygulama Kladde\'nin henüz tanımadığı bir giriş türü gönderdiğinde</string>
+    <string name="adx_label_notification_title">%1$s\'den yeni giriş türü</string>
+    <string name="adx_label_notification_text">%2$s içinde “%1$s”: bu nedir?</string>
+    <string name="adx_label_notification_public">Kontrol edilecek yeni giriş türü</string>
+    <string name="adx_label_specify">Belirt</string>
+    <plurals name="adx_label_summary">
+        <item quantity="one">%d yeni giriş türü</item>
+        <item quantity="other">%d yeni giriş türü</item>
+    </plurals>
+</resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_state">Пока ничего не записано.</string>
+    <string name="source_app">через %1$s</string>
+    <string name="tab_entries">Записи</string>
+    <string name="tab_routines">Рутины</string>
+    <string name="done_entry">Сделано: %1$s</string>
+    <string name="vault_setup_title">Зашифруйте свои данные</string>
+    <string name="vault_setup_text">Теперь Kladde хранит всё на этом телефоне в зашифрованном виде. В обычные дни приложение открывается само, с ключом, который этот телефон надёжно хранит. Парольная фраза нужна, если телефон потеряет этот ключ (например, после сброса), а позже — на другом телефоне. Затем вы получите ключ восстановления: запасной на случай, если забудете парольную фразу. Придумайте парольную фразу: короткое предложение легко запомнить и трудно угадать.</string>
+    <string name="vault_passphrase">Парольная фраза</string>
+    <string name="vault_passphrase_repeat">Парольная фраза ещё раз</string>
+    <string name="vault_passphrase_short">Не менее %1$d символов</string>
+    <string name="vault_passphrase_mismatch">Они не совпадают</string>
+    <string name="vault_create">Зашифровать</string>
+    <string name="vault_working">Минутку…</string>
+    <string name="vault_recovery_title">Ваш ключ восстановления</string>
+    <string name="vault_recovery_text">Он заменяет парольную фразу, если вы её забудете: с ним вы откроете Kladde и зададите новую. Сохраните его в менеджере паролей или запишите отдельно от телефона. Он показывается только сейчас. Без парольной фразы и ключа восстановления никто не сможет вернуть ваши данные, даже разработчик.</string>
+    <string name="vault_recovery_written">Я сохранил его в надёжном месте</string>
+    <string name="vault_done">Готово: перезапустите Kladde</string>
+    <string name="vault_unlock_title">Разблокировать Kladde</string>
+    <string name="vault_locked_text">Ключ Kladde на этом телефоне пропал, например после сброса телефона. Введите парольную фразу или ключ восстановления.</string>
+    <string name="vault_unlock">Разблокировать</string>
+    <string name="vault_device_unlock">Отпечаток пальца или блокировка экрана</string>
+    <string name="vault_use_recovery">Использовать ключ восстановления</string>
+    <string name="vault_use_passphrase">Использовать парольную фразу</string>
+    <string name="vault_recovery_key">Ключ восстановления</string>
+    <string name="vault_wrong_passphrase">Неверная парольная фраза</string>
+    <string name="vault_mistyped_recovery">В ключе опечатка: проверьте каждую группу</string>
+    <string name="vault_wrong_recovery">Это не ключ восстановления этого Kladde</string>
+    <string name="vault_failed">Не удалось открыть Kladde</string>
+    <string name="vault_new_passphrase_title">Задайте новую парольную фразу</string>
+    <string name="vault_save">Сохранить</string>
+    <string name="vault_recovery_copy">Копировать</string>
+    <string name="vault_recovery_copied">Скопировано</string>
+    <string name="vault_recovery_copied_hint">Вставьте его сейчас в менеджер паролей. Kladde очистит буфер обмена, когда вы нажмёте «Готово».</string>
+    <string name="vault_new_recovery_title">Новый ключ восстановления</string>
+    <string name="vault_new_recovery_text">Ключ восстановления заменяет парольную фразу, если вы её забудете. Kladde создаёт новый и показывает его один раз; старый перестаёт работать. Ваши данные и парольная фраза не меняются. Сначала введите парольную фразу.</string>
+    <string name="vault_new_recovery_create">Создать новый ключ</string>
+    <string name="vault_cancel">Отмена</string>
+    <string name="menu">Меню</string>
+    <string name="vault_finished">Готово</string>
+    <string name="tab_day">День</string>
+    <string name="shortcut_day">Записать день</string>
+    <string name="health_policy_link">Полная политика конфиденциальности: steppicrew.github.io/android-kladde</string>
+    <string name="health_close">Закрыть</string>
+</resources>

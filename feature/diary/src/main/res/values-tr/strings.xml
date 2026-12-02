@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diary_rating_field">Günün nasıl geçti?</string>
+    <string name="diary_text">Kendi sözlerinle</string>
+    <string name="diary_today">Bugün, %1$s</string>
+    <string name="diary_yes">Evet</string>
+    <string name="diary_no">Hayır</string>
+    <string name="diary_no_fields">Her gün not etmek için “Geç yemek” veya “Kahve” gibi kendi alanlarını ekle.</string>
+    <string name="diary_manage_fields">Alanları yönet</string>
+    <string name="diary_fields">Alanların</string>
+    <string name="diary_fields_hint">Gün sayfasında sorulurlar. Bir puan 1\'den (en kötü) 5\'e (en iyi) gider; rakam, hava durumu veya yüz olarak gösterilir.</string>
+    <string name="diary_field_add">Alan ekle</string>
+    <string name="diary_field_new">Yeni alan</string>
+    <string name="diary_field_change">Alanı değiştir</string>
+    <string name="diary_field_name">Ad</string>
+    <string name="diary_field_unit">Birim (isteğe bağlı)</string>
+    <string name="diary_field_remove">Artık sorma</string>
+    <string name="diary_field_remove_hint">Şimdiye kadar not ettiğin değerler saklanır.</string>
+    <string name="diary_type_rating">Puan</string>
+    <string name="diary_type_number">Sayı</string>
+    <string name="diary_type_yes_no">Evet / hayır</string>
+    <string name="diary_type_text">Metin</string>
+    <string name="diary_save">Kaydet</string>
+    <string name="diary_cancel">İptal</string>
+    <string name="diary_back">Geri</string>
+    <string-array name="diary_weather">
+        <item>5 üzerinden 1: fırtına</item>
+        <item>5 üzerinden 2: yağmur</item>
+        <item>5 üzerinden 3: bulutlu</item>
+        <item>5 üzerinden 4: parçalı güneşli</item>
+        <item>5 üzerinden 5: güneşli</item>
+    </string-array>
+    <string name="diary_day_before">Önceki gün</string>
+    <string name="diary_day_after">Sonraki gün</string>
+    <string name="diary_field_look">Görünüm</string>
+    <string-array name="diary_numbers">
+        <item>5 üzerinden 1</item>
+        <item>5 üzerinden 2</item>
+        <item>5 üzerinden 3</item>
+        <item>5 üzerinden 4</item>
+        <item>5 üzerinden 5</item>
+    </string-array>
+    <string-array name="diary_faces">
+        <item>5 üzerinden 1: berbat</item>
+        <item>5 üzerinden 2: üzgün</item>
+        <item>5 üzerinden 3: nötr</item>
+        <item>5 üzerinden 4: memnun</item>
+        <item>5 üzerinden 5: mutlu</item>
+    </string-array>
+    <string name="diary_complete">Günü tamamla</string>
+    <string name="diary_complete_hint">Boş alanlar olsa bile: gün ✓ ile işaretlenir ve ona bağlı bir hatırlatıcı gelmez.</string>
+    <string name="diary_completed">✓ Gün tamamlandı</string>
+    <string name="diary_reopen">Yeniden aç</string>
+    <string name="diary_state_completed">tamamlandı</string>
+    <string name="diary_state_started">başlandı</string>
+    <string name="diary_state_empty">henüz bir şey yok</string>
+    <string name="diary_weather_add">Günün havasını ekle</string>
+    <string name="diary_weather_add_hint">Üç alan: gökyüzü, en düşük ve en yüksek sıcaklık, elle girilir.</string>
+    <string name="diary_weather_sky">Hava</string>
+    <string name="diary_weather_low">En düşük sıcaklık</string>
+    <string name="diary_weather_high">En yüksek sıcaklık</string>
+    <string name="diary_type_sky">Gökyüzü</string>
+    <string-array name="diary_sky">
+        <item>güneşli</item>
+        <item>parçalı bulutlu</item>
+        <item>bulutlu</item>
+        <item>sis</item>
+        <item>yağmur</item>
+        <item>kar</item>
+        <item>fırtına</item>
+    </string-array>
+    <string name="diary_sleep">Uyku</string>
+    <string name="diary_sleep_add">Uyku alanlarını ekle</string>
+    <string name="diary_sleep_duration">Uyku</string>
+    <string name="diary_sleep_quality">Uyku kalitesi</string>
+    <string name="diary_sleep_connect">Uykuyu Health Connect\'ten al</string>
+    <string name="diary_sleep_connect_hint">İsteğe bağlı. Kladde, Health Connect\'ten yalnızca uykuyu okuma izni ister. Bir günü açtığında o gün sona eren geceyi alır: ne kadar uyuduğunu ve uyku uygulaman evreleri kaydediyorsa derin uyku payından bir kalite puanını (%8\'in altı 1, %20\'den itibaren 5). İkisini de değiştirebilirsin; değiştirdiğin veya sildiğin bir değer bıraktığın gibi kalır.</string>
+    <string name="diary_sleep_allowed">Bir günü açtığında uyku Health Connect\'ten alınır. İzni Health Connect\'te görebilir veya geri alabilirsin.</string>
+    <string name="diary_sleep_settings">Health Connect\'i aç</string>
+    <string name="diary_sleep_unavailable">Bu cihazda Health Connect yok, bu yüzden uyku yalnızca elle girilebilir.</string>
+    <string name="diary_source_health_connect">Health Connect\'ten (%1$s)</string>
+    <string name="diary_source_health_connect_edited">Health Connect\'ten (%1$s), elle değiştirildi</string>
+    <string-array name="diary_sleepy">
+        <item>5 üzerinden 1: bitkin</item>
+        <item>5 üzerinden 2: yorgun</item>
+        <item>5 üzerinden 3: idare eder</item>
+        <item>5 üzerinden 4: dinlenmiş</item>
+        <item>5 üzerinden 5: zinde</item>
+    </string-array>
+</resources>

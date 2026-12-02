@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_state">Henüz bir şey kaydedilmedi.</string>
+    <string name="source_app">%1$s üzerinden</string>
+    <string name="tab_entries">Kayıtlar</string>
+    <string name="tab_routines">Rutinler</string>
+    <string name="done_entry">Yapıldı: %1$s</string>
+    <string name="vault_setup_title">Verilerini şifrele</string>
+    <string name="vault_setup_text">Bundan sonra Kladde bu telefondaki her şeyi şifreli tutar. Günlük kullanımda, bu telefonun güvenle sakladığı bir anahtarla kendiliğinden açılır. Telefon bu anahtarı kaybederse (örneğin sıfırlamadan sonra) ve ileride başka bir telefonda parola cümlene ihtiyacın olur. Ardından bir kurtarma anahtarı alırsın: parola cümleni unutursan diye bir yedek. Bir parola cümlesi seç: kısa bir cümle hatırlaması kolay, tahmin etmesi zordur.</string>
+    <string name="vault_passphrase">Parola cümlesi</string>
+    <string name="vault_passphrase_repeat">Parola cümlesi tekrar</string>
+    <string name="vault_passphrase_short">En az %1$d karakter</string>
+    <string name="vault_passphrase_mismatch">İkisi eşleşmiyor</string>
+    <string name="vault_create">Şifrele</string>
+    <string name="vault_working">Bir dakika…</string>
+    <string name="vault_recovery_title">Kurtarma anahtarın</string>
+    <string name="vault_recovery_text">Parola cümleni unutursan onun yerine geçer: onunla Kladde\'yi açar ve yeni bir tane seçersin. Parola yöneticine kaydet ya da telefondan ayrı bir yere yaz. Yalnızca şimdi gösterilir. Parola cümlesi ve kurtarma anahtarı olmadan verilerini kimse geri getiremez, geliştirici bile.</string>
+    <string name="vault_recovery_written">Güvenli bir yere kaydettim</string>
+    <string name="vault_done">Tamam: Kladde\'yi yeniden başlat</string>
+    <string name="vault_unlock_title">Kladde\'nin kilidini aç</string>
+    <string name="vault_locked_text">Bu telefonun Kladde anahtarı yok olmuş, örneğin telefon sıfırlandıktan sonra. Parola cümleni veya kurtarma anahtarını gir.</string>
+    <string name="vault_unlock">Kilidi aç</string>
+    <string name="vault_device_unlock">Parmak izi veya ekran kilidi</string>
+    <string name="vault_use_recovery">Kurtarma anahtarını kullan</string>
+    <string name="vault_use_passphrase">Parola cümlesini kullan</string>
+    <string name="vault_recovery_key">Kurtarma anahtarı</string>
+    <string name="vault_wrong_passphrase">Yanlış parola cümlesi</string>
+    <string name="vault_mistyped_recovery">Bu anahtarda yazım hatası var: her grubu kontrol et</string>
+    <string name="vault_wrong_recovery">Bu, bu Kladde\'nin kurtarma anahtarı değil</string>
+    <string name="vault_failed">Kladde açılamadı</string>
+    <string name="vault_new_passphrase_title">Yeni bir parola cümlesi seç</string>
+    <string name="vault_save">Kaydet</string>
+    <string name="vault_recovery_copy">Kopyala</string>
+    <string name="vault_recovery_copied">Kopyalandı</string>
+    <string name="vault_recovery_copied_hint">Şimdi parola yöneticine yapıştır. “Tamam”a dokunduğunda Kladde panoyu temizler.</string>
+    <string name="vault_new_recovery_title">Yeni kurtarma anahtarı</string>
+    <string name="vault_new_recovery_text">Kurtarma anahtarı, parola cümleni unutursan onun yerine geçer. Kladde yeni bir tane oluşturur ve bir kez gösterir; eskisi artık çalışmaz. Verilerin ve parola cümlen olduğu gibi kalır. Önce parola cümleni gir.</string>
+    <string name="vault_new_recovery_create">Yeni anahtar oluştur</string>
+    <string name="vault_cancel">İptal</string>
+    <string name="menu">Menü</string>
+    <string name="vault_finished">Tamam</string>
+    <string name="tab_day">Gün</string>
+    <string name="shortcut_day">Günü kaydet</string>
+    <string name="health_policy_link">Gizlilik politikasının tamamı: steppicrew.github.io/android-kladde</string>
+    <string name="health_close">Kapat</string>
+</resources>

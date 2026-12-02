@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adx_connect_title">%1$s хочет записывать в Kladde</string>
+    <string name="adx_connect_explainer">Оно может только добавлять, изменять и удалять собственные записи. Оно ничего не может прочитать в Kladde. Вы можете отозвать это в любой момент.</string>
+    <string name="adx_connect_stream">%1$s (%2$s)</string>
+    <string name="adx_connect_new_tracker">Новый трекер «%1$s»</string>
+    <string name="adx_connect_existing_tracker">Добавлять в «%1$s»</string>
+    <string name="adx_connect_new_tracker_name">Название нового трекера</string>
+    <string name="adx_connect_name_empty">Введите название</string>
+    <string name="adx_connect_name_taken">У другого трекера уже есть такое название</string>
+    <string name="adx_connect_tracker_of_app">%1$s (из %2$s)</string>
+    <string name="adx_connect_decline">Не разрешать</string>
+    <string name="adx_connect_unsupported">Kladde пока не умеет хранить такие данные.</string>
+    <string name="adx_connect_allow">Разрешить</string>
+    <string name="adx_connect_cancel">Отмена</string>
+    <string name="adx_connect_locked">Сначала разблокируйте Kladde, затем попробуйте снова.</string>
+    <string name="adx_connect_more_title">%1$s хочет записывать в Kladde больше</string>
+    <string name="adx_connect_again_title">%1$s подключается снова</string>
+    <string name="adx_connect_settled">Уже настроено</string>
+    <string name="adx_connect_settled_into">%1$s → %2$s</string>
+    <string name="adx_connect_settled_declined">%1$s: не разрешено</string>
+    <string name="adx_connect_change">Изменить</string>
+    <string name="adx_connect_stream_subs">Включает: %1$s</string>
+    <string name="adx_connect_close">Закрыть</string>
+    <string name="adx_connect_labels_note">Если оно пришлёт тип записи, который Kladde ещё не знает, Kladde спросит вас, что это, уведомлением, если вы их разрешаете.</string>
+    <string name="adx_labels_title">Новые типы записей</string>
+    <string name="adx_labels_explainer">Другое приложение прислало их впервые. Дайте им название и укажите, что это, или пропустите; они учитываются в любом случае.</string>
+    <string name="adx_labels_sent_as">Прислано как «%1$s»</string>
+    <string name="adx_labels_from">%1$s · из %2$s</string>
+    <string name="adx_labels_name">Название</string>
+    <string name="adx_labels_name_taken">У другого типа записи %1$s уже есть такое название</string>
+    <string name="adx_labels_kind_alcoholic">Алкогольное</string>
+    <string name="adx_labels_kind_non_alcoholic">Безалкогольное</string>
+    <string name="adx_labels_kind_values">Со значениями</string>
+    <string name="adx_labels_kind_count_only">Только считать</string>
+    <string name="adx_labels_values_hint">Используются для записей, которые приходят без собственных значений.</string>
+    <string name="adx_labels_not_a_number">Введите число</string>
+    <string name="adx_labels_save">Сохранить</string>
+    <string name="adx_labels_ignore">Пропустить</string>
+    <string name="adx_labels_done">Проверять больше нечего.</string>
+    <string name="adx_labels_close">Закрыть</string>
+    <string name="adx_labels_locked">Сначала разблокируйте Kladde.</string>
+    <plurals name="adx_labels_badge">
+        <item quantity="one">%d новый тип записи на проверку</item>
+        <item quantity="few">%d новых типа записей на проверку</item>
+        <item quantity="many">%d новых типов записей на проверку</item>
+        <item quantity="other">%d нового типа записей на проверку</item>
+    </plurals>
+    <string name="adx_attr_volume_ml">Объём (мл)</string>
+    <string name="adx_attr_abv_pct" formatted="false">Алкоголь (% об.)</string>
+    <string name="adx_attr_alcohol_g">Чистый алкоголь (г)</string>
+    <string name="adx_attr_kcal">Энергия (ккал)</string>
+    <string name="adx_attr_caffeine_mg">Кофеин (мг)</string>
+    <string name="adx_attr_protein_g">Белки (г)</string>
+    <string name="adx_attr_carbs_g">Углеводы (г)</string>
+    <string name="adx_attr_fat_g">Жиры (г)</string>
+    <string name="adx_attr_fibre_g">Клетчатка (г)</string>
+    <string name="adx_label_channel">Новые типы записей</string>
+    <string name="adx_label_channel_description">Когда другое приложение присылает тип записи, который Kladde ещё не знает</string>
+    <string name="adx_label_notification_title">Новый тип записи из %1$s</string>
+    <string name="adx_label_notification_text">«%1$s» в %2$s: что это?</string>
+    <string name="adx_label_notification_public">Новый тип записи на проверку</string>
+    <string name="adx_label_specify">Указать</string>
+    <plurals name="adx_label_summary">
+        <item quantity="one">%d новый тип записи</item>
+        <item quantity="few">%d новых типа записей</item>
+        <item quantity="many">%d новых типов записей</item>
+        <item quantity="other">%d нового типа записей</item>
+    </plurals>
+</resources>
