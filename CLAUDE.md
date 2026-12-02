@@ -334,6 +334,16 @@ Locked vault + notification actions:
    `pm grant … android.permission.health.WRITE_SLEEP`, debug manifest only). **Play Console:** the
    release that ships it needs the Health Connect declaration.
 4. Later: correlations ("Auswertungen").
+5. **Later: full-text search** (owner's wish 2026-12-02; how is open). Over diary texts, `SHORT_TEXT`
+   values, notes, tracker/routine names and label names; a hit opens that day. Notes for deciding:
+   - Data is small (a few thousand rows after years), so a plain `LIKE` scan in SQL may be fast
+     enough for a first version; measure before adding an index.
+   - An FTS index (Room supports `@Fts4` with `contentEntity`; FTS5 only by hand) lives inside the
+     SQLCipher database, so it stays encrypted at rest. It must never be a separate plain file, and
+     never be synced: each device builds it from the decrypted data.
+   - German/Turkish matching: case-folding and diacritics (`unicode61 remove_diacritics`), so
+     "Kase" can find "Käse"? Decide what users expect; CJK needs a different tokenizer (or `LIKE`).
+   - Search terms are user content: never logged.
 
 ## Integration API for other apps: ADX
 
