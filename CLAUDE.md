@@ -607,7 +607,11 @@ adb -s emulator-5580 shell am instrument -w de.steppicrew.kladde.data.test/andro
 Release (settings in `.env`, see `.env.sample`): the upload key is
 `~/.android-keys/kladde-upload.jks` (alias `kladde-upload`, store password in `.env`, the key has
 the same one), outside the repo — **it can't be regenerated; never overwrite it**.
-`./scripts/check-keystore.sh` checks key and password, `./gw bundleRelease` signs with it (debug
+The release build runs R8 (code ~32 → ~4 MB); keep rules in `app/proguard-rules.pro` (JNA and
+Lazysodium bind libsodium by name). A crash from a missing rule shows only in the release build, so
+**test the signed release APK on the emulator** before uploading (`./gw assembleRelease`, package
+`de.steppicrew.kladde`, never on the owner's phone): vault setup and unlock, export/import with a
+password, a routine, Health Connect. `./scripts/check-keystore.sh` checks key and password, `./gw bundleRelease` signs with it (debug
 key as fallback without one), `./gw publishReleaseBundle` uploads to the internal track
 (Gradle Play Publisher, service account `PLAY_SERVICE_ACCOUNT_JSON`; `-Pplay.track=…` for others).
 Store graphics live in `app/src/main/play/listings/{de-DE,en-US}/graphics/` (`./gw publishListing`):

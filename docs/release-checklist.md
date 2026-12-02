@@ -25,8 +25,8 @@ Agreed with the owner on 2026-12-01. The developer account is an older one, so G
 - [x] **Version:** 1.0.0 (versionCode 2; code 1 was the internal test of 2026-11-28), release
       notes in every listing language under `app/src/main/play/release-notes/` (2026-12-02).
 - [x] **Closed or internal test** (1.0.0 on the internal track, promoted to production by the
-      owner on 2026-12-02, now in Google's review) of the exact release build (release signing; R8 stays off for
-      v1, so nothing is stripped that reflection or Room needs) on the owner's phone and the
+      owner on 2026-12-02, now in Google's review) of the exact release build (release signing; R8 was off for
+      1.0.0 and is on from the next release, tested on the emulator 2026-12-02) on the owner's phone and the
       emulator before promoting to production.
 
 ## Should have
