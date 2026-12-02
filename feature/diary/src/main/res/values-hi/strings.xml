@@ -87,4 +87,8 @@
         <item>5 में से 4: अच्छी नींद</item>
         <item>5 में से 5: तरोताज़ा</item>
     </string-array>
+    <string name="diary_entries_empty">इन दिनों में अभी कुछ दर्ज नहीं है।</string>
+    <string name="diary_entries_more">और दिखाएँ</string>
+    <string name="diary_entries_done">%1$s बजे हो गया: %2$s</string>
+    <string name="diary_entries_skipped">छोड़ा गया: %1$s</string>
 </resources>

@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="empty_state">Noch nichts erfasst.</string>
-    <string name="source_app">über %1$s</string>
     <string name="tab_entries">Einträge</string>
     <string name="tab_routines">Routinen</string>
-    <string name="done_entry">Erledigt: %1$s</string>
     <string name="vault_setup_title">Daten verschlüsseln</string>
     <string name="vault_setup_text">Ab jetzt hält Kladde alles auf diesem Telefon verschlüsselt. Im Alltag öffnet Kladde sich selbst, mit einem Schlüssel, den dieses Telefon sicher verwahrt. Deine Passphrase brauchst du, wenn das Telefon diesen Schlüssel verliert (z. B. nach dem Zurücksetzen), und später auf einem anderen Telefon. Danach bekommst du einen Wiederherstellungsschlüssel: den Ersatz, falls du die Passphrase vergisst. Wähle eine Passphrase: Ein kurzer Satz ist leicht zu merken und schwer zu erraten.</string>
     <string name="vault_passphrase">Passphrase</string>

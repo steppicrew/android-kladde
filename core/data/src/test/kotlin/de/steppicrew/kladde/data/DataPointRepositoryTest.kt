@@ -14,6 +14,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 
 @RunWith(RobolectricTestRunner::class)
@@ -72,5 +73,30 @@ class DataPointRepositoryTest {
         points.deleteExternal("p9", "t1", ExternalSource("beer.app", "drinks.beer", "e1", 5))
 
         assertEquals(5L, points.externalRev("beer.app", "drinks.beer", "e1"))
+    }
+
+    @Test
+    fun `entries between two days are their day values and other entries with a day to spare`() {
+        val zone = ZoneId.of("Europe/Berlin")
+        val from = LocalDate.of(2026, 11, 20)
+        val to = LocalDate.of(2026, 11, 25)
+
+        fun event(
+            id: String,
+            at: String,
+        ) = points.upsertExternal(
+            beer(id, 1, "Pils").copy(at = Instant.parse(at), source = ExternalSource("beer.app", "drinks.beer", id, 1, "{}")),
+        )
+        event("before", "2026-11-18T12:00:00Z")
+        event("spare", "2026-11-19T23:30:00Z")
+        event("inside", "2026-11-22T12:00:00Z")
+        event("after", "2026-11-28T12:00:00Z")
+        listOf(from.minusDays(1), from, to).forEach { day ->
+            points.setDayValue(DataPoint("d$day", "mood", Instant.parse("2026-11-26T08:00:00Z"), zone, value = 3.0, day = day))
+        }
+
+        val found = runBlocking { points.observeBetween(from, to).first() }.map { it.id }.toSet()
+
+        assertEquals(setOf("spare", "inside", "d$from", "d$to"), found)
     }
 }

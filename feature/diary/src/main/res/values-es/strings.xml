@@ -87,4 +87,8 @@
         <item>4 de 5: descansado</item>
         <item>5 de 5: como nuevo</item>
     </string-array>
+    <string name="diary_entries_empty">Todavía no hay nada registrado en estos días.</string>
+    <string name="diary_entries_more">Mostrar más</string>
+    <string name="diary_entries_done">Hecho a las %1$s: %2$s</string>
+    <string name="diary_entries_skipped">Omitido: %1$s</string>
 </resources>

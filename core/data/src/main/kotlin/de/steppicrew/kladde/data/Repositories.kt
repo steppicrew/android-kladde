@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.map
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
+import java.time.ZoneOffset
 
 /** Blocking calls run on the caller's thread; never call them from the main thread. */
 class TrackerRepository(
@@ -56,6 +57,12 @@ class DiaryRepository(
     fun observe(date: LocalDate): Flow<DiaryDay?> = db.diary().observe(date.toString()).map { it?.toModel() }
 
     fun observeRecent(limit: Int): Flow<List<DiaryDay>> = db.diary().observeRecent(limit).map { list -> list.map { it.toModel() } }
+
+    /** The day pages from [from] to [to] that were written or completed. */
+    fun observeRange(
+        from: LocalDate,
+        to: LocalDate,
+    ): Flow<List<DiaryDay>> = db.diary().observeRange(from.toString(), to.toString()).map { list -> list.map { it.toModel() } }
 
     /** Saves the day's text, keeping whether the day is completed; a blank, open day is removed. */
     fun saveText(
@@ -99,6 +106,31 @@ class DataPointRepository(
     private val db: KladdeDatabase,
 ) {
     fun observeRecent(limit: Int): Flow<List<DataPoint>> = db.dataPoints().observeRecent(limit).map { list -> list.map { it.toModel() } }
+
+    /**
+     * Everything that may belong to the days [from] to [to]: their day values, and other entries
+     * with a day to spare on both sides, as an entry's day depends on the zone it was recorded in.
+     */
+    fun observeBetween(
+        from: LocalDate,
+        to: LocalDate,
+    ): Flow<List<DataPoint>> =
+        db
+            .dataPoints()
+            .observeBetween(
+                from.toString(),
+                to.toString(),
+                from
+                    .minusDays(1)
+                    .atStartOfDay(ZoneOffset.UTC)
+                    .toInstant()
+                    .toEpochMilli(),
+                to
+                    .plusDays(2)
+                    .atStartOfDay(ZoneOffset.UTC)
+                    .toInstant()
+                    .toEpochMilli(),
+            ).map { list -> list.map { it.toModel() } }
 
     /** The day page's values of [day]. */
     fun observeDay(day: LocalDate): Flow<List<DataPoint>> =

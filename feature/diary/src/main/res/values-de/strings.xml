@@ -87,4 +87,8 @@
         <item>4 von 5: ausgeschlafen</item>
         <item>5 von 5: bestens erholt</item>
     </string-array>
+    <string name="diary_entries_empty">An diesen Tagen ist noch nichts erfasst.</string>
+    <string name="diary_entries_more">Mehr anzeigen</string>
+    <string name="diary_entries_done">Erledigt um %1$s: %2$s</string>
+    <string name="diary_entries_skipped">Ausgelassen: %1$s</string>
 </resources>

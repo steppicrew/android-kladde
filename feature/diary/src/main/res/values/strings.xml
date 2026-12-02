@@ -87,4 +87,8 @@
         <item>4 of 5: rested</item>
         <item>5 of 5: refreshed</item>
     </string-array>
+    <string name="diary_entries_empty">Nothing recorded on these days yet.</string>
+    <string name="diary_entries_more">Show more</string>
+    <string name="diary_entries_done">Done at %1$s: %2$s</string>
+    <string name="diary_entries_skipped">Skipped: %1$s</string>
 </resources>

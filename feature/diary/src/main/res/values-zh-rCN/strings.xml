@@ -87,4 +87,8 @@
         <item>5 分中的 4：睡饱了</item>
         <item>5 分中的 5：神清气爽</item>
     </string-array>
+    <string name="diary_entries_empty">这些天还没有任何记录。</string>
+    <string name="diary_entries_more">显示更多</string>
+    <string name="diary_entries_done">%1$s 完成：%2$s</string>
+    <string name="diary_entries_skipped">已跳过：%1$s</string>
 </resources>

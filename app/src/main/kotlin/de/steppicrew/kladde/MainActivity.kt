@@ -18,13 +18,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -44,18 +41,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.steppicrew.kladde.adx.LabelsActivity
 import de.steppicrew.kladde.adx.showSystemBars
 import de.steppicrew.kladde.diary.DayScreen
-import de.steppicrew.kladde.diary.valueText
-import de.steppicrew.kladde.model.DataPoint
-import de.steppicrew.kladde.model.RoutineCompletion
-import de.steppicrew.kladde.model.SubTypeLabel
-import de.steppicrew.kladde.model.Tracker
-import de.steppicrew.kladde.model.TrackerType
+import de.steppicrew.kladde.diary.EntriesScreen
 import de.steppicrew.kladde.routines.Reminders
 import de.steppicrew.kladde.routines.RoutinesScreen
 import de.steppicrew.kladde.vault.AppVault
@@ -63,15 +54,8 @@ import de.steppicrew.kladde.vault.NewPassphraseScreen
 import de.steppicrew.kladde.vault.NewRecoveryKeyScreen
 import de.steppicrew.kladde.vault.SetupScreen
 import de.steppicrew.kladde.vault.UnlockScreen
-import java.time.Instant
 import java.time.LocalDate
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
 import de.steppicrew.kladde.adx.R as AdxR
-
-/** How many of the latest entries and things done the entries list shows. */
-private const val RECENT = 100
 
 /** The main screen's tabs. */
 enum class MainTab {
@@ -133,11 +117,8 @@ class MainActivity : ComponentActivity() {
         app: KladdeApp,
         onNewRecoveryKey: () -> Unit,
     ) {
-        val trackers by app.trackerRepository.observeAll().collectAsStateWithLifecycle(emptyList())
-        val points by app.dataPointRepository.observeRecent(RECENT).collectAsStateWithLifecycle(emptyList())
         val labels by app.subTypeLabelRepository.observeAll().collectAsStateWithLifecycle(emptyList())
         val open by app.subTypeLabelRepository.observeOpen().collectAsStateWithLifecycle(emptyList())
-        val done by app.routineHistoryRepository.observeRecentDone(RECENT).collectAsStateWithLifecycle(emptyList())
         val routines by app.routineRepository.observeAll().collectAsStateWithLifecycle(emptyList())
         var tab by rememberSaveable { mutableStateOf(MainTab.ENTRIES) }
         requestedTab.value?.let {
@@ -152,7 +133,15 @@ class MainActivity : ComponentActivity() {
             when (tab) {
                 MainTab.ENTRIES -> {
                     OpenLabels(open.size) { startActivity(LabelsActivity.intent(this@MainActivity)) }
-                    RecentEntries(trackers, points, labels, done, routines.associate { it.id to it.title })
+                    EntriesScreen(
+                        app.diaryStores,
+                        app.routineRepository::observeCompletions,
+                        routines.associate { it.id to it.title },
+                        labels,
+                    ) { day ->
+                        requestedDay.value = day
+                        tab = MainTab.DAY
+                    }
                 }
                 MainTab.DAY -> DayScreen(app.diaryStores, requestedDay.value) { requestedDay.value = null }
                 MainTab.ROUTINES ->
@@ -261,73 +250,4 @@ private fun OpenLabels(
             }
         }
     }
-}
-
-/** Entries and things done, latest first, each with when it happened. */
-@Composable
-private fun RecentEntries(
-    trackers: List<Tracker>,
-    points: List<DataPoint>,
-    labels: List<SubTypeLabel>,
-    done: List<RoutineCompletion>,
-    /** Routine titles by id. */
-    routineTitles: Map<String, String>,
-) {
-    val entries =
-        (points.map { Entry(it.at, it.zone, point = it) } + done.map { Entry(it.doneAt, it.zone, done = it) })
-            .sortedByDescending { it.at }
-            .take(RECENT)
-    if (entries.isEmpty()) {
-        Message(stringResource(R.string.empty_state))
-        return
-    }
-    val byId = trackers.associateBy { it.id }
-    val shown = labels.associate { (it.trackerId to it.key) to it.shownName }
-    val format = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT)
-    LazyColumn(Modifier.padding(horizontal = 16.dp)) {
-        items(entries, key = { it.key }) { entry ->
-            Column(Modifier.padding(vertical = 8.dp)) {
-                val point = entry.point
-                val title =
-                    if (point != null) {
-                        val tracker = byId[point.trackerId]
-                        val sub = point.subType?.takeIf { tracker?.type != TrackerType.CHOICE }?.let { shown[point.trackerId to it] ?: it }
-                        val value = listOfNotNull(valueText(tracker, point).ifEmpty { null }, sub).joinToString(" ")
-                        "${tracker?.name ?: "?"}: $value"
-                    } else {
-                        stringResource(R.string.done_entry, entry.done?.let { routineTitles[it.routineId] } ?: "?")
-                    }
-                Text(title, style = MaterialTheme.typography.bodyLarge)
-                Text(
-                    listOfNotNull(
-                        entry.at.atZone(entry.zone).format(format),
-                        point?.source?.let { stringResource(R.string.source_app, it.packageName) },
-                    ).joinToString(" · "),
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
-            HorizontalDivider()
-        }
-    }
-}
-
-/** One line of the entries list: a data point, or a routine done. */
-private class Entry(
-    val at: Instant,
-    val zone: ZoneId,
-    val point: DataPoint? = null,
-    val done: RoutineCompletion? = null,
-) {
-    val key: String get() = point?.id ?: "done-${done?.routineId}-${done?.date}"
-}
-
-@Composable
-private fun Message(text: String) {
-    Text(text, Modifier.padding(24.dp))
-}
-
-@Preview
-@Composable
-private fun EmptyStatePreview() {
-    MaterialTheme { RecentEntries(emptyList(), emptyList(), emptyList(), emptyList(), emptyMap()) }
 }

@@ -87,4 +87,8 @@
         <item>4 из 5: выспался</item>
         <item>5 из 5: полон сил</item>
     </string-array>
+    <string name="diary_entries_empty">За эти дни пока ничего не записано.</string>
+    <string name="diary_entries_more">Показать ещё</string>
+    <string name="diary_entries_done">Сделано в %1$s: %2$s</string>
+    <string name="diary_entries_skipped">Пропущено: %1$s</string>
 </resources>

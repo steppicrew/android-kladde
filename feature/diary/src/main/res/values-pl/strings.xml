@@ -87,4 +87,8 @@
         <item>4 z 5: wyspany</item>
         <item>5 z 5: wypoczęty</item>
     </string-array>
+    <string name="diary_entries_empty">W tych dniach nic jeszcze nie zapisano.</string>
+    <string name="diary_entries_more">Pokaż więcej</string>
+    <string name="diary_entries_done">Zrobione o %1$s: %2$s</string>
+    <string name="diary_entries_skipped">Pominięte: %1$s</string>
 </resources>

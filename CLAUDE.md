@@ -333,8 +333,14 @@ Locked vault + notification actions:
    background permission. Debug: `cmd sleep:demo` writes a made-up night (needs
    `pm grant … android.permission.health.WRITE_SLEEP`, debug manifest only). **Play Console:** the
    release that ships it needs the Health Connect declaration.
-4. Later: correlations ("Auswertungen").
-5. **Later: full-text search** (owner's wish 2026-12-02; how is open). Over diary texts, `SHORT_TEXT`
+4. **Entries tab as day cards** (2026-12-02). **Built.** "Einträge" shows one card per day, latest
+   first, 14 days at a time ("Mehr anzeigen"): date, the day's rating and ✓ if completed, the fields
+   in one line (`☀️ 4 – 11 °C · 😴 7:30 🙂 · Kaffee 3`), the text's first two lines, then entries of
+   other apps and routines done by time, repeats of one tracker + sub-type counted ("×3"), skipped
+   routines greyed at the end. Tapping a card opens that day. Grouping in `entriesByDay`
+   (`core/model`), screen in `feature/diary/EntriesScreen.kt`. Next step: a month view.
+5. Later: correlations ("Auswertungen").
+6. **Later: full-text search** (owner's wish 2026-12-02; how is open). Over diary texts, `SHORT_TEXT`
    values, notes, tracker/routine names and label names; a hit opens that day. Notes for deciding:
    - Data is small (a few thousand rows after years), so a plain `LIKE` scan in SQL may be fast
      enough for a first version; measure before adding an index.

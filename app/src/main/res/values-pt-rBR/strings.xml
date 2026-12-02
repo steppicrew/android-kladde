@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="empty_state">Nada anotado ainda.</string>
-    <string name="source_app">via %1$s</string>
     <string name="tab_entries">Registros</string>
     <string name="tab_routines">Rotinas</string>
-    <string name="done_entry">Feito: %1$s</string>
     <string name="vault_setup_title">Criptografe seus dados</string>
     <string name="vault_setup_text">A partir de agora o Kladde guarda tudo criptografado neste celular. No dia a dia ele abre sozinho, com uma chave que este celular guarda em segurança. Você precisa da sua frase-senha se o celular perder essa chave (por exemplo, depois de uma redefinição) e, mais tarde, em outro celular. Em seguida você recebe uma chave de recuperação: uma reserva caso esqueça a frase-senha. Escolha uma frase-senha: uma frase curta é fácil de lembrar e difícil de adivinhar.</string>
     <string name="vault_passphrase">Frase-senha</string>

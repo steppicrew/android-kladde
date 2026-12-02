@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="empty_state">Rien de noté pour l\'instant.</string>
-    <string name="source_app">via %1$s</string>
     <string name="tab_entries">Entrées</string>
     <string name="tab_routines">Routines</string>
-    <string name="done_entry">Fait : %1$s</string>
     <string name="vault_setup_title">Chiffrez vos données</string>
     <string name="vault_setup_text">Désormais, Kladde conserve tout de manière chiffrée sur ce téléphone. Au quotidien, il s\'ouvre tout seul, avec une clé que ce téléphone garde en sécurité. Vous avez besoin de votre phrase secrète si le téléphone perd cette clé (par exemple après une réinitialisation) et, plus tard, sur un autre téléphone. Ensuite, vous recevez une clé de récupération : une roue de secours si vous oubliez la phrase secrète. Choisissez une phrase secrète : une petite phrase est facile à retenir et difficile à deviner.</string>
     <string name="vault_passphrase">Phrase secrète</string>

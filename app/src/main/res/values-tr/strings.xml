@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="empty_state">Henüz bir şey kaydedilmedi.</string>
-    <string name="source_app">%1$s üzerinden</string>
     <string name="tab_entries">Kayıtlar</string>
     <string name="tab_routines">Rutinler</string>
-    <string name="done_entry">Yapıldı: %1$s</string>
     <string name="vault_setup_title">Verilerini şifrele</string>
     <string name="vault_setup_text">Bundan sonra Kladde bu telefondaki her şeyi şifreli tutar. Günlük kullanımda, bu telefonun güvenle sakladığı bir anahtarla kendiliğinden açılır. Telefon bu anahtarı kaybederse (örneğin sıfırlamadan sonra) ve ileride başka bir telefonda parola cümlene ihtiyacın olur. Ardından bir kurtarma anahtarı alırsın: parola cümleni unutursan diye bir yedek. Bir parola cümlesi seç: kısa bir cümle hatırlaması kolay, tahmin etmesi zordur.</string>
     <string name="vault_passphrase">Parola cümlesi</string>

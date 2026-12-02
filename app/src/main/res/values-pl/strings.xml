@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="empty_state">Jeszcze nic nie zapisano.</string>
-    <string name="source_app">przez %1$s</string>
     <string name="tab_entries">Wpisy</string>
     <string name="tab_routines">Rutyny</string>
-    <string name="done_entry">Zrobione: %1$s</string>
     <string name="vault_setup_title">Zaszyfruj swoje dane</string>
     <string name="vault_setup_text">Od teraz Kladde przechowuje wszystko na tym telefonie w postaci zaszyfrowanej. Na co dzień otwiera się sama, kluczem, który ten telefon bezpiecznie przechowuje. Hasło frazowe jest potrzebne, jeśli telefon straci ten klucz (na przykład po resecie), a później także na innym telefonie. Następnie otrzymasz klucz odzyskiwania: zapas na wypadek, gdybyś zapomniał hasła. Wybierz hasło frazowe: krótkie zdanie łatwo zapamiętać, a trudno odgadnąć.</string>
     <string name="vault_passphrase">Hasło frazowe</string>

@@ -87,4 +87,8 @@
         <item>4 من 5: مرتاح</item>
         <item>5 من 5: منتعش</item>
     </string-array>
+    <string name="diary_entries_empty">لم يُسجَّل شيء في هذه الأيام بعد.</string>
+    <string name="diary_entries_more">عرض المزيد</string>
+    <string name="diary_entries_done">تم الساعة %1$s: %2$s</string>
+    <string name="diary_entries_skipped">تم التخطي: %1$s</string>
 </resources>

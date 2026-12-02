@@ -87,4 +87,8 @@
         <item>4 van 5: uitgerust</item>
         <item>5 van 5: fris en fit</item>
     </string-array>
+    <string name="diary_entries_empty">Op deze dagen is nog niets vastgelegd.</string>
+    <string name="diary_entries_more">Meer tonen</string>
+    <string name="diary_entries_done">Gedaan om %1$s: %2$s</string>
+    <string name="diary_entries_skipped">Overgeslagen: %1$s</string>
 </resources>

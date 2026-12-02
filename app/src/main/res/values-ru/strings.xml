@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="empty_state">Пока ничего не записано.</string>
-    <string name="source_app">через %1$s</string>
     <string name="tab_entries">Записи</string>
     <string name="tab_routines">Рутины</string>
-    <string name="done_entry">Сделано: %1$s</string>
     <string name="vault_setup_title">Зашифруйте свои данные</string>
     <string name="vault_setup_text">Теперь Kladde хранит всё на этом телефоне в зашифрованном виде. В обычные дни приложение открывается само, с ключом, который этот телефон надёжно хранит. Парольная фраза нужна, если телефон потеряет этот ключ (например, после сброса), а позже — на другом телефоне. Затем вы получите ключ восстановления: запасной на случай, если забудете парольную фразу. Придумайте парольную фразу: короткое предложение легко запомнить и трудно угадать.</string>
     <string name="vault_passphrase">Парольная фраза</string>

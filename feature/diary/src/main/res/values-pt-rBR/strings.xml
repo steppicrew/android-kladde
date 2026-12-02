@@ -87,4 +87,8 @@
         <item>4 de 5: descansado</item>
         <item>5 de 5: renovado</item>
     </string-array>
+    <string name="diary_entries_empty">Nada registrado nesses dias ainda.</string>
+    <string name="diary_entries_more">Mostrar mais</string>
+    <string name="diary_entries_done">Feito às %1$s: %2$s</string>
+    <string name="diary_entries_skipped">Pulado: %1$s</string>
 </resources>

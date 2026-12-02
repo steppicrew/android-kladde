@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="empty_state">還沒有任何紀錄。</string>
-    <string name="source_app">來自 %1$s</string>
     <string name="tab_entries">紀錄</string>
     <string name="tab_routines">例行事項</string>
-    <string name="done_entry">已完成：%1$s</string>
     <string name="vault_setup_title">加密你的資料</string>
     <string name="vault_setup_text">從現在起，Kladde 會把這支手機上的所有內容加密保存。平常它會用這支手機安全保管的金鑰自動開啟。如果手機遺失了這把金鑰（例如重設之後），或日後在另一支手機上使用，就需要你的密碼短語。接著你會拿到一把復原金鑰：萬一忘記密碼短語時的備用鑰匙。請設定密碼短語：一句短句既好記又難猜。</string>
     <string name="vault_passphrase">密碼短語</string>

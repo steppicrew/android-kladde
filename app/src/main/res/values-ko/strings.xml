@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="empty_state">아직 기록한 것이 없습니다.</string>
-    <string name="source_app">%1$s 통해</string>
     <string name="tab_entries">기록</string>
     <string name="tab_routines">루틴</string>
-    <string name="done_entry">완료: %1$s</string>
     <string name="vault_setup_title">데이터 암호화</string>
     <string name="vault_setup_text">이제부터 Kladde는 이 휴대전화의 모든 것을 암호화해 보관합니다. 평소에는 이 휴대전화가 안전하게 보관하는 키로 저절로 열립니다. 휴대전화가 그 키를 잃어버렸을 때(예: 초기화 후)와 나중에 다른 휴대전화에서 쓸 때 암호 문구가 필요합니다. 다음으로 복구 키를 받습니다. 암호 문구를 잊었을 때를 위한 예비 키입니다. 암호 문구를 정하세요. 짧은 문장은 기억하기 쉽고 추측하기 어렵습니다.</string>
     <string name="vault_passphrase">암호 문구</string>

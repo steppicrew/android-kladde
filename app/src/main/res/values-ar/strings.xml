@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="empty_state">لم يُسجَّل شيء بعد.</string>
-    <string name="source_app">عبر %1$s</string>
     <string name="tab_entries">الإدخالات</string>
     <string name="tab_routines">الروتين</string>
-    <string name="done_entry">تم: %1$s</string>
     <string name="vault_setup_title">شفّر بياناتك</string>
     <string name="vault_setup_text">من الآن يحفظ Kladde كل شيء على هذا الهاتف مشفّرًا. في الاستخدام اليومي يُفتح تلقائيًا بمفتاح يحفظه هذا الهاتف بأمان. تحتاج إلى عبارة المرور إذا فقد الهاتف ذلك المفتاح (مثلًا بعد إعادة الضبط) ولاحقًا على هاتف آخر. بعد ذلك ستحصل على مفتاح استرداد: مفتاح احتياطي إذا نسيت عبارة المرور. اختر عبارة مرور: الجملة القصيرة سهلة التذكر وصعبة التخمين.</string>
     <string name="vault_passphrase">عبارة المرور</string>

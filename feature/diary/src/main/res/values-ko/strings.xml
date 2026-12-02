@@ -87,4 +87,8 @@
         <item>5점 중 4: 푹 잠</item>
         <item>5점 중 5: 상쾌함</item>
     </string-array>
+    <string name="diary_entries_empty">이 기간에는 아직 기록이 없습니다.</string>
+    <string name="diary_entries_more">더 보기</string>
+    <string name="diary_entries_done">%1$s에 완료: %2$s</string>
+    <string name="diary_entries_skipped">건너뜀: %1$s</string>
 </resources>

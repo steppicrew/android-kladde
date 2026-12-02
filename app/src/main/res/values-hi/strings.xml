@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="empty_state">अभी तक कुछ दर्ज नहीं किया गया।</string>
-    <string name="source_app">%1$s के ज़रिए</string>
     <string name="tab_entries">प्रविष्टियाँ</string>
     <string name="tab_routines">दिनचर्या</string>
-    <string name="done_entry">हो गया: %1$s</string>
     <string name="vault_setup_title">अपना डेटा एन्क्रिप्ट करें</string>
     <string name="vault_setup_text">अब से Kladde इस फ़ोन पर सब कुछ एन्क्रिप्ट करके रखता है। रोज़मर्रा में यह अपने आप खुल जाता है, एक ऐसी कुंजी से जिसे यह फ़ोन सुरक्षित रखता है। अगर फ़ोन वह कुंजी खो दे (जैसे रीसेट के बाद) या बाद में किसी दूसरे फ़ोन पर, तब आपको अपने पासफ़्रेज़ की ज़रूरत होगी। इसके बाद आपको एक रिकवरी कुंजी मिलेगी: पासफ़्रेज़ भूल जाने पर काम आने वाली अतिरिक्त कुंजी। एक पासफ़्रेज़ चुनें: छोटा वाक्य याद रखना आसान और अंदाज़ा लगाना मुश्किल होता है।</string>
     <string name="vault_passphrase">पासफ़्रेज़</string>

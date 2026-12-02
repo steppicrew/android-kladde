@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="empty_state">Nog niets genoteerd.</string>
-    <string name="source_app">via %1$s</string>
     <string name="tab_entries">Items</string>
     <string name="tab_routines">Routines</string>
-    <string name="done_entry">Gedaan: %1$s</string>
     <string name="vault_setup_title">Versleutel je gegevens</string>
     <string name="vault_setup_text">Vanaf nu bewaart Kladde alles versleuteld op deze telefoon. Dagelijks opent hij vanzelf, met een sleutel die deze telefoon veilig bewaart. Je hebt je wachtzin nodig als de telefoon die sleutel kwijtraakt (bijvoorbeeld na een reset) en later op een andere telefoon. Daarna krijg je een herstelsleutel: een reserve voor als je de wachtzin vergeet. Kies een wachtzin: een korte zin is makkelijk te onthouden en moeilijk te raden.</string>
     <string name="vault_passphrase">Wachtzin</string>

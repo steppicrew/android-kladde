@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="empty_state">まだ何も記録されていません。</string>
-    <string name="source_app">%1$s から</string>
     <string name="tab_entries">記録</string>
     <string name="tab_routines">ルーティン</string>
-    <string name="done_entry">完了: %1$s</string>
     <string name="vault_setup_title">データを暗号化する</string>
     <string name="vault_setup_text">これから Kladde はこのスマートフォン上のすべてを暗号化して保存します。普段は、このスマートフォンが安全に保管する鍵で自動的に開きます。スマートフォンがその鍵を失った場合（リセット後など）や、将来ほかのスマートフォンで使う場合にはパスフレーズが必要です。次に復元キーが表示されます。パスフレーズを忘れたときの予備です。パスフレーズを決めてください。短い文は覚えやすく、推測されにくいです。</string>
     <string name="vault_passphrase">パスフレーズ</string>

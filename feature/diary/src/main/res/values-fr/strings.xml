@@ -87,4 +87,8 @@
         <item>4 sur 5 : reposé</item>
         <item>5 sur 5 : en pleine forme</item>
     </string-array>
+    <string name="diary_entries_empty">Rien n’a encore été noté ces jours-ci.</string>
+    <string name="diary_entries_more">Afficher plus</string>
+    <string name="diary_entries_done">Fait à %1$s : %2$s</string>
+    <string name="diary_entries_skipped">Sauté : %1$s</string>
 </resources>

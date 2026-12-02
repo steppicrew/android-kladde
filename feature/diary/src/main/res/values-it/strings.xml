@@ -87,4 +87,8 @@
         <item>4 su 5: riposato</item>
         <item>5 su 5: in gran forma</item>
     </string-array>
+    <string name="diary_entries_empty">Ancora niente registrato in questi giorni.</string>
+    <string name="diary_entries_more">Mostra altro</string>
+    <string name="diary_entries_done">Fatto alle %1$s: %2$s</string>
+    <string name="diary_entries_skipped">Saltato: %1$s</string>
 </resources>

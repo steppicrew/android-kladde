@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="empty_state">Belum ada yang dicatat.</string>
-    <string name="source_app">melalui %1$s</string>
     <string name="tab_entries">Catatan</string>
     <string name="tab_routines">Rutinitas</string>
-    <string name="done_entry">Selesai: %1$s</string>
     <string name="vault_setup_title">Enkripsi data Anda</string>
     <string name="vault_setup_text">Mulai sekarang Kladde menyimpan semua yang ada di ponsel ini dalam bentuk terenkripsi. Sehari-hari Kladde terbuka sendiri dengan kunci yang disimpan aman oleh ponsel ini. Frasa sandi Anda diperlukan jika ponsel kehilangan kunci itu (misalnya setelah reset) dan nanti di ponsel lain. Setelah ini Anda mendapat kunci pemulihan: kunci cadangan jika lupa frasa sandi. Pilih frasa sandi: kalimat pendek mudah diingat dan sulit ditebak.</string>
     <string name="vault_passphrase">Frasa sandi</string>

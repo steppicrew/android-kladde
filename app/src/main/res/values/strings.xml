@@ -1,11 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Kladde</string>
-    <string name="empty_state">Nothing logged yet.</string>
-    <string name="source_app">via %1$s</string>
     <string name="tab_entries">Entries</string>
     <string name="tab_routines">Routines</string>
-    <string name="done_entry">Done: %1$s</string>
     <string name="vault_setup_title">Encrypt your data</string>
     <string name="vault_setup_text">From now on Kladde keeps everything on this phone encrypted. Day to day it opens by itself, with a key this phone keeps safe. You need your passphrase if the phone loses that key (for example after a reset) and, later, on another phone. Next you get a recovery key: a spare in case you forget the passphrase. Choose a passphrase: a short sentence is easy to remember and hard to guess.</string>
     <string name="vault_passphrase">Passphrase</string>

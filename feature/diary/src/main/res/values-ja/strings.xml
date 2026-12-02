@@ -87,4 +87,8 @@
         <item>5 段階中 4: よく眠れた</item>
         <item>5 段階中 5: すっきり</item>
     </string-array>
+    <string name="diary_entries_empty">この期間にはまだ何も記録されていません。</string>
+    <string name="diary_entries_more">もっと見る</string>
+    <string name="diary_entries_done">%1$s に完了: %2$s</string>
+    <string name="diary_entries_skipped">スキップ: %1$s</string>
 </resources>

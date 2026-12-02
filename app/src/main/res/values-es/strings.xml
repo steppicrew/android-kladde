@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="empty_state">Todavía no hay nada anotado.</string>
-    <string name="source_app">vía %1$s</string>
     <string name="tab_entries">Entradas</string>
     <string name="tab_routines">Rutinas</string>
-    <string name="done_entry">Hecho: %1$s</string>
     <string name="vault_setup_title">Cifra tus datos</string>
     <string name="vault_setup_text">A partir de ahora Kladde guarda todo cifrado en este teléfono. En el día a día se abre sola, con una clave que este teléfono guarda de forma segura. Necesitas tu frase de contraseña si el teléfono pierde esa clave (por ejemplo, tras un restablecimiento) y, más adelante, en otro teléfono. Después recibirás una clave de recuperación: un repuesto por si olvidas la frase de contraseña. Elige una frase de contraseña: una frase corta es fácil de recordar y difícil de adivinar.</string>
     <string name="vault_passphrase">Frase de contraseña</string>

@@ -87,4 +87,8 @@
         <item>5 üzerinden 4: dinlenmiş</item>
         <item>5 üzerinden 5: zinde</item>
     </string-array>
+    <string name="diary_entries_empty">Bu günlerde henüz bir şey kaydedilmedi.</string>
+    <string name="diary_entries_more">Daha fazla göster</string>
+    <string name="diary_entries_done">%1$s saatinde yapıldı: %2$s</string>
+    <string name="diary_entries_skipped">Atlandı: %1$s</string>
 </resources>

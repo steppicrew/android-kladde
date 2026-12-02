@@ -104,6 +104,18 @@ internal interface DataPointDao {
     @Query("SELECT * FROM data_points WHERE day = :day AND deleted = 0")
     fun observeDay(day: String): Flow<List<DataPointEntity>>
 
+    /** Day values of the days [fromDay] to [toDay], and other entries from [fromAt] to [toAt] (epoch ms). */
+    @Query(
+        "SELECT * FROM data_points WHERE deleted = 0 AND " +
+            "((day BETWEEN :fromDay AND :toDay) OR (day IS NULL AND at BETWEEN :fromAt AND :toAt))",
+    )
+    fun observeBetween(
+        fromDay: String,
+        toDay: String,
+        fromAt: Long,
+        toAt: Long,
+    ): Flow<List<DataPointEntity>>
+
     /** The days from [from] to [to] that have any day value. */
     @Query("SELECT DISTINCT day FROM data_points WHERE day BETWEEN :from AND :to AND deleted = 0")
     fun observeDaysWithValues(

@@ -87,4 +87,8 @@
         <item>4 dari 5: cukup tidur</item>
         <item>5 dari 5: segar bugar</item>
     </string-array>
+    <string name="diary_entries_empty">Belum ada yang dicatat pada hari-hari ini.</string>
+    <string name="diary_entries_more">Tampilkan lebih banyak</string>
+    <string name="diary_entries_done">Selesai pukul %1$s: %2$s</string>
+    <string name="diary_entries_skipped">Dilewati: %1$s</string>
 </resources>
