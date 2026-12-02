@@ -12,19 +12,20 @@ Agreed with the owner on 2026-12-01. The developer account is an older one, so G
       password-protected by default, a plaintext warning without; privacy policy and listing
       updated (2026-12-02). Import (a merge that only adds) the same day.
 - [x] **Name:** "Kladde", checked by the owner (Play Store, trademarks, domain) on 2026-12-02.
-- [ ] **Store listing:** new screenshots (Tag tab, routines, calendar, Health Connect) from the
+- [x] **Store listing** (published 2026-12-02, 17 languages, new screenshots in de/en): new screenshots (Tag tab, routines, calendar, Health Connect) from the
       emulator with demo data; texts checked against the shipped build (`title.txt`,
       `short-description.txt`, `full-description.txt`, all languages).
 - [ ] **Play Console declarations**, in the release that ships the behaviour:
   - [ ] *App access* → **Ja**, with reviewer instructions: no account; create a vault with any
         passphrase; fingerprint optional; the passphrase always unlocks.
-  - [ ] *Health Connect* declaration for reading sleep, texts in
+  - [x] *Health Connect* declaration for reading sleep (submitted 2026-12-02), texts in
         [play/health-connect-declaration.md](play/health-connect-declaration.md). Google reviews it
         by hand; or ship the first release without Health Connect.
   - [ ] *Data safety* stays **Nein** (nothing leaves the device): re-check against the build.
 - [x] **Version:** 1.0.0 (versionCode 2; code 1 was the internal test of 2026-11-28), release
       notes in every listing language under `app/src/main/play/release-notes/` (2026-12-02).
-- [ ] **Closed or internal test** of the exact release build (release signing; R8 stays off for
+- [x] **Closed or internal test** (1.0.0 on the internal track, promoted to production by the
+      owner on 2026-12-02, now in Google's review) of the exact release build (release signing; R8 stays off for
       v1, so nothing is stripped that reflection or Room needs) on the owner's phone and the
       emulator before promoting to production.
 
