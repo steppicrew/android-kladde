@@ -1,6 +1,6 @@
 Kladde est un carnet privé pour votre quotidien : une page du jour pour raconter votre journée, des routines qui vous font penser aux choses et des entrées venant d'autres applications. Tout reste sur votre téléphone, chiffré.
 
-Kladde est jeune. Sont prévus : vos propres suivis avec graphiques, des corrélations, l'export et une synchronisation chiffrée entre appareils.
+Kladde est jeune. Sont prévus : vos propres suivis avec graphiques, des corrélations et une synchronisation chiffrée entre appareils.
 
 PAGE DU JOUR
 • « Comment s'est passée votre journée ? » sous forme de note, plus vos propres mots
@@ -30,7 +30,7 @@ RAPPELS
 • Votre propre son de rappel
 
 ENTRÉES
-• Tout ce que vous avez coché ou noté, avec l'heure
+• Une carte par jour : la note, les champs et votre texte, puis ce que vous avez coché et les entrées d'autres applis, avec l'heure
 • Des valeurs d'autres applications, par ex. des boissons de « Steppi's Beer Counter » – seulement des applications que vous autorisez une par une, et qui peuvent seulement écrire, jamais lire
 
 PRIVÉ

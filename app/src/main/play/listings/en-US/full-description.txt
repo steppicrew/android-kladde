@@ -1,6 +1,6 @@
 Kladde is a private notebook for your everyday life: a day page for how your day went, routines that remind you, and entries from other apps. Everything stays on your phone, encrypted.
 
-Kladde is young. Your own trackers with charts, correlations, export and encrypted sync between devices are planned.
+Kladde is young. Your own trackers with charts, correlations and encrypted sync between devices are planned.
 
 DAY PAGE
 • "How was your day?" as a rating, plus your own words
@@ -30,7 +30,7 @@ REMINDERS
 • Your own reminder sound
 
 ENTRIES
-• Everything you ticked off or noted, with its time
+• One card per day: the rating, the fields and your text, then what you ticked off and entries from other apps, by time
 • Values from other apps, e.g. drinks from "Steppi's Beer Counter" – only from apps you allow one by one, and they can only write, never read
 
 PRIVATE

@@ -1,6 +1,6 @@
 Kladde gündelik hayatın için özel bir defter: gününün nasıl geçtiği için bir gün sayfası, sana hatırlatan rutinler ve diğer uygulamalardan gelen kayıtlar. Her şey telefonunda, şifreli kalır.
 
-Kladde yeni. Grafikli kendi takipçilerin, ilişkiler, dışa aktarma ve cihazlar arasında şifreli eşitleme planlanıyor.
+Kladde yeni. Grafikli kendi takipçilerin, ilişkiler ve cihazlar arasında şifreli eşitleme planlanıyor.
 
 GÜN SAYFASI
 • Puan olarak “Günün nasıl geçti?” ve kendi sözlerin
@@ -30,7 +30,7 @@ HATIRLATICILAR
 • Kendi hatırlatıcı sesin
 
 KAYITLAR
-• İşaretlediğin veya not ettiğin her şey, saatiyle
+• Her gün için bir kart: puan, alanlar ve metnin, ardından işaretlediklerin ve diğer uygulamalardan gelen kayıtlar, saatiyle
 • Diğer uygulamalardan değerler, örn. “Steppi's Beer Counter”dan içecekler – yalnızca tek tek izin verdiğin ve yalnızca yazabilen, asla okuyamayan uygulamalardan
 
 ÖZEL

@@ -1,6 +1,6 @@
 Kladde ist ein privates Notizbuch für deinen Alltag: eine Tagesseite für deinen Tag, Routinen, die dich erinnern, und Einträge aus anderen Apps. Alles bleibt auf deinem Handy, verschlüsselt.
 
-Kladde ist noch jung. Eigene Werte mit Diagrammen, Zusammenhänge, Export und verschlüsselte Synchronisierung zwischen Geräten sind geplant.
+Kladde ist noch jung. Eigene Werte mit Diagrammen, Zusammenhänge und verschlüsselte Synchronisierung zwischen Geräten sind geplant.
 
 TAGESSEITE
 • „Wie war dein Tag?“ als Bewertung, dazu deine eigenen Worte
@@ -30,7 +30,7 @@ ERINNERUNGEN
 • Dein eigener Erinnerungston
 
 EINTRÄGE
-• Alles, was du abgehakt oder notiert hast, mit Uhrzeit
+• Eine Karte pro Tag: die Bewertung, die Felder und dein Text, dann was du abgehakt hast und Einträge aus anderen Apps, nach Uhrzeit
 • Werte aus anderen Apps, etwa Getränke aus „Steppi's Beer Counter“ – nur von Apps, die du einzeln erlaubst, und die nur schreiben, nie lesen können
 
 PRIVAT

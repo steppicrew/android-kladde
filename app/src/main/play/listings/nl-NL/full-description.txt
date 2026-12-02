@@ -1,6 +1,6 @@
 Kladde is een privénotitieboek voor je dagelijks leven: een dagpagina voor hoe je dag was, routines die je herinneren en items uit andere apps. Alles blijft op je telefoon, versleuteld.
 
-Kladde is jong. Gepland zijn eigen trackers met grafieken, verbanden, export en versleutelde synchronisatie tussen apparaten.
+Kladde is jong. Gepland zijn eigen trackers met grafieken, verbanden en versleutelde synchronisatie tussen apparaten.
 
 DAGPAGINA
 • ‘Hoe was je dag?’ als beoordeling, plus je eigen woorden
@@ -30,7 +30,7 @@ HERINNERINGEN
 • Je eigen herinneringsgeluid
 
 ITEMS
-• Alles wat je afvinkte of noteerde, met tijd
+• Eén kaart per dag: de beoordeling, de velden en je tekst, daarna wat je afvinkte en items uit andere apps, met tijd
 • Waarden uit andere apps, bijv. drankjes uit ‘Steppi's Beer Counter’ – alleen van apps die je één voor één toestaat, en die alleen kunnen schrijven, nooit lezen
 
 PRIVÉ

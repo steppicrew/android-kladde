@@ -1,6 +1,6 @@
 Kladde adalah buku catatan pribadi untuk keseharian Anda: halaman hari untuk mencatat bagaimana hari Anda, rutinitas yang mengingatkan Anda, dan catatan dari aplikasi lain. Semuanya tetap terenkripsi di ponsel Anda.
 
-Kladde masih baru. Yang direncanakan: pelacak sendiri dengan grafik, korelasi, ekspor, dan sinkronisasi terenkripsi antarperangkat.
+Kladde masih baru. Yang direncanakan: pelacak sendiri dengan grafik, korelasi, dan sinkronisasi terenkripsi antarperangkat.
 
 Halaman hari
 • “Bagaimana hari Anda?” sebagai penilaian, ditambah kata-kata Anda sendiri
@@ -30,7 +30,7 @@ Pengingat
 • Suara pengingat pilihan Anda
 
 Catatan
-• Semua yang Anda tandai atau catat, beserta waktunya
+• Satu kartu per hari: penilaian, kolom, dan tulisan Anda, lalu yang Anda tandai dan catatan dari aplikasi lain, beserta waktunya
 • Nilai dari aplikasi lain, mis. minuman dari “Steppi's Beer Counter” – hanya dari aplikasi yang Anda izinkan satu per satu, yang hanya bisa menulis, tidak membaca
 
 Pribadi

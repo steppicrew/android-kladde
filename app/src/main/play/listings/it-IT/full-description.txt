@@ -1,6 +1,6 @@
 Kladde è un quaderno privato per la tua vita di tutti i giorni: una pagina del giorno per raccontare com'è andata, routine che ti ricordano le cose e voci da altre app. Tutto resta sul tuo telefono, cifrato.
 
-Kladde è giovane. Sono previsti tracker personali con grafici, correlazioni, esportazione e sincronizzazione cifrata tra dispositivi.
+Kladde è giovane. Sono previsti tracker personali con grafici, correlazioni e sincronizzazione cifrata tra dispositivi.
 
 PAGINA DEL GIORNO
 • «Com'è andata la tua giornata?» come valutazione, più parole tue
@@ -30,7 +30,7 @@ PROMEMORIA
 • Il tuo suono di promemoria
 
 VOCI
-• Tutto ciò che hai spuntato o annotato, con l'orario
+• Una scheda per giorno: la valutazione, i campi e il tuo testo, poi ciò che hai spuntato e le voci di altre app, con l'orario
 • Valori da altre app, ad es. bevande da «Steppi's Beer Counter» – solo da app che consenti una per una, e che possono solo scrivere, mai leggere
 
 PRIVATO

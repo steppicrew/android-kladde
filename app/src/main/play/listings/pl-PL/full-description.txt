@@ -1,6 +1,6 @@
 Kladde to prywatny notes na co dzień: strona dnia o tym, jak minął Ci dzień, rutyny, które przypominają, i wpisy z innych aplikacji. Wszystko zostaje na Twoim telefonie, zaszyfrowane.
 
-Kladde jest młoda. Planowane są własne rejestry z wykresami, zależności, eksport i szyfrowana synchronizacja między urządzeniami.
+Kladde jest młoda. Planowane są własne rejestry z wykresami, zależności i szyfrowana synchronizacja między urządzeniami.
 
 STRONA DNIA
 • „Jak minął Ci dzień?” jako ocena, plus własne słowa
@@ -30,7 +30,7 @@ PRZYPOMNIENIA
 • Własny dźwięk przypomnienia
 
 WPISY
-• Wszystko, co odhaczyłeś lub zapisałeś, z godziną
+• Jedna karta na dzień: ocena, pola i Twój tekst, potem to, co odhaczyłeś, i wpisy z innych aplikacji, z godziną
 • Wartości z innych aplikacji, np. napoje ze „Steppi's Beer Counter” – tylko z aplikacji, na które pozwolisz pojedynczo, i które mogą tylko zapisywać, nigdy czytać
 
 PRYWATNIE
