@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diary_rating_field">Jak minął Ci dzień?</string>
+    <string name="diary_text">Własnymi słowami</string>
+    <string name="diary_today">Dziś, %1$s</string>
+    <string name="diary_yes">Tak</string>
+    <string name="diary_no">Nie</string>
+    <string name="diary_no_fields">Dodaj własne pola, np. „Późny posiłek” albo „Kawa”, aby zapisywać je codziennie.</string>
+    <string name="diary_manage_fields">Zarządzaj polami</string>
+    <string name="diary_fields">Twoje pola</string>
+    <string name="diary_fields_hint">Są pytane na stronie dnia. Ocena idzie od 1 (najgorzej) do 5 (najlepiej), pokazana jako liczby, pogoda lub buźki.</string>
+    <string name="diary_field_add">Dodaj pole</string>
+    <string name="diary_field_new">Nowe pole</string>
+    <string name="diary_field_change">Zmień pole</string>
+    <string name="diary_field_name">Nazwa</string>
+    <string name="diary_field_unit">Jednostka (opcjonalnie)</string>
+    <string name="diary_field_remove">Nie pytaj więcej</string>
+    <string name="diary_field_remove_hint">Zapisane dotąd wartości zostają zachowane.</string>
+    <string name="diary_type_rating">Ocena</string>
+    <string name="diary_type_number">Liczba</string>
+    <string name="diary_type_yes_no">Tak / nie</string>
+    <string name="diary_type_text">Tekst</string>
+    <string name="diary_save">Zapisz</string>
+    <string name="diary_cancel">Anuluj</string>
+    <string name="diary_back">Wstecz</string>
+    <string-array name="diary_weather">
+        <item>1 z 5: burza</item>
+        <item>2 z 5: deszcz</item>
+        <item>3 z 5: pochmurno</item>
+        <item>4 z 5: częściowo słonecznie</item>
+        <item>5 z 5: słonecznie</item>
+    </string-array>
+    <string name="diary_day_before">Dzień wcześniej</string>
+    <string name="diary_day_after">Dzień później</string>
+    <string name="diary_field_look">Wygląd</string>
+    <string-array name="diary_numbers">
+        <item>1 z 5</item>
+        <item>2 z 5</item>
+        <item>3 z 5</item>
+        <item>4 z 5</item>
+        <item>5 z 5</item>
+    </string-array>
+    <string-array name="diary_faces">
+        <item>1 z 5: fatalnie</item>
+        <item>2 z 5: smutno</item>
+        <item>3 z 5: neutralnie</item>
+        <item>4 z 5: zadowolony</item>
+        <item>5 z 5: szczęśliwy</item>
+    </string-array>
+    <string name="diary_complete">Zakończ dzień</string>
+    <string name="diary_complete_hint">Także z pustymi polami: dzień dostaje ✓, a powiązane z nim przypomnienie nie przychodzi.</string>
+    <string name="diary_completed">✓ Dzień zakończony</string>
+    <string name="diary_reopen">Otwórz ponownie</string>
+    <string name="diary_state_completed">zakończony</string>
+    <string name="diary_state_started">rozpoczęty</string>
+    <string name="diary_state_empty">jeszcze nic</string>
+    <string name="diary_weather_add">Dodaj pogodę dnia</string>
+    <string name="diary_weather_add_hint">Trzy pola: niebo, najniższa i najwyższa temperatura, wpisywane ręcznie.</string>
+    <string name="diary_weather_sky">Pogoda</string>
+    <string name="diary_weather_low">Najniższa temperatura</string>
+    <string name="diary_weather_high">Najwyższa temperatura</string>
+    <string name="diary_type_sky">Niebo</string>
+    <string-array name="diary_sky">
+        <item>słonecznie</item>
+        <item>częściowe zachmurzenie</item>
+        <item>pochmurno</item>
+        <item>mgła</item>
+        <item>deszcz</item>
+        <item>śnieg</item>
+        <item>burza</item>
+    </string-array>
+    <string name="diary_sleep">Sen</string>
+    <string name="diary_sleep_add">Dodaj pola snu</string>
+    <string name="diary_sleep_duration">Sen</string>
+    <string name="diary_sleep_quality">Jakość snu</string>
+    <string name="diary_sleep_connect">Przejmij sen z Health Connect</string>
+    <string name="diary_sleep_connect_hint">Opcjonalnie. Kladde prosi Health Connect o pozwolenie tylko na odczyt snu. Gdy otworzysz dzień, przejmuje noc, która zakończyła się tego dnia: jak długo spałeś oraz ocenę jakości z udziału snu głębokiego (1 poniżej 8 %, 5 od 20 %), jeśli Twoja aplikacja snu zapisuje fazy. Możesz zmienić oba; zmieniona lub wyczyszczona wartość zostaje tak, jak ją zostawiłeś.</string>
+    <string name="diary_sleep_allowed">Sen jest przejmowany z Health Connect, gdy otwierasz dzień. Pozwolenie możesz sprawdzić lub cofnąć w Health Connect.</string>
+    <string name="diary_sleep_settings">Otwórz Health Connect</string>
+    <string name="diary_sleep_unavailable">Health Connect nie jest dostępny na tym urządzeniu, więc sen można wpisać tylko ręcznie.</string>
+    <string name="diary_source_health_connect">Z Health Connect (%1$s)</string>
+    <string name="diary_source_health_connect_edited">Z Health Connect (%1$s), zmienione ręcznie</string>
+    <string-array name="diary_sleepy">
+        <item>1 z 5: rozbity</item>
+        <item>2 z 5: zmęczony</item>
+        <item>3 z 5: tak sobie</item>
+        <item>4 z 5: wyspany</item>
+        <item>5 z 5: wypoczęty</item>
+    </string-array>
+</resources>

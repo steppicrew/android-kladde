@@ -1,0 +1,40 @@
+Kladde is een privénotitieboek voor je dagelijks leven: een dagpagina voor hoe je dag was, routines die je herinneren en items uit andere apps. Alles blijft op je telefoon, versleuteld.
+
+Kladde is jong. Gepland zijn eigen trackers met grafieken, verbanden, export en versleutelde synchronisatie tussen apparaten.
+
+DAGPAGINA
+• ‘Hoe was je dag?’ als beoordeling, plus je eigen woorden
+• Je eigen velden: beoordelingen, getallen met eenheid, ja/nee of tekst – bijv. ‘laat gegeten’, ‘koffie: 3 kopjes’
+• Beoordelingen als cijfers, weer, gezichtjes of hoe uitgerust je je voelt
+• Het weer van de dag, met de hand: lucht, laagste en hoogste temperatuur
+• Slaap: zelf invullen of uit Health Connect overnemen als je dat toestaat – duur en een kwaliteitsbeoordeling op basis van je diepe slaap, met de app waar hij vandaan komt
+• Een strook van de laatste vier weken toont welke dagen afgerond, begonnen of nog leeg zijn
+• ‘Dag afronden’, ook met lege velden
+• ‘Dag vastleggen’ direct vanaf het app-pictogram
+
+ROUTINES
+• Dagelijks, op gekozen weekdagen, om de paar dagen, maandelijks (‘1e en 3e maandag’, ‘laatste dag van de maand’) of jaarlijks (‘1–12 december’)
+• Met of zonder tijd – afvinken, of gewoon laten gebeuren, zoals een afspraak
+• Voorwaarden: ‘sporten, maar niet op dagen met koorrepetitie’ – gaat het koor niet door, dan is het sporten terug
+• Losse dagen verplaatsen of annuleren, of een extra dag toevoegen
+• Pauzes en vakanties voor alle routines of maar een paar, ook voor groepen zoals ‘Werk’
+• Een rooster wijzigen vanaf een datum, zonder het verleden te herschrijven
+• Tijdzones: ‘18:00 waar ik ook ben’ of vast ‘18:00 Berlijnse tijd’ op reis
+• Weergaven: lijst, week of maand, en een lijst van alle routines
+• Desgewenst in een eigen agenda van Kladde op je telefoon
+
+HERINNERINGEN
+• Op het tijdstip of 5 tot 60 minuten van tevoren, op de minuut als je dat toestaat
+• ‘Gedaan’, ‘Overslaan’ en ‘Over 10 min’ direct in de melding
+• Een dagelijkse herinnering voor je dagpagina die wegblijft als de dag is afgerond
+• Je eigen herinneringsgeluid
+
+ITEMS
+• Alles wat je afvinkte of noteerde, met tijd
+• Waarden uit andere apps, bijv. drankjes uit ‘Steppi's Beer Counter’ – alleen van apps die je één voor één toestaat, en die alleen kunnen schrijven, nooit lezen
+
+PRIVÉ
+• Kladde heeft geen internettoestemming: je gegevens kunnen je telefoon niet verlaten
+• De database is versleuteld en opent alleen met een sleutel uit de beveiligde hardware van je telefoon, je wachtzin of je herstelsleutel
+• Geen advertenties, geen analyse, geen crashrapporten, geen account, geen cloudback-up
+• Privacybeleid: https://steppicrew.github.io/android-kladde/

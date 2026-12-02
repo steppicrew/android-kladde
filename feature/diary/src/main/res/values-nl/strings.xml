@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diary_rating_field">Hoe was je dag?</string>
+    <string name="diary_text">In je eigen woorden</string>
+    <string name="diary_today">Vandaag, %1$s</string>
+    <string name="diary_yes">Ja</string>
+    <string name="diary_no">Nee</string>
+    <string name="diary_no_fields">Voeg je eigen velden toe, zoals ‘Laat gegeten’ of ‘Koffie’, om ze elke dag te noteren.</string>
+    <string name="diary_manage_fields">Velden beheren</string>
+    <string name="diary_fields">Je velden</string>
+    <string name="diary_fields_hint">Ze worden gevraagd op de dagpagina. Een beoordeling gaat van 1 (slechtst) tot 5 (best), getoond als cijfers, weer of gezichtjes.</string>
+    <string name="diary_field_add">Veld toevoegen</string>
+    <string name="diary_field_new">Nieuw veld</string>
+    <string name="diary_field_change">Veld wijzigen</string>
+    <string name="diary_field_name">Naam</string>
+    <string name="diary_field_unit">Eenheid (optioneel)</string>
+    <string name="diary_field_remove">Niet meer vragen</string>
+    <string name="diary_field_remove_hint">De waarden die je tot nu toe noteerde, blijven bewaard.</string>
+    <string name="diary_type_rating">Beoordeling</string>
+    <string name="diary_type_number">Getal</string>
+    <string name="diary_type_yes_no">Ja / nee</string>
+    <string name="diary_type_text">Tekst</string>
+    <string name="diary_save">Opslaan</string>
+    <string name="diary_cancel">Annuleren</string>
+    <string name="diary_back">Terug</string>
+    <string-array name="diary_weather">
+        <item>1 van 5: onweer</item>
+        <item>2 van 5: regen</item>
+        <item>3 van 5: bewolkt</item>
+        <item>4 van 5: half zonnig</item>
+        <item>5 van 5: zonnig</item>
+    </string-array>
+    <string name="diary_day_before">Dag ervoor</string>
+    <string name="diary_day_after">Dag erna</string>
+    <string name="diary_field_look">Weergave</string>
+    <string-array name="diary_numbers">
+        <item>1 van 5</item>
+        <item>2 van 5</item>
+        <item>3 van 5</item>
+        <item>4 van 5</item>
+        <item>5 van 5</item>
+    </string-array>
+    <string-array name="diary_faces">
+        <item>1 van 5: ellendig</item>
+        <item>2 van 5: verdrietig</item>
+        <item>3 van 5: neutraal</item>
+        <item>4 van 5: tevreden</item>
+        <item>5 van 5: blij</item>
+    </string-array>
+    <string name="diary_complete">Dag afronden</string>
+    <string name="diary_complete_hint">Ook met lege velden: de dag krijgt een ✓, en een herinnering die eraan gekoppeld is, blijft weg.</string>
+    <string name="diary_completed">✓ Dag afgerond</string>
+    <string name="diary_reopen">Weer openen</string>
+    <string name="diary_state_completed">afgerond</string>
+    <string name="diary_state_started">begonnen</string>
+    <string name="diary_state_empty">nog niets</string>
+    <string name="diary_weather_add">Het weer van de dag toevoegen</string>
+    <string name="diary_weather_add_hint">Drie velden: de lucht, de laagste en de hoogste temperatuur, met de hand ingevuld.</string>
+    <string name="diary_weather_sky">Weer</string>
+    <string name="diary_weather_low">Laagste temperatuur</string>
+    <string name="diary_weather_high">Hoogste temperatuur</string>
+    <string name="diary_type_sky">Lucht</string>
+    <string-array name="diary_sky">
+        <item>zonnig</item>
+        <item>half bewolkt</item>
+        <item>bewolkt</item>
+        <item>mist</item>
+        <item>regen</item>
+        <item>sneeuw</item>
+        <item>onweer</item>
+    </string-array>
+    <string name="diary_sleep">Slaap</string>
+    <string name="diary_sleep_add">Slaapvelden toevoegen</string>
+    <string name="diary_sleep_duration">Slaap</string>
+    <string name="diary_sleep_quality">Slaapkwaliteit</string>
+    <string name="diary_sleep_connect">Slaap uit Health Connect overnemen</string>
+    <string name="diary_sleep_connect_hint">Optioneel. Kladde vraagt Health Connect alleen om slaap te mogen lezen. Als je een dag opent, neemt Kladde de nacht over die op die dag eindigde: hoe lang je sliep, en een kwaliteitsbeoordeling op basis van het aandeel diepe slaap (1 onder 8 %, 5 vanaf 20 %), als je slaap-app slaapfasen vastlegt. Je kunt beide wijzigen; een waarde die je wijzigde of wiste, blijft zoals je hem liet.</string>
+    <string name="diary_sleep_allowed">Slaap wordt uit Health Connect overgenomen als je een dag opent. Je kunt de toestemming in Health Connect bekijken of intrekken.</string>
+    <string name="diary_sleep_settings">Health Connect openen</string>
+    <string name="diary_sleep_unavailable">Health Connect is niet beschikbaar op dit apparaat, dus slaap kan alleen met de hand worden ingevuld.</string>
+    <string name="diary_source_health_connect">Uit Health Connect (%1$s)</string>
+    <string name="diary_source_health_connect_edited">Uit Health Connect (%1$s), met de hand gewijzigd</string>
+    <string-array name="diary_sleepy">
+        <item>1 van 5: gesloopt</item>
+        <item>2 van 5: moe</item>
+        <item>3 van 5: gaat wel</item>
+        <item>4 van 5: uitgerust</item>
+        <item>5 van 5: fris en fit</item>
+    </string-array>
+</resources>

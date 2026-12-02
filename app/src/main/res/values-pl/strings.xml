@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_state">Jeszcze nic nie zapisano.</string>
+    <string name="source_app">przez %1$s</string>
+    <string name="tab_entries">Wpisy</string>
+    <string name="tab_routines">Rutyny</string>
+    <string name="done_entry">Zrobione: %1$s</string>
+    <string name="vault_setup_title">Zaszyfruj swoje dane</string>
+    <string name="vault_setup_text">Od teraz Kladde przechowuje wszystko na tym telefonie w postaci zaszyfrowanej. Na co dzień otwiera się sama, kluczem, który ten telefon bezpiecznie przechowuje. Hasło frazowe jest potrzebne, jeśli telefon straci ten klucz (na przykład po resecie), a później także na innym telefonie. Następnie otrzymasz klucz odzyskiwania: zapas na wypadek, gdybyś zapomniał hasła. Wybierz hasło frazowe: krótkie zdanie łatwo zapamiętać, a trudno odgadnąć.</string>
+    <string name="vault_passphrase">Hasło frazowe</string>
+    <string name="vault_passphrase_repeat">Powtórz hasło frazowe</string>
+    <string name="vault_passphrase_short">Co najmniej %1$d znaków</string>
+    <string name="vault_passphrase_mismatch">Oba się nie zgadzają</string>
+    <string name="vault_create">Zaszyfruj</string>
+    <string name="vault_working">Chwileczkę…</string>
+    <string name="vault_recovery_title">Twój klucz odzyskiwania</string>
+    <string name="vault_recovery_text">Zastępuje hasło frazowe, jeśli je zapomnisz: dzięki niemu otworzysz Kladde i wybierzesz nowe. Zapisz go w menedżerze haseł albo zanotuj, z dala od telefonu. Jest pokazywany tylko teraz. Bez hasła i klucza odzyskiwania nikt nie odzyska Twoich danych, nawet twórca aplikacji.</string>
+    <string name="vault_recovery_written">Zapisałem go w bezpiecznym miejscu</string>
+    <string name="vault_done">Gotowe: uruchom Kladde ponownie</string>
+    <string name="vault_unlock_title">Odblokuj Kladde</string>
+    <string name="vault_locked_text">Klucz Kladde na tym telefonie zniknął, na przykład po resecie telefonu. Wpisz hasło frazowe lub klucz odzyskiwania.</string>
+    <string name="vault_unlock">Odblokuj</string>
+    <string name="vault_device_unlock">Odcisk palca lub blokada ekranu</string>
+    <string name="vault_use_recovery">Użyj klucza odzyskiwania</string>
+    <string name="vault_use_passphrase">Użyj hasła frazowego</string>
+    <string name="vault_recovery_key">Klucz odzyskiwania</string>
+    <string name="vault_wrong_passphrase">Nieprawidłowe hasło frazowe</string>
+    <string name="vault_mistyped_recovery">W kluczu jest literówka: sprawdź każdą grupę</string>
+    <string name="vault_wrong_recovery">To nie jest klucz odzyskiwania tej Kladde</string>
+    <string name="vault_failed">Nie udało się otworzyć Kladde</string>
+    <string name="vault_new_passphrase_title">Wybierz nowe hasło frazowe</string>
+    <string name="vault_save">Zapisz</string>
+    <string name="vault_recovery_copy">Kopiuj</string>
+    <string name="vault_recovery_copied">Skopiowano</string>
+    <string name="vault_recovery_copied_hint">Wklej go teraz do menedżera haseł. Kladde wyczyści schowek, gdy dotkniesz „Gotowe”.</string>
+    <string name="vault_new_recovery_title">Nowy klucz odzyskiwania</string>
+    <string name="vault_new_recovery_text">Klucz odzyskiwania zastępuje hasło frazowe, jeśli je zapomnisz. Kladde tworzy nowy i pokazuje go jeden raz; stary przestaje działać. Twoje dane i hasło pozostają bez zmian. Najpierw wpisz hasło frazowe.</string>
+    <string name="vault_new_recovery_create">Utwórz nowy klucz</string>
+    <string name="vault_cancel">Anuluj</string>
+    <string name="menu">Menu</string>
+    <string name="vault_finished">Gotowe</string>
+    <string name="tab_day">Dzień</string>
+    <string name="shortcut_day">Zapisz dzień</string>
+    <string name="health_policy_link">Pełna polityka prywatności: steppicrew.github.io/android-kladde</string>
+    <string name="health_close">Zamknij</string>
+</resources>

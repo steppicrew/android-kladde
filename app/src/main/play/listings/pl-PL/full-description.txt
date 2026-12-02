@@ -1,0 +1,40 @@
+Kladde to prywatny notes na co dzień: strona dnia o tym, jak minął Ci dzień, rutyny, które przypominają, i wpisy z innych aplikacji. Wszystko zostaje na Twoim telefonie, zaszyfrowane.
+
+Kladde jest młoda. Planowane są własne rejestry z wykresami, zależności, eksport i szyfrowana synchronizacja między urządzeniami.
+
+STRONA DNIA
+• „Jak minął Ci dzień?” jako ocena, plus własne słowa
+• Własne pola: oceny, liczby z jednostką, tak/nie lub tekst – np. „późny posiłek”, „kawa: 3 filiżanki”
+• Oceny jako liczby, pogoda, buźki albo to, jak bardzo jesteś wyspany
+• Pogoda dnia, wpisywana ręcznie: niebo, najniższa i najwyższa temperatura
+• Sen: wpisz sam albo przejmij z Health Connect, jeśli na to pozwolisz – czas trwania i ocena jakości ze snu głębokiego, z aplikacją, z której pochodzi
+• Pasek ostatnich czterech tygodni pokazuje, które dni są zakończone, rozpoczęte lub jeszcze puste
+• „Zakończ dzień”, także z pustymi polami
+• „Zapisz dzień” prosto z ikony aplikacji
+
+RUTYNY
+• Codziennie, w wybrane dni tygodnia, co kilka dni, co miesiąc („1. i 3. poniedziałek”, „ostatni dzień miesiąca”) lub co roku („1–12 grudnia”)
+• Z godziną lub bez – do odhaczenia albo po prostu się dzieją, jak spotkanie
+• Warunki: „sport, ale nie w dni próby chóru” – gdy próba odpada, sport wraca
+• Przenoś lub odwołuj pojedyncze dni albo dodaj dodatkowy
+• Przerwy i urlopy dla wszystkich rutyn lub tylko niektórych, także dla grup jak „Praca”
+• Zmieniaj harmonogram od wybranej daty, bez przepisywania przeszłości
+• Strefy czasowe: „18:00, gdziekolwiek jestem” albo stale „18:00 czasu berlińskiego” w podróży
+• Widoki: lista, tydzień lub miesiąc oraz lista wszystkich rutyn
+• Opcjonalnie we własnym kalendarzu Kladde na telefonie
+
+PRZYPOMNIENIA
+• O czasie lub 5 do 60 minut wcześniej, co do minuty, jeśli na to pozwolisz
+• „Zrobione”, „Pomiń” i „Za 10 min” prosto w powiadomieniu
+• Codzienne przypomnienie o stronie dnia, które nie przychodzi, gdy dzień jest zakończony
+• Własny dźwięk przypomnienia
+
+WPISY
+• Wszystko, co odhaczyłeś lub zapisałeś, z godziną
+• Wartości z innych aplikacji, np. napoje ze „Steppi's Beer Counter” – tylko z aplikacji, na które pozwolisz pojedynczo, i które mogą tylko zapisywać, nigdy czytać
+
+PRYWATNIE
+• Kladde nie ma uprawnienia do internetu: Twoje dane nie mogą opuścić telefonu
+• Baza danych jest zaszyfrowana i otwiera się tylko kluczem z bezpiecznego sprzętu telefonu, hasłem frazowym lub kluczem odzyskiwania
+• Bez reklam, bez analityki, bez raportów awarii, bez konta, bez kopii w chmurze
+• Polityka prywatności: https://steppicrew.github.io/android-kladde/

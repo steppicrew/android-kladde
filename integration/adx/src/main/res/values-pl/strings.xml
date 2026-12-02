@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adx_connect_title">%1$s chce zapisywać w Kladde</string>
+    <string name="adx_connect_explainer">Może tylko dodawać, zmieniać i usuwać własne wpisy. Nie może niczego odczytać w Kladde. Możesz to w każdej chwili cofnąć.</string>
+    <string name="adx_connect_stream">%1$s (%2$s)</string>
+    <string name="adx_connect_new_tracker">Nowy rejestr „%1$s”</string>
+    <string name="adx_connect_existing_tracker">Dodaj do „%1$s”</string>
+    <string name="adx_connect_new_tracker_name">Nazwa nowego rejestru</string>
+    <string name="adx_connect_name_empty">Wpisz nazwę</string>
+    <string name="adx_connect_name_taken">Inny rejestr ma już tę nazwę</string>
+    <string name="adx_connect_tracker_of_app">%1$s (z %2$s)</string>
+    <string name="adx_connect_decline">Nie zezwalaj</string>
+    <string name="adx_connect_unsupported">Kladde nie umie jeszcze zapisywać tego rodzaju danych.</string>
+    <string name="adx_connect_allow">Zezwól</string>
+    <string name="adx_connect_cancel">Anuluj</string>
+    <string name="adx_connect_locked">Najpierw odblokuj Kladde, potem spróbuj ponownie.</string>
+    <string name="adx_connect_more_title">%1$s chce zapisywać więcej w Kladde</string>
+    <string name="adx_connect_again_title">%1$s łączy się ponownie</string>
+    <string name="adx_connect_settled">Już skonfigurowane</string>
+    <string name="adx_connect_settled_into">%1$s → %2$s</string>
+    <string name="adx_connect_settled_declined">%1$s: niedozwolone</string>
+    <string name="adx_connect_change">Zmień</string>
+    <string name="adx_connect_stream_subs">Zawiera: %1$s</string>
+    <string name="adx_connect_close">Zamknij</string>
+    <string name="adx_connect_labels_note">Jeśli wyśle rodzaj wpisu, którego Kladde jeszcze nie zna, Kladde zapyta Cię, co to jest, powiadomieniem, jeśli na nie zezwalasz.</string>
+    <string name="adx_labels_title">Nowe rodzaje wpisów</string>
+    <string name="adx_labels_explainer">Inna aplikacja wysłała je po raz pierwszy. Nadaj im nazwę i określ, czym są, albo je zignoruj; i tak są liczone.</string>
+    <string name="adx_labels_sent_as">Wysłane jako „%1$s”</string>
+    <string name="adx_labels_from">%1$s · z %2$s</string>
+    <string name="adx_labels_name">Nazwa</string>
+    <string name="adx_labels_name_taken">Inny rodzaj wpisu %1$s ma już tę nazwę</string>
+    <string name="adx_labels_kind_alcoholic">Z alkoholem</string>
+    <string name="adx_labels_kind_non_alcoholic">Bezalkoholowe</string>
+    <string name="adx_labels_kind_values">Z wartościami</string>
+    <string name="adx_labels_kind_count_only">Tylko licz</string>
+    <string name="adx_labels_values_hint">Używane dla wpisów, które przychodzą bez własnych wartości.</string>
+    <string name="adx_labels_not_a_number">Wpisz liczbę</string>
+    <string name="adx_labels_save">Zapisz</string>
+    <string name="adx_labels_ignore">Ignoruj</string>
+    <string name="adx_labels_done">Nie ma nic więcej do sprawdzenia.</string>
+    <string name="adx_labels_close">Zamknij</string>
+    <string name="adx_labels_locked">Najpierw odblokuj Kladde.</string>
+    <plurals name="adx_labels_badge">
+        <item quantity="one">%d nowy rodzaj wpisu do sprawdzenia</item>
+        <item quantity="few">%d nowe rodzaje wpisów do sprawdzenia</item>
+        <item quantity="many">%d nowych rodzajów wpisów do sprawdzenia</item>
+        <item quantity="other">%d nowego rodzaju wpisów do sprawdzenia</item>
+    </plurals>
+    <string name="adx_attr_volume_ml">Objętość (ml)</string>
+    <string name="adx_attr_abv_pct" formatted="false">Alkohol (% obj.)</string>
+    <string name="adx_attr_alcohol_g">Czysty alkohol (g)</string>
+    <string name="adx_attr_kcal">Energia (kcal)</string>
+    <string name="adx_attr_caffeine_mg">Kofeina (mg)</string>
+    <string name="adx_attr_protein_g">Białko (g)</string>
+    <string name="adx_attr_carbs_g">Węglowodany (g)</string>
+    <string name="adx_attr_fat_g">Tłuszcz (g)</string>
+    <string name="adx_attr_fibre_g">Błonnik (g)</string>
+    <string name="adx_label_channel">Nowe rodzaje wpisów</string>
+    <string name="adx_label_channel_description">Gdy inna aplikacja wyśle rodzaj wpisu, którego Kladde jeszcze nie zna</string>
+    <string name="adx_label_notification_title">Nowy rodzaj wpisu z %1$s</string>
+    <string name="adx_label_notification_text">„%1$s” w %2$s: co to jest?</string>
+    <string name="adx_label_notification_public">Nowy rodzaj wpisu do sprawdzenia</string>
+    <string name="adx_label_specify">Określ</string>
+    <plurals name="adx_label_summary">
+        <item quantity="one">%d nowy rodzaj wpisu</item>
+        <item quantity="few">%d nowe rodzaje wpisów</item>
+        <item quantity="many">%d nowych rodzajów wpisów</item>
+        <item quantity="other">%d nowego rodzaju wpisów</item>
+    </plurals>
+</resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_state">Nog niets genoteerd.</string>
+    <string name="source_app">via %1$s</string>
+    <string name="tab_entries">Items</string>
+    <string name="tab_routines">Routines</string>
+    <string name="done_entry">Gedaan: %1$s</string>
+    <string name="vault_setup_title">Versleutel je gegevens</string>
+    <string name="vault_setup_text">Vanaf nu bewaart Kladde alles versleuteld op deze telefoon. Dagelijks opent hij vanzelf, met een sleutel die deze telefoon veilig bewaart. Je hebt je wachtzin nodig als de telefoon die sleutel kwijtraakt (bijvoorbeeld na een reset) en later op een andere telefoon. Daarna krijg je een herstelsleutel: een reserve voor als je de wachtzin vergeet. Kies een wachtzin: een korte zin is makkelijk te onthouden en moeilijk te raden.</string>
+    <string name="vault_passphrase">Wachtzin</string>
+    <string name="vault_passphrase_repeat">Wachtzin nogmaals</string>
+    <string name="vault_passphrase_short">Minstens %1$d tekens</string>
+    <string name="vault_passphrase_mismatch">De twee komen niet overeen</string>
+    <string name="vault_create">Versleutelen</string>
+    <string name="vault_working">Een moment…</string>
+    <string name="vault_recovery_title">Je herstelsleutel</string>
+    <string name="vault_recovery_text">Hij vervangt je wachtzin als je die vergeet: daarmee open je Kladde en kies je een nieuwe. Bewaar hem in je wachtwoordbeheerder of schrijf hem op, apart van de telefoon. Hij wordt alleen nu getoond. Zonder wachtzin en herstelsleutel kan niemand je gegevens terughalen, ook de ontwikkelaar niet.</string>
+    <string name="vault_recovery_written">Ik heb hem veilig bewaard</string>
+    <string name="vault_done">Klaar: start Kladde opnieuw</string>
+    <string name="vault_unlock_title">Kladde ontgrendelen</string>
+    <string name="vault_locked_text">De sleutel van deze telefoon voor Kladde is weg, bijvoorbeeld na een reset van de telefoon. Voer je wachtzin of je herstelsleutel in.</string>
+    <string name="vault_unlock">Ontgrendelen</string>
+    <string name="vault_device_unlock">Vingerafdruk of schermvergrendeling</string>
+    <string name="vault_use_recovery">Herstelsleutel gebruiken</string>
+    <string name="vault_use_passphrase">Wachtzin gebruiken</string>
+    <string name="vault_recovery_key">Herstelsleutel</string>
+    <string name="vault_wrong_passphrase">Verkeerde wachtzin</string>
+    <string name="vault_mistyped_recovery">Die sleutel bevat een typefout: controleer elke groep</string>
+    <string name="vault_wrong_recovery">Dit is niet de herstelsleutel van deze Kladde</string>
+    <string name="vault_failed">Kladde kon niet worden geopend</string>
+    <string name="vault_new_passphrase_title">Kies een nieuwe wachtzin</string>
+    <string name="vault_save">Opslaan</string>
+    <string name="vault_recovery_copy">Kopiëren</string>
+    <string name="vault_recovery_copied">Gekopieerd</string>
+    <string name="vault_recovery_copied_hint">Plak hem nu in je wachtwoordbeheerder. Kladde wist het klembord als je op ‘Klaar’ tikt.</string>
+    <string name="vault_new_recovery_title">Nieuwe herstelsleutel</string>
+    <string name="vault_new_recovery_text">De herstelsleutel vervangt je wachtzin als je die vergeet. Kladde maakt een nieuwe en toont die één keer; de oude werkt dan niet meer. Je gegevens en je wachtzin blijven zoals ze zijn. Voer eerst je wachtzin in.</string>
+    <string name="vault_new_recovery_create">Nieuwe sleutel maken</string>
+    <string name="vault_cancel">Annuleren</string>
+    <string name="menu">Menu</string>
+    <string name="vault_finished">Klaar</string>
+    <string name="tab_day">Dag</string>
+    <string name="shortcut_day">Dag vastleggen</string>
+    <string name="health_policy_link">Het volledige privacybeleid: steppicrew.github.io/android-kladde</string>
+    <string name="health_close">Sluiten</string>
+</resources>

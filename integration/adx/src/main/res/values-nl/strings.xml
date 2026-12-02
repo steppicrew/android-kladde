@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adx_connect_title">%1$s wil in Kladde vastleggen</string>
+    <string name="adx_connect_explainer">De app kan alleen eigen items toevoegen, wijzigen en verwijderen. Hij kan niets in Kladde lezen. Je kunt dit altijd intrekken.</string>
+    <string name="adx_connect_stream">%1$s (%2$s)</string>
+    <string name="adx_connect_new_tracker">Nieuwe tracker ‘%1$s’</string>
+    <string name="adx_connect_existing_tracker">Toevoegen aan ‘%1$s’</string>
+    <string name="adx_connect_new_tracker_name">Naam van de nieuwe tracker</string>
+    <string name="adx_connect_name_empty">Voer een naam in</string>
+    <string name="adx_connect_name_taken">Een andere tracker heeft deze naam al</string>
+    <string name="adx_connect_tracker_of_app">%1$s (van %2$s)</string>
+    <string name="adx_connect_decline">Niet toestaan</string>
+    <string name="adx_connect_unsupported">Kladde kan dit soort gegevens nog niet opslaan.</string>
+    <string name="adx_connect_allow">Toestaan</string>
+    <string name="adx_connect_cancel">Annuleren</string>
+    <string name="adx_connect_locked">Ontgrendel Kladde eerst en probeer het opnieuw.</string>
+    <string name="adx_connect_more_title">%1$s wil meer in Kladde vastleggen</string>
+    <string name="adx_connect_again_title">%1$s maakt opnieuw verbinding</string>
+    <string name="adx_connect_settled">Al ingesteld</string>
+    <string name="adx_connect_settled_into">%1$s → %2$s</string>
+    <string name="adx_connect_settled_declined">%1$s: niet toegestaan</string>
+    <string name="adx_connect_change">Wijzigen</string>
+    <string name="adx_connect_stream_subs">Bevat: %1$s</string>
+    <string name="adx_connect_close">Sluiten</string>
+    <string name="adx_connect_labels_note">Als hij een soort item stuurt dat Kladde nog niet kent, vraagt Kladde je wat het is, met een melding als je die toestaat.</string>
+    <string name="adx_labels_title">Nieuwe soorten items</string>
+    <string name="adx_labels_explainer">Een andere app stuurde deze voor het eerst. Geef ze een naam en zeg wat ze zijn, of negeer ze; ze worden hoe dan ook geteld.</string>
+    <string name="adx_labels_sent_as">Verstuurd als ‘%1$s’</string>
+    <string name="adx_labels_from">%1$s · van %2$s</string>
+    <string name="adx_labels_name">Naam</string>
+    <string name="adx_labels_name_taken">Een ander soort item van %1$s heeft deze naam al</string>
+    <string name="adx_labels_kind_alcoholic">Met alcohol</string>
+    <string name="adx_labels_kind_non_alcoholic">Alcoholvrij</string>
+    <string name="adx_labels_kind_values">Met waarden</string>
+    <string name="adx_labels_kind_count_only">Alleen tellen</string>
+    <string name="adx_labels_values_hint">Gebruikt voor items die zonder eigen waarden binnenkomen.</string>
+    <string name="adx_labels_not_a_number">Voer een getal in</string>
+    <string name="adx_labels_save">Opslaan</string>
+    <string name="adx_labels_ignore">Negeren</string>
+    <string name="adx_labels_done">Niets meer te controleren.</string>
+    <string name="adx_labels_close">Sluiten</string>
+    <string name="adx_labels_locked">Ontgrendel Kladde eerst.</string>
+    <plurals name="adx_labels_badge">
+        <item quantity="one">%d nieuwe soort item om te controleren</item>
+        <item quantity="other">%d nieuwe soorten items om te controleren</item>
+    </plurals>
+    <string name="adx_attr_volume_ml">Volume (ml)</string>
+    <string name="adx_attr_abv_pct" formatted="false">Alcohol (% vol)</string>
+    <string name="adx_attr_alcohol_g">Pure alcohol (g)</string>
+    <string name="adx_attr_kcal">Energie (kcal)</string>
+    <string name="adx_attr_caffeine_mg">Cafeïne (mg)</string>
+    <string name="adx_attr_protein_g">Eiwit (g)</string>
+    <string name="adx_attr_carbs_g">Koolhydraten (g)</string>
+    <string name="adx_attr_fat_g">Vet (g)</string>
+    <string name="adx_attr_fibre_g">Vezels (g)</string>
+    <string name="adx_label_channel">Nieuwe soorten items</string>
+    <string name="adx_label_channel_description">Als een andere app een soort item stuurt dat Kladde nog niet kent</string>
+    <string name="adx_label_notification_title">Nieuwe soort item van %1$s</string>
+    <string name="adx_label_notification_text">‘%1$s’ in %2$s: wat is het?</string>
+    <string name="adx_label_notification_public">Nieuwe soort item om te controleren</string>
+    <string name="adx_label_specify">Opgeven</string>
+    <plurals name="adx_label_summary">
+        <item quantity="one">%d nieuwe soort item</item>
+        <item quantity="other">%d nieuwe soorten items</item>
+    </plurals>
+</resources>
