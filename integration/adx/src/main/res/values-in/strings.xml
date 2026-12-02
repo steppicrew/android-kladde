@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adx_connect_title">%1$s ingin menulis ke Kladde</string>
+    <string name="adx_connect_explainer">Aplikasi ini hanya bisa menambah, mengubah, dan menghapus catatannya sendiri. Aplikasi ini tidak bisa membaca apa pun di Kladde. Anda bisa mencabutnya kapan saja.</string>
+    <string name="adx_connect_stream">%1$s (%2$s)</string>
+    <string name="adx_connect_new_tracker">Pelacak baru “%1$s”</string>
+    <string name="adx_connect_existing_tracker">Tambahkan ke “%1$s”</string>
+    <string name="adx_connect_new_tracker_name">Nama pelacak baru</string>
+    <string name="adx_connect_name_empty">Masukkan nama</string>
+    <string name="adx_connect_name_taken">Sudah ada pelacak dengan nama ini</string>
+    <string name="adx_connect_tracker_of_app">%1$s (dari %2$s)</string>
+    <string name="adx_connect_decline">Jangan izinkan</string>
+    <string name="adx_connect_unsupported">Kladde belum bisa menyimpan data jenis ini.</string>
+    <string name="adx_connect_allow">Izinkan</string>
+    <string name="adx_connect_cancel">Batal</string>
+    <string name="adx_connect_locked">Buka kunci Kladde dulu, lalu coba lagi.</string>
+    <string name="adx_connect_more_title">%1$s ingin menulis lebih banyak ke Kladde</string>
+    <string name="adx_connect_again_title">%1$s terhubung lagi</string>
+    <string name="adx_connect_settled">Sudah diatur</string>
+    <string name="adx_connect_settled_into">%1$s → %2$s</string>
+    <string name="adx_connect_settled_declined">%1$s: tidak diizinkan</string>
+    <string name="adx_connect_change">Ubah</string>
+    <string name="adx_connect_stream_subs">Termasuk: %1$s</string>
+    <string name="adx_connect_close">Tutup</string>
+    <string name="adx_connect_labels_note">Jika aplikasi ini mengirim catatan yang belum dikenal Kladde, Kladde menanyakan apa itu, lewat notifikasi jika Anda mengizinkannya.</string>
+    <string name="adx_labels_title">Jenis catatan baru</string>
+    <string name="adx_labels_explainer">Aplikasi lain mengirim ini untuk pertama kalinya. Beri nama dan tentukan jenisnya, atau abaikan; bagaimanapun tetap dihitung.</string>
+    <string name="adx_labels_sent_as">Dikirim sebagai “%1$s”</string>
+    <string name="adx_labels_from">%1$s · dari %2$s</string>
+    <string name="adx_labels_name">Nama</string>
+    <string name="adx_labels_name_taken">Jenis catatan lain dari %1$s sudah memakai nama ini</string>
+    <string name="adx_labels_kind_alcoholic">Beralkohol</string>
+    <string name="adx_labels_kind_non_alcoholic">Tanpa alkohol</string>
+    <string name="adx_labels_kind_values">Dengan nilai</string>
+    <string name="adx_labels_kind_count_only">Hanya dihitung</string>
+    <string name="adx_labels_values_hint">Dipakai untuk catatan yang datang tanpa nilainya sendiri.</string>
+    <string name="adx_labels_not_a_number">Masukkan angka</string>
+    <string name="adx_labels_save">Simpan</string>
+    <string name="adx_labels_ignore">Abaikan</string>
+    <string name="adx_labels_done">Tidak ada lagi yang perlu diperiksa.</string>
+    <string name="adx_labels_close">Tutup</string>
+    <string name="adx_labels_locked">Buka kunci Kladde dulu.</string>
+    <plurals name="adx_labels_badge">
+        <item quantity="other">%d jenis catatan baru perlu diperiksa</item>
+    </plurals>
+    <string name="adx_attr_volume_ml">Volume (ml)</string>
+    <string name="adx_attr_abv_pct" formatted="false">Alkohol (% vol)</string>
+    <string name="adx_attr_alcohol_g">Alkohol murni (g)</string>
+    <string name="adx_attr_kcal">Energi (kkal)</string>
+    <string name="adx_attr_caffeine_mg">Kafein (mg)</string>
+    <string name="adx_attr_protein_g">Protein (g)</string>
+    <string name="adx_attr_carbs_g">Karbohidrat (g)</string>
+    <string name="adx_attr_fat_g">Lemak (g)</string>
+    <string name="adx_attr_fibre_g">Serat (g)</string>
+    <string name="adx_label_channel">Jenis catatan baru</string>
+    <string name="adx_label_channel_description">Saat aplikasi lain mengirim jenis catatan yang belum dikenal Kladde</string>
+    <string name="adx_label_notification_title">Jenis catatan baru dari %1$s</string>
+    <string name="adx_label_notification_text">“%1$s” di %2$s: apa ini?</string>
+    <string name="adx_label_notification_public">Jenis catatan baru perlu diperiksa</string>
+    <string name="adx_label_specify">Tentukan</string>
+    <plurals name="adx_label_summary">
+        <item quantity="other">%d jenis catatan baru</item>
+    </plurals>
+</resources>

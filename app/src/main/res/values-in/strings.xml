@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_state">Belum ada yang dicatat.</string>
+    <string name="source_app">melalui %1$s</string>
+    <string name="tab_entries">Catatan</string>
+    <string name="tab_routines">Rutinitas</string>
+    <string name="done_entry">Selesai: %1$s</string>
+    <string name="vault_setup_title">Enkripsi data Anda</string>
+    <string name="vault_setup_text">Mulai sekarang Kladde menyimpan semua yang ada di ponsel ini dalam bentuk terenkripsi. Sehari-hari Kladde terbuka sendiri dengan kunci yang disimpan aman oleh ponsel ini. Frasa sandi Anda diperlukan jika ponsel kehilangan kunci itu (misalnya setelah reset) dan nanti di ponsel lain. Setelah ini Anda mendapat kunci pemulihan: kunci cadangan jika lupa frasa sandi. Pilih frasa sandi: kalimat pendek mudah diingat dan sulit ditebak.</string>
+    <string name="vault_passphrase">Frasa sandi</string>
+    <string name="vault_passphrase_repeat">Ulangi frasa sandi</string>
+    <string name="vault_passphrase_short">Minimal %1$d karakter</string>
+    <string name="vault_passphrase_mismatch">Keduanya tidak sama</string>
+    <string name="vault_create">Enkripsi</string>
+    <string name="vault_working">Sebentar…</string>
+    <string name="vault_recovery_title">Kunci pemulihan Anda</string>
+    <string name="vault_recovery_text">Kunci ini menggantikan frasa sandi jika Anda lupa: dengan kunci ini Anda membuka Kladde dan memilih frasa sandi baru. Simpan di pengelola sandi atau tulis dan simpan terpisah dari ponsel. Kunci ini hanya ditampilkan sekarang. Tanpa frasa sandi dan kunci pemulihan, tidak ada yang bisa mengembalikan data Anda, termasuk pengembang.</string>
+    <string name="vault_recovery_written">Sudah saya simpan dengan aman</string>
+    <string name="vault_done">Selesai: mulai ulang Kladde</string>
+    <string name="vault_unlock_title">Buka kunci Kladde</string>
+    <string name="vault_locked_text">Kunci Kladde di ponsel ini hilang, misalnya setelah ponsel di-reset. Masukkan frasa sandi atau kunci pemulihan Anda.</string>
+    <string name="vault_unlock">Buka kunci</string>
+    <string name="vault_device_unlock">Sidik jari atau kunci layar</string>
+    <string name="vault_use_recovery">Pakai kunci pemulihan</string>
+    <string name="vault_use_passphrase">Pakai frasa sandi</string>
+    <string name="vault_recovery_key">Kunci pemulihan</string>
+    <string name="vault_wrong_passphrase">Frasa sandi salah</string>
+    <string name="vault_mistyped_recovery">Ada salah ketik pada kunci: periksa setiap kelompok</string>
+    <string name="vault_wrong_recovery">Ini bukan kunci pemulihan untuk Kladde ini</string>
+    <string name="vault_failed">Kladde tidak bisa dibuka</string>
+    <string name="vault_new_passphrase_title">Pilih frasa sandi baru</string>
+    <string name="vault_save">Simpan</string>
+    <string name="vault_recovery_copy">Salin</string>
+    <string name="vault_recovery_copied">Disalin</string>
+    <string name="vault_recovery_copied_hint">Tempelkan sekarang ke pengelola sandi Anda. Kladde mengosongkan papan klip saat Anda mengetuk “Selesai”.</string>
+    <string name="vault_new_recovery_title">Kunci pemulihan baru</string>
+    <string name="vault_new_recovery_text">Kunci pemulihan menggantikan frasa sandi jika Anda lupa. Kladde membuat kunci baru dan menampilkannya sekali; kunci lama tidak berlaku lagi. Data dan frasa sandi Anda tetap sama. Masukkan frasa sandi Anda dulu.</string>
+    <string name="vault_new_recovery_create">Buat kunci baru</string>
+    <string name="vault_cancel">Batal</string>
+    <string name="menu">Menu</string>
+    <string name="vault_finished">Selesai</string>
+    <string name="tab_day">Hari</string>
+    <string name="shortcut_day">Catat hari ini</string>
+    <string name="health_policy_link">Kebijakan privasi lengkap: steppicrew.github.io/android-kladde</string>
+    <string name="health_close">Tutup</string>
+</resources>

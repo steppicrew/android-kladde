@@ -1,0 +1,40 @@
+Kladde adalah buku catatan pribadi untuk keseharian Anda: halaman hari untuk mencatat bagaimana hari Anda, rutinitas yang mengingatkan Anda, dan catatan dari aplikasi lain. Semuanya tetap terenkripsi di ponsel Anda.
+
+Kladde masih baru. Yang direncanakan: pelacak sendiri dengan grafik, korelasi, ekspor, dan sinkronisasi terenkripsi antarperangkat.
+
+Halaman hari
+• “Bagaimana hari Anda?” sebagai penilaian, ditambah kata-kata Anda sendiri
+• Kolom sendiri: penilaian, angka dengan satuan, ya/tidak atau teks – mis. “Makan malam larut”, “Kopi: 3 cangkir”
+• Penilaian sebagai angka, cuaca, wajah, atau seberapa segar Anda setelah tidur
+• Cuaca hari itu, diisi manual: langit, suhu terendah dan tertinggi
+• Tidur: isi sendiri atau, jika Anda izinkan, ambil dari Health Connect – durasi dan penilaian kualitas dari tidur nyenyak, beserta aplikasi sumbernya
+• Pita empat minggu terakhir menunjukkan hari mana yang selesai, dimulai, atau masih kosong
+• “Selesaikan hari” juga dengan kolom kosong
+• “Catat hari ini” langsung dari ikon aplikasi
+
+Rutinitas
+• Setiap hari, pada hari tertentu, setiap beberapa hari, bulanan (“Senin pertama dan ketiga”, “hari terakhir bulan”) atau tahunan (“1–12 Desember”)
+• Dengan atau tanpa waktu – ditandai selesai, atau terjadi begitu saja seperti janji temu
+• Syarat: “Olahraga, tapi tidak pada hari latihan paduan suara” – jika latihan batal, olahraga kembali
+• Pindahkan atau batalkan satu hari, atau tambah satu hari ekstra
+• Jeda dan liburan untuk semua atau beberapa rutinitas, juga per grup seperti “Kerja”
+• Ubah jadwal mulai tanggal tertentu tanpa mengubah masa lalu
+• Zona waktu: “pukul 18.00 di mana pun saya berada” atau tetap “pukul 18.00 waktu Berlin” saat bepergian
+• Tampilan: daftar, minggu atau bulan, dan daftar semua rutinitas
+• Jika mau, di kalender milik Kladde sendiri di ponsel
+
+Pengingat
+• Tepat waktu atau 5 sampai 60 menit sebelumnya, tepat sampai menit jika Anda izinkan
+• “Selesai”, “Lewati”, dan “Dalam 10 menit” langsung dari notifikasi
+• Pengingat harian untuk halaman hari, yang tidak datang jika hari itu sudah selesai
+• Suara pengingat pilihan Anda
+
+Catatan
+• Semua yang Anda tandai atau catat, beserta waktunya
+• Nilai dari aplikasi lain, mis. minuman dari “Steppi's Beer Counter” – hanya dari aplikasi yang Anda izinkan satu per satu, yang hanya bisa menulis, tidak membaca
+
+Pribadi
+• Kladde tidak punya izin internet: data Anda tidak bisa meninggalkan ponsel
+• Basis datanya terenkripsi dan hanya terbuka dengan kunci dari perangkat keras aman ponsel, frasa sandi, atau kunci pemulihan Anda
+• Tanpa iklan, analitik, laporan error, akun, atau cadangan cloud
+• Kebijakan privasi: https://steppicrew.github.io/android-kladde/

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adx_connect_title">%1$s, Kladde में दर्ज करना चाहता है</string>
+    <string name="adx_connect_explainer">यह सिर्फ़ अपनी प्रविष्टियाँ जोड़, बदल और हटा सकता है। यह Kladde में कुछ नहीं पढ़ सकता। आप इसे कभी भी वापस ले सकते हैं।</string>
+    <string name="adx_connect_stream">%1$s (%2$s)</string>
+    <string name="adx_connect_new_tracker">नया ट्रैकर “%1$s”</string>
+    <string name="adx_connect_existing_tracker">“%1$s” में जोड़ें</string>
+    <string name="adx_connect_new_tracker_name">नए ट्रैकर का नाम</string>
+    <string name="adx_connect_name_empty">नाम डालें</string>
+    <string name="adx_connect_name_taken">किसी दूसरे ट्रैकर का यही नाम है</string>
+    <string name="adx_connect_tracker_of_app">%1$s (%2$s से)</string>
+    <string name="adx_connect_decline">अनुमति न दें</string>
+    <string name="adx_connect_unsupported">Kladde अभी इस तरह का डेटा नहीं रख सकता।</string>
+    <string name="adx_connect_allow">अनुमति दें</string>
+    <string name="adx_connect_cancel">रद्द करें</string>
+    <string name="adx_connect_locked">पहले Kladde अनलॉक करें, फिर दोबारा कोशिश करें।</string>
+    <string name="adx_connect_more_title">%1$s, Kladde में और दर्ज करना चाहता है</string>
+    <string name="adx_connect_again_title">%1$s फिर से जुड़ रहा है</string>
+    <string name="adx_connect_settled">पहले से सेट है</string>
+    <string name="adx_connect_settled_into">%1$s → %2$s</string>
+    <string name="adx_connect_settled_declined">%1$s: अनुमति नहीं</string>
+    <string name="adx_connect_change">बदलें</string>
+    <string name="adx_connect_stream_subs">शामिल: %1$s</string>
+    <string name="adx_connect_close">बंद करें</string>
+    <string name="adx_connect_labels_note">अगर यह ऐसी प्रविष्टि भेजता है जिसे Kladde अभी नहीं जानता, तो Kladde आपसे पूछता है कि यह क्या है, सूचनाओं की अनुमति हो तो सूचना से।</string>
+    <string name="adx_labels_title">नए प्रविष्टि प्रकार</string>
+    <string name="adx_labels_explainer">किसी दूसरे ऐप ने इन्हें पहली बार भेजा है। इन्हें नाम दें और बताएँ कि ये क्या हैं, या अनदेखा करें; ये हर हाल में गिने जाते हैं।</string>
+    <string name="adx_labels_sent_as">“%1$s” के रूप में भेजा गया</string>
+    <string name="adx_labels_from">%1$s · %2$s से</string>
+    <string name="adx_labels_name">नाम</string>
+    <string name="adx_labels_name_taken">%1$s के किसी दूसरे प्रविष्टि प्रकार का यही नाम है</string>
+    <string name="adx_labels_kind_alcoholic">अल्कोहल वाला</string>
+    <string name="adx_labels_kind_non_alcoholic">बिना अल्कोहल</string>
+    <string name="adx_labels_kind_values">मानों के साथ</string>
+    <string name="adx_labels_kind_count_only">सिर्फ़ गिनें</string>
+    <string name="adx_labels_values_hint">उन प्रविष्टियों के लिए इस्तेमाल होते हैं जो अपने मानों के बिना आती हैं।</string>
+    <string name="adx_labels_not_a_number">एक संख्या डालें</string>
+    <string name="adx_labels_save">सहेजें</string>
+    <string name="adx_labels_ignore">अनदेखा करें</string>
+    <string name="adx_labels_done">जाँचने को कुछ नहीं बचा।</string>
+    <string name="adx_labels_close">बंद करें</string>
+    <string name="adx_labels_locked">पहले Kladde अनलॉक करें।</string>
+    <plurals name="adx_labels_badge">
+        <item quantity="one">जाँचने के लिए %d नया प्रविष्टि प्रकार</item>
+        <item quantity="other">जाँचने के लिए %d नए प्रविष्टि प्रकार</item>
+    </plurals>
+    <string name="adx_attr_volume_ml">मात्रा (ml)</string>
+    <string name="adx_attr_abv_pct" formatted="false">अल्कोहल (% vol)</string>
+    <string name="adx_attr_alcohol_g">शुद्ध अल्कोहल (g)</string>
+    <string name="adx_attr_kcal">ऊर्जा (kcal)</string>
+    <string name="adx_attr_caffeine_mg">कैफ़ीन (mg)</string>
+    <string name="adx_attr_protein_g">प्रोटीन (g)</string>
+    <string name="adx_attr_carbs_g">कार्बोहाइड्रेट (g)</string>
+    <string name="adx_attr_fat_g">वसा (g)</string>
+    <string name="adx_attr_fibre_g">फ़ाइबर (g)</string>
+    <string name="adx_label_channel">नए प्रविष्टि प्रकार</string>
+    <string name="adx_label_channel_description">जब कोई दूसरा ऐप ऐसी प्रविष्टि भेजे जिसे Kladde अभी नहीं जानता</string>
+    <string name="adx_label_notification_title">%1$s से नया प्रविष्टि प्रकार</string>
+    <string name="adx_label_notification_text">%2$s में “%1$s”: यह क्या है?</string>
+    <string name="adx_label_notification_public">जाँचने के लिए नया प्रविष्टि प्रकार</string>
+    <string name="adx_label_specify">बताएँ</string>
+    <plurals name="adx_label_summary">
+        <item quantity="one">%d नया प्रविष्टि प्रकार</item>
+        <item quantity="other">%d नए प्रविष्टि प्रकार</item>
+    </plurals>
+</resources>

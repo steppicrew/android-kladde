@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diary_rating_field">Bagaimana hari Anda?</string>
+    <string name="diary_text">Dengan kata-kata Anda sendiri</string>
+    <string name="diary_today">Hari ini, %1$s</string>
+    <string name="diary_yes">Ya</string>
+    <string name="diary_no">Tidak</string>
+    <string name="diary_no_fields">Tambahkan kolom Anda sendiri, misalnya “Makan malam larut” atau “Kopi”, untuk dicatat setiap hari.</string>
+    <string name="diary_manage_fields">Kelola kolom</string>
+    <string name="diary_fields">Kolom Anda</string>
+    <string name="diary_fields_hint">Ditanyakan di halaman hari. Penilaian dari 1 (terburuk) sampai 5 (terbaik), ditampilkan sebagai angka, cuaca, atau wajah.</string>
+    <string name="diary_field_add">Tambah kolom</string>
+    <string name="diary_field_new">Kolom baru</string>
+    <string name="diary_field_change">Ubah kolom</string>
+    <string name="diary_field_name">Nama</string>
+    <string name="diary_field_unit">Satuan (opsional)</string>
+    <string name="diary_field_remove">Jangan tanyakan lagi</string>
+    <string name="diary_field_remove_hint">Nilai yang sudah dicatat tetap disimpan.</string>
+    <string name="diary_type_rating">Penilaian</string>
+    <string name="diary_type_number">Angka</string>
+    <string name="diary_type_yes_no">Ya / Tidak</string>
+    <string name="diary_type_text">Teks</string>
+    <string name="diary_save">Simpan</string>
+    <string name="diary_cancel">Batal</string>
+    <string name="diary_back">Kembali</string>
+    <string-array name="diary_weather">
+        <item>1 dari 5: badai petir</item>
+        <item>2 dari 5: hujan</item>
+        <item>3 dari 5: berawan</item>
+        <item>4 dari 5: cerah berawan</item>
+        <item>5 dari 5: cerah</item>
+    </string-array>
+    <string name="diary_day_before">Hari sebelumnya</string>
+    <string name="diary_day_after">Hari berikutnya</string>
+    <string name="diary_field_look">Tampilan</string>
+    <string-array name="diary_numbers">
+        <item>1 dari 5</item>
+        <item>2 dari 5</item>
+        <item>3 dari 5</item>
+        <item>4 dari 5</item>
+        <item>5 dari 5</item>
+    </string-array>
+    <string-array name="diary_faces">
+        <item>1 dari 5: sangat buruk</item>
+        <item>2 dari 5: sedih</item>
+        <item>3 dari 5: biasa</item>
+        <item>4 dari 5: cukup puas</item>
+        <item>5 dari 5: senang</item>
+    </string-array>
+    <string name="diary_complete">Selesaikan hari</string>
+    <string name="diary_complete_hint">Juga dengan kolom kosong: hari itu mendapat ✓, dan pengingat yang terkait tidak datang.</string>
+    <string name="diary_completed">✓ Hari selesai</string>
+    <string name="diary_reopen">Buka lagi</string>
+    <string name="diary_state_completed">Selesai</string>
+    <string name="diary_state_started">Dimulai</string>
+    <string name="diary_state_empty">Belum ada</string>
+    <string name="diary_weather_add">Tambah cuaca hari ini</string>
+    <string name="diary_weather_add_hint">Tiga kolom: langit, suhu terendah dan tertinggi, diisi manual.</string>
+    <string name="diary_weather_sky">Cuaca</string>
+    <string name="diary_weather_low">Suhu terendah</string>
+    <string name="diary_weather_high">Suhu tertinggi</string>
+    <string name="diary_type_sky">Langit</string>
+    <string-array name="diary_sky">
+        <item>Cerah</item>
+        <item>Cerah berawan</item>
+        <item>Berawan</item>
+        <item>Kabut</item>
+        <item>Hujan</item>
+        <item>Salju</item>
+        <item>Badai petir</item>
+    </string-array>
+    <string name="diary_sleep">Tidur</string>
+    <string name="diary_sleep_add">Tambah kolom tidur</string>
+    <string name="diary_sleep_duration">Tidur</string>
+    <string name="diary_sleep_quality">Kualitas tidur</string>
+    <string name="diary_sleep_connect">Ambil tidur dari Health Connect</string>
+    <string name="diary_sleep_connect_hint">Opsional. Kladde hanya meminta izin membaca tidur dari Health Connect. Saat Anda membuka sebuah hari, malam yang berakhir pada hari itu diambil: berapa lama Anda tidur dan, jika aplikasi tidur Anda mencatat tahapannya, penilaian kualitas dari porsi tidur nyenyak (di bawah 8 % = 1, dari 20 % = 5). Anda bisa mengubah keduanya; nilai yang diubah atau dihapus tetap seperti yang Anda tinggalkan.</string>
+    <string name="diary_sleep_allowed">Tidur diambil dari Health Connect saat Anda membuka sebuah hari. Anda bisa melihat atau mencabut izin di Health Connect.</string>
+    <string name="diary_sleep_settings">Buka Health Connect</string>
+    <string name="diary_sleep_unavailable">Health Connect tidak tersedia di perangkat ini, jadi tidur hanya bisa diisi manual.</string>
+    <string name="diary_source_health_connect">Dari Health Connect (%1$s)</string>
+    <string name="diary_source_health_connect_edited">Dari Health Connect (%1$s), diubah manual</string>
+    <string-array name="diary_sleepy">
+        <item>1 dari 5: lelah sekali</item>
+        <item>2 dari 5: mengantuk</item>
+        <item>3 dari 5: lumayan</item>
+        <item>4 dari 5: cukup tidur</item>
+        <item>5 dari 5: segar bugar</item>
+    </string-array>
+</resources>

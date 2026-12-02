@@ -61,7 +61,7 @@ android {
         versionName = "0.1.0"
         // The languages Kladde is translated into (res/xml/locales_config.xml lists the same).
         // Without this the APK also carries some eighty AndroidX translations it never shows.
-        androidResources.localeFilters += listOf("en", "de", "es", "fr", "it", "pt-rBR", "nl", "pl", "tr", "ru", "ja", "ko", "zh-rCN", "zh-rTW")
+        androidResources.localeFilters += listOf("en", "de", "es", "fr", "it", "pt-rBR", "nl", "pl", "tr", "ru", "ja", "ko", "zh-rCN", "zh-rTW", "hi", "in")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

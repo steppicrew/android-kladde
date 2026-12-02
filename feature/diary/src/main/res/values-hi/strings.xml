@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diary_rating_field">आपका दिन कैसा रहा?</string>
+    <string name="diary_text">अपने शब्दों में</string>
+    <string name="diary_today">आज, %1$s</string>
+    <string name="diary_yes">हाँ</string>
+    <string name="diary_no">नहीं</string>
+    <string name="diary_no_fields">अपने खुद के फ़ील्ड जोड़ें, जैसे “देर से खाना” या “कॉफ़ी”, ताकि हर दिन नोट कर सकें।</string>
+    <string name="diary_manage_fields">फ़ील्ड प्रबंधित करें</string>
+    <string name="diary_fields">आपके फ़ील्ड</string>
+    <string name="diary_fields_hint">ये दिन के पेज पर पूछे जाते हैं। रेटिंग 1 (सबसे खराब) से 5 (सबसे अच्छी) तक होती है, अंकों, मौसम या चेहरों के रूप में।</string>
+    <string name="diary_field_add">फ़ील्ड जोड़ें</string>
+    <string name="diary_field_new">नया फ़ील्ड</string>
+    <string name="diary_field_change">फ़ील्ड बदलें</string>
+    <string name="diary_field_name">नाम</string>
+    <string name="diary_field_unit">इकाई (वैकल्पिक)</string>
+    <string name="diary_field_remove">अब न पूछें</string>
+    <string name="diary_field_remove_hint">अब तक नोट किए गए मान रखे जाते हैं।</string>
+    <string name="diary_type_rating">रेटिंग</string>
+    <string name="diary_type_number">संख्या</string>
+    <string name="diary_type_yes_no">हाँ / नहीं</string>
+    <string name="diary_type_text">टेक्स्ट</string>
+    <string name="diary_save">सहेजें</string>
+    <string name="diary_cancel">रद्द करें</string>
+    <string name="diary_back">वापस</string>
+    <string-array name="diary_weather">
+        <item>5 में से 1: आँधी-तूफ़ान</item>
+        <item>5 में से 2: बारिश</item>
+        <item>5 में से 3: बादल</item>
+        <item>5 में से 4: थोड़ी धूप</item>
+        <item>5 में से 5: धूप</item>
+    </string-array>
+    <string name="diary_day_before">पिछला दिन</string>
+    <string name="diary_day_after">अगला दिन</string>
+    <string name="diary_field_look">रूप</string>
+    <string-array name="diary_numbers">
+        <item>5 में से 1</item>
+        <item>5 में से 2</item>
+        <item>5 में से 3</item>
+        <item>5 में से 4</item>
+        <item>5 में से 5</item>
+    </string-array>
+    <string-array name="diary_faces">
+        <item>5 में से 1: बहुत बुरा</item>
+        <item>5 में से 2: उदास</item>
+        <item>5 में से 3: सामान्य</item>
+        <item>5 में से 4: संतुष्ट</item>
+        <item>5 में से 5: खुश</item>
+    </string-array>
+    <string name="diary_complete">दिन पूरा करें</string>
+    <string name="diary_complete_hint">खाली फ़ील्ड के साथ भी: दिन पर ✓ लग जाता है, और उससे जुड़ा रिमाइंडर नहीं आता।</string>
+    <string name="diary_completed">✓ दिन पूरा हुआ</string>
+    <string name="diary_reopen">फिर से खोलें</string>
+    <string name="diary_state_completed">पूरा</string>
+    <string name="diary_state_started">शुरू</string>
+    <string name="diary_state_empty">अभी कुछ नहीं</string>
+    <string name="diary_weather_add">दिन का मौसम जोड़ें</string>
+    <string name="diary_weather_add_hint">तीन फ़ील्ड: आसमान, सबसे कम और सबसे ज़्यादा तापमान, हाथ से भरे जाते हैं।</string>
+    <string name="diary_weather_sky">मौसम</string>
+    <string name="diary_weather_low">न्यूनतम तापमान</string>
+    <string name="diary_weather_high">अधिकतम तापमान</string>
+    <string name="diary_type_sky">आसमान</string>
+    <string-array name="diary_sky">
+        <item>धूप</item>
+        <item>आंशिक बादल</item>
+        <item>बादल</item>
+        <item>कोहरा</item>
+        <item>बारिश</item>
+        <item>बर्फ़</item>
+        <item>आँधी-तूफ़ान</item>
+    </string-array>
+    <string name="diary_sleep">नींद</string>
+    <string name="diary_sleep_add">नींद के फ़ील्ड जोड़ें</string>
+    <string name="diary_sleep_duration">नींद</string>
+    <string name="diary_sleep_quality">नींद की गुणवत्ता</string>
+    <string name="diary_sleep_connect">Health Connect से नींद लें</string>
+    <string name="diary_sleep_connect_hint">वैकल्पिक। Kladde, Health Connect से सिर्फ़ नींद पढ़ने की अनुमति माँगता है। जब आप कोई दिन खोलते हैं, तो उस दिन खत्म हुई रात ली जाती है: आप कितनी देर सोए, और अगर आपका नींद ऐप चरण दर्ज करता है तो गहरी नींद के हिस्से से गुणवत्ता रेटिंग (8 % से कम पर 1, 20 % से 5)। आप दोनों बदल सकते हैं; बदला या मिटाया गया मान वैसा ही रहता है जैसा आपने छोड़ा।</string>
+    <string name="diary_sleep_allowed">कोई दिन खोलने पर नींद Health Connect से ली जाती है। अनुमति Health Connect में देखी या वापस ली जा सकती है।</string>
+    <string name="diary_sleep_settings">Health Connect खोलें</string>
+    <string name="diary_sleep_unavailable">इस डिवाइस पर Health Connect उपलब्ध नहीं है, इसलिए नींद सिर्फ़ हाथ से भरी जा सकती है।</string>
+    <string name="diary_source_health_connect">Health Connect से (%1$s)</string>
+    <string name="diary_source_health_connect_edited">Health Connect से (%1$s), हाथ से बदला गया</string>
+    <string-array name="diary_sleepy">
+        <item>5 में से 1: थककर चूर</item>
+        <item>5 में से 2: थका हुआ</item>
+        <item>5 में से 3: ठीक-ठाक</item>
+        <item>5 में से 4: अच्छी नींद</item>
+        <item>5 में से 5: तरोताज़ा</item>
+    </string-array>
+</resources>

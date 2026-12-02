@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_state">अभी तक कुछ दर्ज नहीं किया गया।</string>
+    <string name="source_app">%1$s के ज़रिए</string>
+    <string name="tab_entries">प्रविष्टियाँ</string>
+    <string name="tab_routines">दिनचर्या</string>
+    <string name="done_entry">हो गया: %1$s</string>
+    <string name="vault_setup_title">अपना डेटा एन्क्रिप्ट करें</string>
+    <string name="vault_setup_text">अब से Kladde इस फ़ोन पर सब कुछ एन्क्रिप्ट करके रखता है। रोज़मर्रा में यह अपने आप खुल जाता है, एक ऐसी कुंजी से जिसे यह फ़ोन सुरक्षित रखता है। अगर फ़ोन वह कुंजी खो दे (जैसे रीसेट के बाद) या बाद में किसी दूसरे फ़ोन पर, तब आपको अपने पासफ़्रेज़ की ज़रूरत होगी। इसके बाद आपको एक रिकवरी कुंजी मिलेगी: पासफ़्रेज़ भूल जाने पर काम आने वाली अतिरिक्त कुंजी। एक पासफ़्रेज़ चुनें: छोटा वाक्य याद रखना आसान और अंदाज़ा लगाना मुश्किल होता है।</string>
+    <string name="vault_passphrase">पासफ़्रेज़</string>
+    <string name="vault_passphrase_repeat">पासफ़्रेज़ दोबारा</string>
+    <string name="vault_passphrase_short">कम से कम %1$d अक्षर</string>
+    <string name="vault_passphrase_mismatch">दोनों मेल नहीं खाते</string>
+    <string name="vault_create">एन्क्रिप्ट करें</string>
+    <string name="vault_working">एक पल…</string>
+    <string name="vault_recovery_title">आपकी रिकवरी कुंजी</string>
+    <string name="vault_recovery_text">पासफ़्रेज़ भूल जाने पर यह उसकी जगह काम करती है: इससे आप Kladde खोलकर नया पासफ़्रेज़ चुन सकते हैं। इसे अपने पासवर्ड मैनेजर में सहेजें या फ़ोन से अलग कहीं लिख लें। यह सिर्फ़ अभी दिखाई जाती है। पासफ़्रेज़ और रिकवरी कुंजी के बिना कोई भी आपका डेटा वापस नहीं ला सकता, डेवलपर भी नहीं।</string>
+    <string name="vault_recovery_written">मैंने इसे सुरक्षित रख लिया है</string>
+    <string name="vault_done">हो गया: Kladde फिर से शुरू करें</string>
+    <string name="vault_unlock_title">Kladde अनलॉक करें</string>
+    <string name="vault_locked_text">इस फ़ोन की Kladde कुंजी नहीं रही, जैसे फ़ोन रीसेट होने के बाद। अपना पासफ़्रेज़ या रिकवरी कुंजी डालें।</string>
+    <string name="vault_unlock">अनलॉक करें</string>
+    <string name="vault_device_unlock">फ़िंगरप्रिंट या स्क्रीन लॉक</string>
+    <string name="vault_use_recovery">रिकवरी कुंजी इस्तेमाल करें</string>
+    <string name="vault_use_passphrase">पासफ़्रेज़ इस्तेमाल करें</string>
+    <string name="vault_recovery_key">रिकवरी कुंजी</string>
+    <string name="vault_wrong_passphrase">गलत पासफ़्रेज़</string>
+    <string name="vault_mistyped_recovery">कुंजी में टाइपिंग की गलती है: हर समूह जाँचें</string>
+    <string name="vault_wrong_recovery">यह इस Kladde की रिकवरी कुंजी नहीं है</string>
+    <string name="vault_failed">Kladde नहीं खुल सका</string>
+    <string name="vault_new_passphrase_title">नया पासफ़्रेज़ चुनें</string>
+    <string name="vault_save">सहेजें</string>
+    <string name="vault_recovery_copy">कॉपी करें</string>
+    <string name="vault_recovery_copied">कॉपी हो गई</string>
+    <string name="vault_recovery_copied_hint">इसे अभी अपने पासवर्ड मैनेजर में पेस्ट करें। “हो गया” पर टैप करने पर Kladde क्लिपबोर्ड साफ़ कर देता है।</string>
+    <string name="vault_new_recovery_title">नई रिकवरी कुंजी</string>
+    <string name="vault_new_recovery_text">पासफ़्रेज़ भूल जाने पर रिकवरी कुंजी उसकी जगह काम करती है। Kladde एक नई कुंजी बनाकर एक बार दिखाता है; पुरानी काम करना बंद कर देती है। आपका डेटा और पासफ़्रेज़ वैसे ही रहते हैं। पहले अपना पासफ़्रेज़ डालें।</string>
+    <string name="vault_new_recovery_create">नई कुंजी बनाएँ</string>
+    <string name="vault_cancel">रद्द करें</string>
+    <string name="menu">मेन्यू</string>
+    <string name="vault_finished">हो गया</string>
+    <string name="tab_day">दिन</string>
+    <string name="shortcut_day">दिन दर्ज करें</string>
+    <string name="health_policy_link">पूरी निजता नीति: steppicrew.github.io/android-kladde</string>
+    <string name="health_close">बंद करें</string>
+</resources>
