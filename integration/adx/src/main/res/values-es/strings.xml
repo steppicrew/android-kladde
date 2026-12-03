@@ -65,4 +65,18 @@
         <item quantity="many">%d tipos de entrada nuevos</item>
         <item quantity="other">%d tipos de entrada nuevos</item>
     </plurals>
+    <string name="adx_apps_title">Otras apps</string>
+    <string name="adx_apps_text">Otras apps de este teléfono pueden enviar sus entradas a Kladde, después de que lo permitas. Pueden escribir, nunca leer. La conexión empieza en la otra app.</string>
+    <string name="adx_apps_connected">Conectadas</string>
+    <string name="adx_apps_none">Todavía no hay ninguna app conectada.</string>
+    <string name="adx_apps_revoked">Desconectada. Para volver a enviar, conéctala desde la app.</string>
+    <string name="adx_apps_revoke">Desconectar</string>
+    <string name="adx_apps_revoke_question">¿Desconectar %1$s? Ya no podrá enviar nada. Lo que ha enviado hasta ahora se queda en Kladde.</string>
+    <string name="adx_apps_cancel">Cancelar</string>
+    <string name="adx_apps_more">Apps que funcionan con Kladde</string>
+    <string name="adx_apps_open">Abrir</string>
+    <string name="adx_apps_play">Google Play</string>
+    <string name="adx_apps_close">Cerrar</string>
+    <string name="adx_app_beercounter">Contador de Cervezas Steppi</string>
+    <string name="adx_app_beercounter_text">Cuenta tus bebidas sin conexión y las envía a Kladde, para que aparezcan en tus días.</string>
 </resources>

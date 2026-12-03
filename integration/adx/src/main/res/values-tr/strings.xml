@@ -63,4 +63,18 @@
         <item quantity="one">%d yeni giriş türü</item>
         <item quantity="other">%d yeni giriş türü</item>
     </plurals>
+    <string name="adx_apps_title">Diğer uygulamalar</string>
+    <string name="adx_apps_text">Bu telefondaki diğer uygulamalar, sen izin verdikten sonra kayıtlarını Kladde’ye gönderebilir. Yazabilirler, asla okuyamazlar. Bağlantı diğer uygulamada başlar.</string>
+    <string name="adx_apps_connected">Bağlı</string>
+    <string name="adx_apps_none">Henüz bağlı uygulama yok.</string>
+    <string name="adx_apps_revoked">Bağlantı kesildi. Yeniden göndermek için uygulamanın içinden bağla.</string>
+    <string name="adx_apps_revoke">Bağlantıyı kes</string>
+    <string name="adx_apps_revoke_question">%1$s bağlantısı kesilsin mi? Artık hiçbir şey gönderemez. Şimdiye kadar gönderdikleri Kladde’de kalır.</string>
+    <string name="adx_apps_cancel">İptal</string>
+    <string name="adx_apps_more">Kladde ile çalışan uygulamalar</string>
+    <string name="adx_apps_open">Aç</string>
+    <string name="adx_apps_play">Google Play</string>
+    <string name="adx_apps_close">Kapat</string>
+    <string name="adx_app_beercounter">Steppi\'nin Bira Sayacı</string>
+    <string name="adx_app_beercounter_text">İçeceklerini çevrimdışı sayar ve Kladde’ye gönderir, böylece günlerinde görünürler.</string>
 </resources>

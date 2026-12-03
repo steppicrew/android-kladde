@@ -61,4 +61,18 @@
     <plurals name="adx_label_summary">
         <item quantity="other">%d jenis catatan baru</item>
     </plurals>
+    <string name="adx_apps_title">Aplikasi lain</string>
+    <string name="adx_apps_text">Aplikasi lain di ponsel ini dapat mengirim catatannya ke Kladde, setelah Anda mengizinkan. Mereka bisa menulis, tidak pernah membaca. Penyambungan dimulai dari aplikasi lain itu.</string>
+    <string name="adx_apps_connected">Tersambung</string>
+    <string name="adx_apps_none">Belum ada aplikasi yang tersambung.</string>
+    <string name="adx_apps_revoked">Terputus. Untuk mengirim lagi, sambungkan dari aplikasinya.</string>
+    <string name="adx_apps_revoke">Putuskan</string>
+    <string name="adx_apps_revoke_question">Putuskan %1$s? Aplikasi itu tidak dapat mengirim apa pun lagi. Yang sudah dikirim tetap ada di Kladde.</string>
+    <string name="adx_apps_cancel">Batal</string>
+    <string name="adx_apps_more">Aplikasi yang bekerja dengan Kladde</string>
+    <string name="adx_apps_open">Buka</string>
+    <string name="adx_apps_play">Google Play</string>
+    <string name="adx_apps_close">Tutup</string>
+    <string name="adx_app_beercounter">Steppi\'s Beer Counter</string>
+    <string name="adx_app_beercounter_text">Menghitung minuman Anda secara offline dan mengirimnya ke Kladde, agar muncul di hari-hari Anda.</string>
 </resources>

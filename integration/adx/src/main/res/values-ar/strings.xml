@@ -71,4 +71,18 @@
         <item quantity="many">%d نوع إدخال جديدًا</item>
         <item quantity="other">%d نوع إدخال جديد</item>
     </plurals>
+    <string name="adx_apps_title">تطبيقات أخرى</string>
+    <string name="adx_apps_text">يمكن للتطبيقات الأخرى على هذا الهاتف أن ترسل إدخالاتها إلى Kladde بعد أن تسمح بذلك. يمكنها الكتابة، ولا يمكنها القراءة أبدًا. يبدأ الربط من التطبيق الآخر.</string>
+    <string name="adx_apps_connected">متصلة</string>
+    <string name="adx_apps_none">لا يوجد تطبيق متصل بعد.</string>
+    <string name="adx_apps_revoked">تم قطع الاتصال. لإرسال البيانات مجددًا، اربطه من داخل التطبيق.</string>
+    <string name="adx_apps_revoke">قطع الاتصال</string>
+    <string name="adx_apps_revoke_question">هل تريد قطع الاتصال بـ %1$s؟ لن يتمكن من إرسال أي شيء بعد الآن. ما أرسله حتى الآن يبقى في Kladde.</string>
+    <string name="adx_apps_cancel">إلغاء</string>
+    <string name="adx_apps_more">تطبيقات تعمل مع Kladde</string>
+    <string name="adx_apps_open">فتح</string>
+    <string name="adx_apps_play">Google Play</string>
+    <string name="adx_apps_close">إغلاق</string>
+    <string name="adx_app_beercounter">Steppi\'s Beer Counter</string>
+    <string name="adx_app_beercounter_text">يعدّ مشروباتك دون اتصال ويرسلها إلى Kladde، لتظهر في أيامك.</string>
 </resources>

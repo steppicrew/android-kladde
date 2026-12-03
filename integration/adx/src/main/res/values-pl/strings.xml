@@ -67,4 +67,18 @@
         <item quantity="many">%d nowych rodzajów wpisów</item>
         <item quantity="other">%d nowego rodzaju wpisów</item>
     </plurals>
+    <string name="adx_apps_title">Inne aplikacje</string>
+    <string name="adx_apps_text">Inne aplikacje na tym telefonie mogą wysyłać swoje wpisy do Kladde, gdy na to pozwolisz. Mogą zapisywać, nigdy odczytywać. Łączenie zaczyna się w drugiej aplikacji.</string>
+    <string name="adx_apps_connected">Połączone</string>
+    <string name="adx_apps_none">Żadna aplikacja nie jest jeszcze połączona.</string>
+    <string name="adx_apps_revoked">Rozłączona. Aby znów wysyłać, połącz ją z poziomu aplikacji.</string>
+    <string name="adx_apps_revoke">Rozłącz</string>
+    <string name="adx_apps_revoke_question">Rozłączyć %1$s? Nie będzie mogła już nic wysyłać. To, co wysłała do tej pory, zostaje w Kladde.</string>
+    <string name="adx_apps_cancel">Anuluj</string>
+    <string name="adx_apps_more">Aplikacje współpracujące z Kladde</string>
+    <string name="adx_apps_open">Otwórz</string>
+    <string name="adx_apps_play">Google Play</string>
+    <string name="adx_apps_close">Zamknij</string>
+    <string name="adx_app_beercounter">Licznik Piw Steppiego</string>
+    <string name="adx_app_beercounter_text">Liczy Twoje napoje offline i wysyła je do Kladde, żeby pojawiały się przy Twoich dniach.</string>
 </resources>

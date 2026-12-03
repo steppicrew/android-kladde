@@ -61,4 +61,18 @@
     <plurals name="adx_label_summary">
         <item quantity="other">%d 个新记录类型</item>
     </plurals>
+    <string name="adx_apps_title">其他应用</string>
+    <string name="adx_apps_text">经你允许后，这部手机上的其他应用可以把条目发送到 Kladde。它们只能写入，永远不能读取。连接从另一个应用开始。</string>
+    <string name="adx_apps_connected">已连接</string>
+    <string name="adx_apps_none">还没有连接任何应用。</string>
+    <string name="adx_apps_revoked">已断开。要再次发送，请从该应用中重新连接。</string>
+    <string name="adx_apps_revoke">断开连接</string>
+    <string name="adx_apps_revoke_question">断开 %1$s？它将无法再发送任何内容。已经发送的内容会保留在 Kladde 中。</string>
+    <string name="adx_apps_cancel">取消</string>
+    <string name="adx_apps_more">可与 Kladde 配合使用的应用</string>
+    <string name="adx_apps_open">打开</string>
+    <string name="adx_apps_play">Google Play</string>
+    <string name="adx_apps_close">关闭</string>
+    <string name="adx_app_beercounter">Steppi 的啤酒计数器</string>
+    <string name="adx_app_beercounter_text">离线统计你的饮品并发送到 Kladde，让它们出现在你的每一天里。</string>
 </resources>

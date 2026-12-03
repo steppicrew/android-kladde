@@ -65,4 +65,18 @@
         <item quantity="many">%d nouveaux types d\'entrée</item>
         <item quantity="other">%d nouveaux types d\'entrée</item>
     </plurals>
+    <string name="adx_apps_title">Autres apps</string>
+    <string name="adx_apps_text">D’autres apps de ce téléphone peuvent envoyer leurs entrées à Kladde, une fois que vous l’autorisez. Elles peuvent écrire, jamais lire. La connexion commence dans l’autre app.</string>
+    <string name="adx_apps_connected">Connectées</string>
+    <string name="adx_apps_none">Aucune app n’est encore connectée.</string>
+    <string name="adx_apps_revoked">Déconnectée. Pour envoyer à nouveau, connectez-la depuis l’app.</string>
+    <string name="adx_apps_revoke">Déconnecter</string>
+    <string name="adx_apps_revoke_question">Déconnecter %1$s ? Elle ne pourra plus rien envoyer. Ce qu’elle a envoyé jusqu’ici reste dans Kladde.</string>
+    <string name="adx_apps_cancel">Annuler</string>
+    <string name="adx_apps_more">Apps compatibles avec Kladde</string>
+    <string name="adx_apps_open">Ouvrir</string>
+    <string name="adx_apps_play">Google Play</string>
+    <string name="adx_apps_close">Fermer</string>
+    <string name="adx_app_beercounter">Compteur de Bières Steppi</string>
+    <string name="adx_app_beercounter_text">Compte vos boissons hors ligne et les envoie à Kladde, pour qu’elles apparaissent dans vos journées.</string>
 </resources>

@@ -63,4 +63,18 @@
         <item quantity="one">%d nieuwe soort item</item>
         <item quantity="other">%d nieuwe soorten items</item>
     </plurals>
+    <string name="adx_apps_title">Andere apps</string>
+    <string name="adx_apps_text">Andere apps op deze telefoon kunnen hun items naar Kladde sturen, nadat je dat toestaat. Ze kunnen schrijven, nooit lezen. Verbinden begint in de andere app.</string>
+    <string name="adx_apps_connected">Verbonden</string>
+    <string name="adx_apps_none">Nog geen app verbonden.</string>
+    <string name="adx_apps_revoked">Losgekoppeld. Om weer te sturen, verbind je hem vanuit de app.</string>
+    <string name="adx_apps_revoke">Loskoppelen</string>
+    <string name="adx_apps_revoke_question">%1$s loskoppelen? De app kan dan niets meer sturen. Wat hij tot nu toe stuurde, blijft in Kladde.</string>
+    <string name="adx_apps_cancel">Annuleren</string>
+    <string name="adx_apps_more">Apps die met Kladde werken</string>
+    <string name="adx_apps_open">Openen</string>
+    <string name="adx_apps_play">Google Play</string>
+    <string name="adx_apps_close">Sluiten</string>
+    <string name="adx_app_beercounter">Steppi\'s Bierteller</string>
+    <string name="adx_app_beercounter_text">Telt je drankjes offline en stuurt ze naar Kladde, zodat ze bij je dagen staan.</string>
 </resources>

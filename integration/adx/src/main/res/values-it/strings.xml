@@ -65,4 +65,18 @@
         <item quantity="many">%d nuovi tipi di voce</item>
         <item quantity="other">%d nuovi tipi di voce</item>
     </plurals>
+    <string name="adx_apps_title">Altre app</string>
+    <string name="adx_apps_text">Altre app su questo telefono possono inviare le loro voci a Kladde, dopo che lo permetti. Possono scrivere, mai leggere. La connessione parte dall’altra app.</string>
+    <string name="adx_apps_connected">Connesse</string>
+    <string name="adx_apps_none">Nessuna app ancora connessa.</string>
+    <string name="adx_apps_revoked">Disconnessa. Per inviare di nuovo, connettila dall’app.</string>
+    <string name="adx_apps_revoke">Disconnetti</string>
+    <string name="adx_apps_revoke_question">Disconnettere %1$s? Non potrà più inviare nulla. Ciò che ha inviato finora resta in Kladde.</string>
+    <string name="adx_apps_cancel">Annulla</string>
+    <string name="adx_apps_more">App che funzionano con Kladde</string>
+    <string name="adx_apps_open">Apri</string>
+    <string name="adx_apps_play">Google Play</string>
+    <string name="adx_apps_close">Chiudi</string>
+    <string name="adx_app_beercounter">Il Contabirre di Steppi</string>
+    <string name="adx_app_beercounter_text">Conta le tue bevande offline e le invia a Kladde, così compaiono nelle tue giornate.</string>
 </resources>

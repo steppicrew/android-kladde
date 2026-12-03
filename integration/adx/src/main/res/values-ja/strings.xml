@@ -61,4 +61,18 @@
     <plurals name="adx_label_summary">
         <item quantity="other">新しい記録の種類: %d 件</item>
     </plurals>
+    <string name="adx_apps_title">ほかのアプリ</string>
+    <string name="adx_apps_text">このスマートフォンのほかのアプリは、あなたが許可すると Kladde に記録を送れます。書き込みのみで、読み取りはできません。接続はほかのアプリから始めます。</string>
+    <string name="adx_apps_connected">接続済み</string>
+    <string name="adx_apps_none">接続済みのアプリはまだありません。</string>
+    <string name="adx_apps_revoked">接続を解除しました。もう一度送るには、そのアプリから接続してください。</string>
+    <string name="adx_apps_revoke">接続を解除</string>
+    <string name="adx_apps_revoke_question">%1$s の接続を解除しますか？今後は何も送れなくなります。これまでに送られたものは Kladde に残ります。</string>
+    <string name="adx_apps_cancel">キャンセル</string>
+    <string name="adx_apps_more">Kladde と連携するアプリ</string>
+    <string name="adx_apps_open">開く</string>
+    <string name="adx_apps_play">Google Play</string>
+    <string name="adx_apps_close">閉じる</string>
+    <string name="adx_app_beercounter">Steppi のビールカウンター</string>
+    <string name="adx_app_beercounter_text">飲み物をオフラインで数え、Kladde に送ります。あなたの一日に表示されます。</string>
 </resources>

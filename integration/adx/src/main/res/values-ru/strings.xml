@@ -67,4 +67,18 @@
         <item quantity="many">%d новых типов записей</item>
         <item quantity="other">%d нового типа записей</item>
     </plurals>
+    <string name="adx_apps_title">Другие приложения</string>
+    <string name="adx_apps_text">Другие приложения на этом телефоне могут отправлять свои записи в Kladde после вашего разрешения. Они могут записывать, но никогда не читать. Подключение начинается в другом приложении.</string>
+    <string name="adx_apps_connected">Подключены</string>
+    <string name="adx_apps_none">Пока ни одно приложение не подключено.</string>
+    <string name="adx_apps_revoked">Отключено. Чтобы снова отправлять, подключите его из самого приложения.</string>
+    <string name="adx_apps_revoke">Отключить</string>
+    <string name="adx_apps_revoke_question">Отключить %1$s? Оно больше ничего не сможет отправить. То, что оно уже отправило, останется в Kladde.</string>
+    <string name="adx_apps_cancel">Отмена</string>
+    <string name="adx_apps_more">Приложения, работающие с Kladde</string>
+    <string name="adx_apps_open">Открыть</string>
+    <string name="adx_apps_play">Google Play</string>
+    <string name="adx_apps_close">Закрыть</string>
+    <string name="adx_app_beercounter">Пивной счётчик Steppi</string>
+    <string name="adx_app_beercounter_text">Считает ваши напитки офлайн и отправляет их в Kladde, чтобы они появлялись в ваших днях.</string>
 </resources>
