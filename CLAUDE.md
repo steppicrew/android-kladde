@@ -37,7 +37,7 @@ owner before treating them as fixed. Record decisions in `docs/decisions/` (ADR 
 
 What exists so far: the Gradle skeleton, a minimal `core/model` + `core/data` (trackers and
 data points in Room), the ADX receiver in `integration/adx`, routines in `feature/routines` (see
-"Routines & reminders"), the day page in `feature/diary` (see "Diary and day page"), the export (see "Export") and **encryption at rest** (built 2026-11-29, `docs/crypto.md` format 1,
+"Routines & reminders"), the day page in `feature/diary` (see "Diary and day page"), an introduction (four pages in `app/…/intro`, shown once before the setup of a new install and from the menu, "Einführung"), the export (see "Export") and **encryption at rest** (built 2026-11-29, `docs/crypto.md` format 1,
 ADR 0003): `core/crypto` (vault key, passphrase and recovery slots, pure Kotlin on a `Sodium`
 interface; the Lazysodium adapter in `core/crypto/src/lazysodium` is compiled into the tests and the
 app), `AppVault` + `DeviceKey` + `Gate` + setup/unlock screens in `app/…/vault`, and SQLCipher in
