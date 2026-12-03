@@ -137,3 +137,46 @@ dependencies {
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.test.ext.junit)
 }
+
+// ADX is built from a source checkout shared with Beer Counter (settings.gradle.kts). Debug builds take
+// it as it is, half-edited files included. A release must be rebuildable, so before any work its ADX has
+// to be committed and on origin/main; each artefact this run built gets a <artefact>.adx-commit record.
+val adxDir = file(gradle.extra["adxDir"] as String)
+val releaseTasks = setOf(":app:bundleRelease", ":app:assembleRelease")
+val releaseStarted = System.currentTimeMillis()
+
+fun adxGit(vararg args: String): String {
+    val process = ProcessBuilder("git", "-C", adxDir.path, *args).redirectErrorStream(true).start()
+    val out =
+        process.inputStream
+            .bufferedReader()
+            .readText()
+            .trim()
+    if (process.waitFor() != 0) throw GradleException("git ${args.joinToString(" ")} in $adxDir failed:\n$out")
+    return out
+}
+
+gradle.taskGraph.whenReady {
+    if (releaseTasks.none { hasTask(it) }) return@whenReady
+    if (!adxDir.resolve(".git").exists()) throw GradleException("ADX checkout not found at $adxDir: set ADX_DIR (see .env.sample).")
+    val dirty = adxGit("status", "--short", "--untracked-files=no")
+    if (dirty.isNotEmpty()) throw GradleException("ADX at $adxDir has uncommitted changes; commit them before a release build:\n$dirty")
+    adxGit("fetch", "--quiet", "origin", "main")
+    val pushed = ProcessBuilder("git", "-C", adxDir.path, "merge-base", "--is-ancestor", "HEAD", "origin/main").start().waitFor() == 0
+    val short = adxGit("rev-parse", "--short", "HEAD")
+    if (!pushed) throw GradleException("ADX commit $short is not on origin/main; push it before a release build.")
+    logger.lifecycle("ADX $short from $adxDir")
+}
+
+tasks.matching { it.path in releaseTasks }.configureEach {
+    doLast {
+        val commit = adxGit("rev-parse", "HEAD")
+        layout.buildDirectory
+            .dir("outputs")
+            .get()
+            .asFile
+            .walk()
+            .filter { (it.extension == "aab" || it.extension == "apk") && "release" in it.path && it.lastModified() >= releaseStarted }
+            .forEach { File("${it.path}.adx-commit").writeText("$commit\n") }
+    }
+}

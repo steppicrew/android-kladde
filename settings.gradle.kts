@@ -29,6 +29,8 @@ val adxDir =
             ?.trim('"', '\'')
         ?: "../android-apx"
 includeBuild(adxDir)
+// For the release check in app/build.gradle.kts: the same checkout, resolved once.
+gradle.extra["adxDir"] = file(adxDir).absolutePath
 
 include(":app")
 include(":core:model")
