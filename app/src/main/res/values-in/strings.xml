@@ -68,4 +68,17 @@
     <string name="import_damaged">File rusak.</string>
     <string name="import_failed">File tidak bisa dibaca.</string>
     <string name="import_out_of_memory">Memori tidak cukup untuk membuka file.</string>
+    <string name="intro_menu">Pengenalan</string>
+    <string name="intro_skip">Lewati</string>
+    <string name="intro_next">Berikutnya</string>
+    <string name="intro_start">Mulai</string>
+    <string name="intro_page">Halaman %1$d dari %2$d</string>
+    <string name="intro_day_title">Hari Anda di satu tempat</string>
+    <string name="intro_day_text">Kladde adalah buku harian sekaligus pelacak. Setiap hari ia bertanya “Bagaimana hari Anda?” dan menyimpan tulisan Anda serta nilai yang ingin Anda catat: tidur, kopi, suasana hati – apa pun yang berupa angka, ya atau tidak, atau beberapa kata. “Catatan” menampilkan hari-hari Anda sebagai kartu.</string>
+    <string name="intro_routines_title">Rutinitas yang menyesuaikan</string>
+    <string name="intro_routines_text">Rencanakan yang berulang: olahraga pukul 18.00 kecuali hari Rabu, janji pada Senin ke-1 dan ke-3 setiap bulan. Tandai sebagai selesai atau dilewati, pindahkan atau batalkan satu hari, jeda semuanya saat liburan. Pengingat datang kapan pun Anda mau.</string>
+    <string name="intro_apps_title">Aplikasi lain dapat menambahkan</string>
+    <string name="intro_apps_text">Aplikasi lain, misalnya penghitung minuman, dapat mengirim entrinya ke Kladde – hanya setelah Anda mengizinkan, satu per satu. Mereka bisa menulis, tidak pernah membaca. Tidur Anda bisa diambil dari Health Connect jika Anda menyalakannya.</string>
+    <string name="intro_private_title">Pribadi sejak awal</string>
+    <string name="intro_private_text">Semuanya tetap di ponsel ini, dienkripsi dengan frasa sandi Anda. Kladde tidak punya akses internet. Simpan kunci pemulihan Anda dengan aman: tanpa frasa sandi atau kunci pemulihan, tidak ada yang bisa mengembalikan data Anda, bahkan pengembangnya.</string>
 </resources>

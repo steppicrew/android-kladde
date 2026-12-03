@@ -68,4 +68,17 @@
     <string name="import_damaged">文件已损坏。</string>
     <string name="import_failed">无法读取文件。</string>
     <string name="import_out_of_memory">内存不足，无法打开文件。</string>
+    <string name="intro_menu">介绍</string>
+    <string name="intro_skip">跳过</string>
+    <string name="intro_next">下一步</string>
+    <string name="intro_start">开始使用</string>
+    <string name="intro_page">第 %1$d 页，共 %2$d 页</string>
+    <string name="intro_day_title">你的一天，都在一处</string>
+    <string name="intro_day_text">Kladde 是日记和记录工具的合体。每天它都会问“今天过得怎么样？”，并保存你的文字和你想记录的数值：睡眠、咖啡、心情——任何可以用数字、是或否、或几个词表示的内容。“记录”会把你的每一天显示为卡片。</string>
+    <string name="intro_routines_title">随你调整的日常</string>
+    <string name="intro_routines_text">规划重复的事：除周三外每天 18:00 运动，每月第 1 个和第 3 个周一的约会。把它标为完成或跳过，移动或取消某一天，度假时全部暂停。提醒会在你想要的时候到来。</string>
+    <string name="intro_apps_title">其他应用也能添加内容</string>
+    <string name="intro_apps_text">其他应用（例如饮品计数器）可以把条目发送到 Kladde——但必须先经你逐个应用允许。它们只能写入，永远不能读取。开启后，你的睡眠可以来自 Health Connect。</string>
+    <string name="intro_private_title">生来私密</string>
+    <string name="intro_private_text">所有内容都留在这部手机上，并用你的密码短语加密。Kladde 没有联网权限。请妥善保管恢复密钥：没有密码短语或恢复密钥，任何人都无法找回你的数据，开发者也不行。</string>
 </resources>

@@ -68,4 +68,17 @@
     <string name="import_damaged">Dosya bozuk.</string>
     <string name="import_failed">Dosya okunamadı.</string>
     <string name="import_out_of_memory">Dosyayı açmak için yeterli bellek yok.</string>
+    <string name="intro_menu">Tanıtım</string>
+    <string name="intro_skip">Atla</string>
+    <string name="intro_next">İleri</string>
+    <string name="intro_start">Başlayalım</string>
+    <string name="intro_page">Sayfa %1$d / %2$d</string>
+    <string name="intro_day_title">Günün tek bir yerde</string>
+    <string name="intro_day_text">Kladde bir günlük ve bir takipçi bir arada. Her gün “Günün nasıl geçti?” diye sorar; metnini ve kaydetmek istediğin değerleri saklar: uyku, kahve, ruh hali – bir sayı, bir evet ya da hayır veya birkaç kelime olan her şey. “Kayıtlar” günlerini kartlar olarak gösterir.</string>
+    <string name="intro_routines_title">Sana uyan rutinler</string>
+    <string name="intro_routines_text">Tekrar edenleri planla: çarşamba hariç saat 18:00’de spor, ayın 1. ve 3. pazartesi günü bir randevu. Yapıldı ya da atlandı olarak işaretle, tek bir günü taşı ya da iptal et, tatilde hepsini duraklat. Hatırlatıcılar istediğin zaman gelir.</string>
+    <string name="intro_apps_title">Diğer uygulamalar ekleyebilir</string>
+    <string name="intro_apps_text">Diğer uygulamalar, örneğin bir içecek sayacı, kayıtlarını Kladde’ye gönderebilir – ancak sen izin verdikten sonra, uygulama uygulama. Yazabilirler, asla okuyamazlar. Açarsan uykun Health Connect’ten gelebilir.</string>
+    <string name="intro_private_title">Tasarımı gereği gizli</string>
+    <string name="intro_private_text">Her şey bu telefonda, parola cümlenle şifrelenmiş olarak kalır. Kladde’nin internet erişimi yoktur. Kurtarma anahtarını güvenle sakla: parola cümlesi ya da kurtarma anahtarı olmadan kimse verilerini geri getiremez, geliştirici bile.</string>
 </resources>

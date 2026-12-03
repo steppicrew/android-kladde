@@ -68,4 +68,17 @@
     <string name="import_damaged">फ़ाइल खराब है।</string>
     <string name="import_failed">फ़ाइल पढ़ी नहीं जा सकी।</string>
     <string name="import_out_of_memory">फ़ाइल खोलने के लिए पर्याप्त मेमोरी नहीं है।</string>
+    <string name="intro_menu">परिचय</string>
+    <string name="intro_skip">छोड़ें</string>
+    <string name="intro_next">आगे</string>
+    <string name="intro_start">शुरू करें</string>
+    <string name="intro_page">पेज %1$d / %2$d</string>
+    <string name="intro_day_title">आपका दिन, एक ही जगह</string>
+    <string name="intro_day_text">Kladde एक डायरी और ट्रैकर दोनों है। हर दिन यह पूछता है “आपका दिन कैसा रहा?” और आपका लेख और वे मान सहेजता है जिन्हें आप दर्ज करना चाहते हैं: नींद, कॉफ़ी, मूड – जो कुछ भी एक संख्या, हाँ या ना, या कुछ शब्द हो। “प्रविष्टियाँ” आपके दिनों को कार्ड के रूप में दिखाता है।</string>
+    <string name="intro_routines_title">आपके साथ चलने वाली दिनचर्या</string>
+    <string name="intro_routines_text">जो दोहराया जाता है उसकी योजना बनाएँ: बुधवार को छोड़कर 18:00 बजे व्यायाम, महीने के पहले और तीसरे सोमवार को एक मुलाक़ात। उसे किया गया या छोड़ा गया चिह्नित करें, किसी एक दिन को खिसकाएँ या रद्द करें, छुट्टी में सब कुछ रोक दें। रिमाइंडर तब आते हैं जब आप चाहें।</string>
+    <string name="intro_apps_title">दूसरे ऐप भी जोड़ सकते हैं</string>
+    <string name="intro_apps_text">दूसरे ऐप, जैसे कोई ड्रिंक काउंटर, अपनी प्रविष्टियाँ Kladde को भेज सकते हैं – लेकिन तभी जब आप हर ऐप को अलग से अनुमति दें। वे सिर्फ़ लिख सकते हैं, कभी पढ़ नहीं सकते। चालू करने पर आपकी नींद Health Connect से आ सकती है।</string>
+    <string name="intro_private_title">शुरू से निजी</string>
+    <string name="intro_private_text">सब कुछ इसी फ़ोन पर रहता है, आपके पासफ़्रेज़ से एन्क्रिप्ट होकर। Kladde के पास इंटरनेट की पहुँच नहीं है। अपनी रिकवरी कुंजी संभालकर रखें: पासफ़्रेज़ या रिकवरी कुंजी के बिना कोई भी आपका डेटा वापस नहीं ला सकता, डेवलपर भी नहीं।</string>
 </resources>

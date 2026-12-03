@@ -68,4 +68,17 @@
     <string name="import_damaged">Het bestand is beschadigd.</string>
     <string name="import_failed">Het bestand kon niet worden gelezen.</string>
     <string name="import_out_of_memory">Niet genoeg geheugen om het bestand te openen.</string>
+    <string name="intro_menu">Introductie</string>
+    <string name="intro_skip">Overslaan</string>
+    <string name="intro_next">Volgende</string>
+    <string name="intro_start">Aan de slag</string>
+    <string name="intro_page">Pagina %1$d van %2$d</string>
+    <string name="intro_day_title">Je dag op één plek</string>
+    <string name="intro_day_text">Kladde is een dagboek en een tracker in één. Elke dag vraagt ‘Hoe was je dag?’ en bewaart je tekst en de waarden die je wilt bijhouden: slaap, koffie, stemming – alles wat een getal, een ja of nee, of een paar woorden is. ‘Items’ toont je dagen als kaarten.</string>
+    <string name="intro_routines_title">Routines die meebewegen</string>
+    <string name="intro_routines_text">Plan wat terugkomt: sporten om 18:00 behalve op woensdag, een afspraak op de 1e en 3e maandag van de maand. Vink het af als gedaan of overgeslagen, verplaats of schrap één dag, pauzeer alles tijdens een vakantie. Herinneringen komen wanneer jij wilt.</string>
+    <string name="intro_apps_title">Andere apps kunnen aanvullen</string>
+    <string name="intro_apps_text">Andere apps, zoals een drankjesteller, kunnen hun items naar Kladde sturen – pas nadat je het toestaat, app voor app. Ze kunnen schrijven, nooit lezen. Je slaap kan uit Health Connect komen als je dat inschakelt.</string>
+    <string name="intro_private_title">Privé van opzet</string>
+    <string name="intro_private_text">Alles blijft op deze telefoon, versleuteld met je wachtzin. Kladde heeft geen internettoegang. Bewaar je herstelsleutel goed: zonder wachtzin of herstelsleutel kan niemand je gegevens terughalen, ook de ontwikkelaar niet.</string>
 </resources>

@@ -68,4 +68,17 @@
     <string name="import_damaged">Plik jest uszkodzony.</string>
     <string name="import_failed">Nie udało się odczytać pliku.</string>
     <string name="import_out_of_memory">Za mało pamięci, aby otworzyć plik.</string>
+    <string name="intro_menu">Wprowadzenie</string>
+    <string name="intro_skip">Pomiń</string>
+    <string name="intro_next">Dalej</string>
+    <string name="intro_start">Zaczynamy</string>
+    <string name="intro_page">Strona %1$d z %2$d</string>
+    <string name="intro_day_title">Twój dzień w jednym miejscu</string>
+    <string name="intro_day_text">Kladde to dziennik i tracker w jednym. Każdy dzień pyta „Jak minął Ci dzień?” i zapisuje Twój tekst oraz wartości, które chcesz notować: sen, kawę, nastrój – wszystko, co jest liczbą, tak lub nie albo kilkoma słowami. „Wpisy” pokazują Twoje dni jako karty.</string>
+    <string name="intro_routines_title">Rutyny, które się dopasowują</string>
+    <string name="intro_routines_text">Zaplanuj to, co się powtarza: trening o 18:00 oprócz śród, spotkanie w 1. i 3. poniedziałek miesiąca. Odhacz jako zrobione lub pominięte, przesuń lub odwołaj pojedynczy dzień, wstrzymaj wszystko na czas urlopu. Przypomnienia przychodzą wtedy, kiedy chcesz.</string>
+    <string name="intro_apps_title">Inne aplikacje mogą dodawać</string>
+    <string name="intro_apps_text">Inne aplikacje, na przykład licznik napojów, mogą wysyłać swoje wpisy do Kladde – dopiero gdy na to pozwolisz, aplikacja po aplikacji. Mogą zapisywać, nigdy odczytywać. Twój sen może pochodzić z Health Connect, jeśli to włączysz.</string>
+    <string name="intro_private_title">Prywatne z założenia</string>
+    <string name="intro_private_text">Wszystko zostaje na tym telefonie, zaszyfrowane Twoim hasłem frazowym. Kladde nie ma dostępu do internetu. Przechowuj bezpiecznie klucz odzyskiwania: bez hasła frazowego ani klucza odzyskiwania nikt nie odzyska Twoich danych, nawet twórca aplikacji.</string>
 </resources>

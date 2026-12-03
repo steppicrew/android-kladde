@@ -68,4 +68,17 @@
     <string name="import_damaged">Le fichier est endommagé.</string>
     <string name="import_failed">Le fichier n\'a pas pu être lu.</string>
     <string name="import_out_of_memory">Mémoire insuffisante pour ouvrir le fichier.</string>
+    <string name="intro_menu">Introduction</string>
+    <string name="intro_skip">Passer</string>
+    <string name="intro_next">Suivant</string>
+    <string name="intro_start">C’est parti</string>
+    <string name="intro_page">Page %1$d sur %2$d</string>
+    <string name="intro_day_title">Votre journée en un seul endroit</string>
+    <string name="intro_day_text">Kladde est un journal et un suivi en un. Chaque jour demande « Comment s’est passée votre journée ? » et garde votre texte et les valeurs que vous voulez noter : sommeil, café, humeur – tout ce qui est un nombre, un oui ou un non, ou quelques mots. « Entrées » montre vos jours sous forme de cartes.</string>
+    <string name="intro_routines_title">Des routines qui s’adaptent</string>
+    <string name="intro_routines_text">Planifiez ce qui se répète : du sport à 18 h sauf le mercredi, un rendez-vous le 1er et le 3e lundi du mois. Cochez-le comme fait ou sauté, déplacez ou annulez un seul jour, mettez tout en pause pendant les vacances. Les rappels arrivent quand vous le souhaitez.</string>
+    <string name="intro_apps_title">D’autres apps peuvent compléter</string>
+    <string name="intro_apps_text">D’autres apps, comme un compteur de boissons, peuvent envoyer leurs entrées à Kladde – seulement après votre accord, app par app. Elles peuvent écrire, jamais lire. Votre sommeil peut venir de Health Connect si vous l’activez.</string>
+    <string name="intro_private_title">Privé par conception</string>
+    <string name="intro_private_text">Tout reste sur ce téléphone, chiffré avec votre phrase secrète. Kladde n’a pas accès à internet. Gardez votre clé de récupération en lieu sûr : sans la phrase secrète ni la clé de récupération, personne ne peut récupérer vos données, pas même le développeur.</string>
 </resources>

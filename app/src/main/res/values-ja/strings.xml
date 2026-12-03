@@ -68,4 +68,17 @@
     <string name="import_damaged">ファイルが壊れています。</string>
     <string name="import_failed">ファイルを読み込めませんでした。</string>
     <string name="import_out_of_memory">ファイルを開くためのメモリが足りません。</string>
+    <string name="intro_menu">はじめに</string>
+    <string name="intro_skip">スキップ</string>
+    <string name="intro_next">次へ</string>
+    <string name="intro_start">はじめる</string>
+    <string name="intro_page">%1$d / %2$d ページ</string>
+    <string name="intro_day_title">一日をひとつの場所に</string>
+    <string name="intro_day_text">Kladde は日記とトラッカーがひとつになったアプリです。毎日「今日はどんな一日でしたか？」とたずね、あなたの文章と記録したい値を残します。睡眠、コーヒー、気分など、数値・はい／いいえ・短い言葉で表せるものなら何でも。「記録」では日ごとにカードで表示されます。</string>
+    <string name="intro_routines_title">生活に合わせるルーティン</string>
+    <string name="intro_routines_text">繰り返す予定を計画しましょう。水曜日以外の18:00に運動、毎月第1・第3月曜日に約束など。完了やスキップとしてチェックし、1日だけ移動や取り消しをし、休暇中はすべて一時停止できます。リマインダーは好きなタイミングで届きます。</string>
+    <string name="intro_apps_title">ほかのアプリからも追加できます</string>
+    <string name="intro_apps_text">飲み物カウンターなどのほかのアプリが Kladde に記録を送れます。ただし、アプリごとにあなたが許可した後だけです。書き込みのみで、読み取りはできません。オンにすれば、睡眠を Health Connect から取り込めます。</string>
+    <string name="intro_private_title">最初からプライベート</string>
+    <string name="intro_private_text">すべてはこのスマートフォンに保存され、あなたのパスフレーズで暗号化されます。Kladde はインターネットにアクセスしません。復元キーは大切に保管してください。パスフレーズも復元キーもなければ、開発者を含め誰もデータを取り戻せません。</string>
 </resources>

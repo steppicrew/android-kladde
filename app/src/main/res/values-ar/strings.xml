@@ -68,4 +68,17 @@
     <string name="import_damaged">الملف تالف.</string>
     <string name="import_failed">تعذّرت قراءة الملف.</string>
     <string name="import_out_of_memory">لا توجد ذاكرة كافية لفتح الملف.</string>
+    <string name="intro_menu">مقدمة</string>
+    <string name="intro_skip">تخطٍّ</string>
+    <string name="intro_next">التالي</string>
+    <string name="intro_start">لنبدأ</string>
+    <string name="intro_page">الصفحة %1$d من %2$d</string>
+    <string name="intro_day_title">يومك في مكان واحد</string>
+    <string name="intro_day_text">Kladde مذكّرات ومتتبّع في تطبيق واحد. يسألك كل يوم «كيف كان يومك؟» ويحفظ نصّك والقيم التي تريد تسجيلها: النوم، القهوة، المزاج – أي شيء يكون رقمًا أو نعم أو لا أو بضع كلمات. يعرض «الإدخالات» أيامك على شكل بطاقات.</string>
+    <string name="intro_routines_title">روتين يتكيّف معك</string>
+    <string name="intro_routines_text">خطّط لما يتكرر: رياضة في الساعة 18:00 ما عدا الأربعاء، موعد في الاثنين الأول والثالث من كل شهر. علّمه كمنجز أو متخطّى، انقل يومًا واحدًا أو ألغِه، أوقف كل شيء مؤقتًا في الإجازة. تصلك التذكيرات متى شئت.</string>
+    <string name="intro_apps_title">يمكن لتطبيقات أخرى أن تضيف</string>
+    <string name="intro_apps_text">يمكن لتطبيقات أخرى، مثل عدّاد المشروبات، أن ترسل إدخالاتها إلى Kladde – فقط بعد أن تسمح بذلك، تطبيقًا تلو الآخر. يمكنها الكتابة، ولا يمكنها القراءة أبدًا. يمكن أن يأتي نومك من Health Connect إذا فعّلت ذلك.</string>
+    <string name="intro_private_title">خصوصية منذ البداية</string>
+    <string name="intro_private_text">يبقى كل شيء على هذا الهاتف، مشفّرًا بعبارة المرور الخاصة بك. لا يملك Kladde وصولًا إلى الإنترنت. احتفظ بمفتاح الاسترداد في مكان آمن: من دون عبارة المرور أو مفتاح الاسترداد لا يستطيع أحد استعادة بياناتك، ولا حتى المطوّر.</string>
 </resources>

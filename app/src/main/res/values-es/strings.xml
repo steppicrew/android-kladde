@@ -68,4 +68,17 @@
     <string name="import_damaged">El archivo está dañado.</string>
     <string name="import_failed">No se pudo leer el archivo.</string>
     <string name="import_out_of_memory">No hay memoria suficiente para abrir el archivo.</string>
+    <string name="intro_menu">Introducción</string>
+    <string name="intro_skip">Omitir</string>
+    <string name="intro_next">Siguiente</string>
+    <string name="intro_start">Empezar</string>
+    <string name="intro_page">Página %1$d de %2$d</string>
+    <string name="intro_day_title">Tu día en un solo lugar</string>
+    <string name="intro_day_text">Kladde es un diario y un registro en uno. Cada día pregunta «¿Qué tal tu día?» y guarda tu texto y los valores que quieras anotar: sueño, café, ánimo… todo lo que sea un número, un sí o un no, o unas pocas palabras. «Entradas» muestra tus días como tarjetas.</string>
+    <string name="intro_routines_title">Rutinas que se adaptan</string>
+    <string name="intro_routines_text">Planifica lo que se repite: entrenar a las 18:00 excepto los miércoles, una cita el 1.º y el 3.º lunes del mes. Márcalo como hecho u omitido, mueve o cancela un solo día, pausa todo durante unas vacaciones. Los recordatorios llegan cuando tú quieras.</string>
+    <string name="intro_apps_title">Otras apps pueden aportar</string>
+    <string name="intro_apps_text">Otras apps, como un contador de bebidas, pueden enviar sus entradas a Kladde, solo después de que lo permitas, app por app. Pueden escribir, nunca leer. Tu sueño puede venir de Health Connect si lo activas.</string>
+    <string name="intro_private_title">Privado por diseño</string>
+    <string name="intro_private_text">Todo se queda en este teléfono, cifrado con tu frase de contraseña. Kladde no tiene acceso a internet. Guarda bien tu clave de recuperación: sin la frase de contraseña ni la clave de recuperación nadie puede recuperar tus datos, ni siquiera el desarrollador.</string>
 </resources>
