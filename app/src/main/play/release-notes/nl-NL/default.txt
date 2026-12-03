@@ -1,2 +1,2 @@
-• Kladde is veel kleiner: ongeveer 7 MB in plaats van 36
-• Na het instellen van de versleuteling wordt niet meer een tweede keer om de wachtwoordzin gevraagd
+• Nieuw: een korte introductie van wat Kladde doet, ook in het menu
+• Nieuw: ‘Andere apps’ in het menu: verbonden apps bekijken en loskoppelen, en apps vinden die met Kladde werken

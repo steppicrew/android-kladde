@@ -1,2 +1,2 @@
-• Kladde ist viel kleiner: etwa 7 MB statt 36
-• Nach dem Einrichten der Verschlüsselung fragt es nicht mehr ein zweites Mal nach der Passphrase
+• Neu: eine kurze Einführung, was Kladde kann, auch im Menü
+• Neu: „Andere Apps“ im Menü: verbundene Apps sehen und trennen, und Apps finden, die mit Kladde zusammenarbeiten

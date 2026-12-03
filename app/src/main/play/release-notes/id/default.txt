@@ -1,2 +1,2 @@
-• Kladde jauh lebih kecil: sekitar 7 MB, bukan 36
-• Setelah mengatur enkripsi, frasa sandi tidak lagi diminta untuk kedua kalinya
+• Baru: pengenalan singkat tentang apa yang dilakukan Kladde, juga di menu
+• Baru: “Aplikasi lain” di menu: lihat dan putuskan aplikasi yang tersambung, serta temukan aplikasi yang bekerja dengan Kladde

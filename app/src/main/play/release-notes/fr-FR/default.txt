@@ -1,2 +1,2 @@
-• Kladde est beaucoup plus léger : environ 7 Mo au lieu de 36
-• Après la configuration du chiffrement, la phrase secrète n'est plus demandée une seconde fois
+• Nouveau : une courte introduction à ce que fait Kladde, aussi dans le menu
+• Nouveau : « Autres apps » dans le menu : voir et déconnecter les apps connectées, et trouver des apps compatibles avec Kladde

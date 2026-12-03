@@ -1,2 +1,2 @@
-• Kladde jest dużo mniejsza: około 7 MB zamiast 36
-• Po skonfigurowaniu szyfrowania nie prosi już drugi raz o frazę hasła
+• Nowość: krótkie wprowadzenie do tego, co robi Kladde, także w menu
+• Nowość: „Inne aplikacje” w menu: zobacz i rozłącz połączone aplikacje oraz znajdź aplikacje współpracujące z Kladde

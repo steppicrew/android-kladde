@@ -1,2 +1,2 @@
-• Kladde è molto più piccola: circa 7 MB invece di 36
-• Dopo aver configurato la cifratura, non chiede più la passphrase una seconda volta
+• Novità: una breve introduzione a ciò che fa Kladde, anche nel menu
+• Novità: «Altre app» nel menu: vedi e disconnetti le app connesse e trova app che funzionano con Kladde

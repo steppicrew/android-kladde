@@ -1,2 +1,2 @@
-• Kladde is much smaller: about 7 MB instead of 36
-• After setting up encryption, it no longer asks for the passphrase a second time
+• New: a short introduction to what Kladde does, also in the menu
+• New: “Other apps” in the menu: see and disconnect connected apps, and find apps that work with Kladde
