@@ -47,9 +47,10 @@ fingerprint / screen lock / passphrase once per phone start. `AppVault.State`: `
 plain database, setup screen), `LOCKED` (device slot lost: the database is not opened, receivers
 and ADX back off), `UNLOCKED`. Auth-bound A2/A3 come with auto-lock. **No sync yet.** Hilt is
 deferred (ADR 0003: manual wiring in `KladdeApp` stays). The privacy
-policy is live on GitHub Pages (see "Privacy & legal"). Known gaps: no revoke screen for ADX
-senders (`AdxReceiver.revoke` exists), and the entry list shows the sender's package name
-instead of its label.
+policy is live on GitHub Pages (see "Privacy & legal"). "Andere Apps" in the menu (`OtherAppsScreen` in
+`integration/adx`) lists connected ADX senders with "Trennen" (`AdxReceiver.revoke`) and suggests
+known senders (`KNOWN_APPS`, each needs a `<queries>` entry), opened if installed or on Google Play.
+Known gap: the entry list shows the sender's package name instead of its label.
 
 ## Tech stack (proposed)
 
@@ -379,7 +380,7 @@ What Kladde does (`integration/adx`):
   asks for a display name and count-only vs. default values for the stream's attrs. The
   main screen shows a counter while labels are open. Sender values always beat a label's
   defaults. The notification permission is asked for on Allow in `ConnectActivity`.
-- Revoking a sender: `AdxReceiver.revoke(packageName)`.
+- Revoking a sender: "Andere Apps" in the menu (`OtherAppsScreen`, `AdxReceiver.revoke`).
 
 **Locked vault — current behaviour (option B):** while the vault is locked, every
 `AdxStore` call throws `AdxBusyException`; the sender keeps the ops in its outbox and
@@ -509,7 +510,7 @@ Privacy policy (linked from Play): https://steppicrew.github.io/android-kladde/
   (`allowBackup="false"`), reminders show the routine's name, also on the lock screen, chosen
   routines go unencrypted into a local Kladde calendar (no account, no other calendar read), sleep is
   read from Health Connect only if the user turns it on (read only, while a day is open: that night
-  and the 30 before for the usual length), ADX senders write-only and approved per app + cert, new entry
+  and the 30 before for the usual length), ADX senders write-only and approved per app + cert, disconnected under "Andere Apps", which checks on the device whether suggested apps are installed and links to Play, new entry
   types asked about in the app and by a notification without details on the lock screen, an export
   only when asked, to a place the user picks, password-protected unless turned off, and an import
   reads only a file the user picks and only adds. Adding
