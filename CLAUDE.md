@@ -612,7 +612,12 @@ The release build runs R8 (code ~32 → ~4 MB); keep rules in `app/proguard-rule
 Lazysodium bind libsodium by name). A crash from a missing rule shows only in the release build, so
 **test the signed release APK on the emulator** before uploading (`./gw assembleRelease`, package
 `de.steppicrew.kladde`, never on the owner's phone): vault setup and unlock, export/import with a
-password, a routine, Health Connect. `./scripts/check-keystore.sh` checks key and password, `./gw bundleRelease` signs with it (debug
+password, a routine, Health Connect. **ADX in a release:** ADX is built from the checkout shared with Beer Counter (`ADX_DIR`).
+Debug builds take it as it is; `bundleRelease` / `assembleRelease` (and so `publishReleaseBundle`)
+refuse to start while ADX has uncommitted changes or its commit is not on `origin/main`, and write
+`<artefact>.adx-commit` beside each release file they built (`app/build.gradle.kts`). Beer Counter's
+`scripts/build-android.sh` does the same. `./gw` takes `ADX_DIR` from `.env` even when the
+environment sets it. `./scripts/check-keystore.sh` checks key and password, `./gw bundleRelease` signs with it (debug
 key as fallback without one), `./gw publishReleaseBundle` uploads to the internal track
 (Gradle Play Publisher, service account `PLAY_SERVICE_ACCOUNT_JSON`; `-Pplay.track=…` for others).
 Store graphics live in `app/src/main/play/listings/{de-DE,en-US}/graphics/` (`./gw publishListing`):
