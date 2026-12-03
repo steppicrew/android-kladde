@@ -49,6 +49,8 @@ import de.steppicrew.kladde.diary.DayScreen
 import de.steppicrew.kladde.diary.EntriesScreen
 import de.steppicrew.kladde.export.ExportScreen
 import de.steppicrew.kladde.export.ImportScreen
+import de.steppicrew.kladde.intro.IntroScreen
+import de.steppicrew.kladde.intro.IntroSeen
 import de.steppicrew.kladde.routines.Reminders
 import de.steppicrew.kladde.routines.RoutinesScreen
 import de.steppicrew.kladde.vault.AppVault
@@ -85,6 +87,8 @@ class MainActivity : ComponentActivity() {
             var newRecoveryKey by rememberSaveable { mutableStateOf(false) }
             var exporting by rememberSaveable { mutableStateOf(false) }
             var importing by rememberSaveable { mutableStateOf(false) }
+            val introSeen = remember { IntroSeen(this) }
+            var intro by rememberSaveable { mutableStateOf(false) }
             val pass = {
                 app.gate.pass()
                 gateOpen = true
@@ -93,6 +97,11 @@ class MainActivity : ComponentActivity() {
                 // Edge-to-edge is forced from SDK 35; keep content clear of the system bars.
                 Surface(Modifier.fillMaxSize().safeDrawingPadding()) {
                     when {
+                        intro || (state == AppVault.State.NONE && !introSeen.seen) ->
+                            IntroScreen {
+                                introSeen.mark()
+                                intro = false
+                            }
                         state == AppVault.State.NONE ->
                             SetupScreen(app.vault::create) {
                                 // The passphrase was just typed: no gate right after the restart.
@@ -111,10 +120,15 @@ class MainActivity : ComponentActivity() {
                         exporting -> ExportScreen(app.dataExport, app.sodium) { exporting = false }
                         importing -> ImportScreen(app.dataImport, app.sodium) { importing = false }
                         else ->
-                            MainScreen(app, onNewRecoveryKey = { newRecoveryKey = true }, onExport = { exporting = true }, onImport = {
-                                importing =
-                                    true
-                            })
+                            MainScreen(
+                                app,
+                                MenuActions(
+                                    onIntro = { intro = true },
+                                    onExport = { exporting = true },
+                                    onImport = { importing = true },
+                                    onNewRecoveryKey = { newRecoveryKey = true },
+                                ),
+                            )
                     }
                 }
             }
@@ -125,9 +139,7 @@ class MainActivity : ComponentActivity() {
     @Composable
     private fun MainScreen(
         app: KladdeApp,
-        onNewRecoveryKey: () -> Unit,
-        onExport: () -> Unit,
-        onImport: () -> Unit,
+        menu: MenuActions,
     ) {
         val labels by app.subTypeLabelRepository.observeAll().collectAsStateWithLifecycle(emptyList())
         val open by app.subTypeLabelRepository.observeOpen().collectAsStateWithLifecycle(emptyList())
@@ -140,7 +152,7 @@ class MainActivity : ComponentActivity() {
         Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Tabs(tab, Modifier.weight(1f)) { tab = it }
-                MainMenu(onNewRecoveryKey, onExport, onImport)
+                MainMenu(menu)
             }
             when (tab) {
                 MainTab.ENTRIES -> {
@@ -225,40 +237,37 @@ private fun Tabs(
     }
 }
 
-/** The menu beside the tabs: export, import, and a new recovery key. */
+/** What the menu beside the tabs opens. */
+private class MenuActions(
+    val onIntro: () -> Unit,
+    val onExport: () -> Unit,
+    val onImport: () -> Unit,
+    val onNewRecoveryKey: () -> Unit,
+)
+
+/** The menu beside the tabs: the introduction, export, import, and a new recovery key. */
 @Composable
-private fun MainMenu(
-    onNewRecoveryKey: () -> Unit,
-    onExport: () -> Unit,
-    onImport: () -> Unit,
-) {
+private fun MainMenu(menu: MenuActions) {
     var open by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { open = true }) {
             Icon(painterResource(R.drawable.ic_kladde_more), contentDescription = stringResource(R.string.menu))
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.export_menu)) },
-                onClick = {
-                    open = false
-                    onExport()
-                },
-            )
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.import_menu)) },
-                onClick = {
-                    open = false
-                    onImport()
-                },
-            )
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.vault_new_recovery_title)) },
-                onClick = {
-                    open = false
-                    onNewRecoveryKey()
-                },
-            )
+            listOf(
+                R.string.intro_menu to menu.onIntro,
+                R.string.export_menu to menu.onExport,
+                R.string.import_menu to menu.onImport,
+                R.string.vault_new_recovery_title to menu.onNewRecoveryKey,
+            ).forEach { (label, action) ->
+                DropdownMenuItem(
+                    text = { Text(stringResource(label)) },
+                    onClick = {
+                        open = false
+                        action()
+                    },
+                )
+            }
         }
     }
 }

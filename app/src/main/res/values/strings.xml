@@ -69,4 +69,17 @@
     <string name="import_damaged">The file is damaged.</string>
     <string name="import_failed">The file could not be read.</string>
     <string name="import_out_of_memory">Not enough memory to open the file.</string>
+    <string name="intro_menu">Introduction</string>
+    <string name="intro_skip">Skip</string>
+    <string name="intro_next">Next</string>
+    <string name="intro_start">Get started</string>
+    <string name="intro_page">Page %1$d of %2$d</string>
+    <string name="intro_day_title">Your day in one place</string>
+    <string name="intro_day_text">Kladde is a diary and a tracker in one. Each day asks “How was your day?” and keeps your text and the values you want to record: sleep, coffee, mood – anything that is a number, a yes or no, or a few words. “Entries” shows your days as cards.</string>
+    <string name="intro_routines_title">Routines that adapt</string>
+    <string name="intro_routines_text">Plan what repeats: a workout at 18:00 except on Wednesdays, an appointment on the 1st and 3rd Monday of the month. Tick it off as done or skipped, move or cancel a single day, pause everything for a vacation. Reminders come when you want them.</string>
+    <string name="intro_apps_title">Other apps can add to it</string>
+    <string name="intro_apps_text">Other apps, such as a drink counter, can send their entries to Kladde – only after you allow it, app by app. They can write, never read. Your sleep can come from Health Connect if you turn it on.</string>
+    <string name="intro_private_title">Private by design</string>
+    <string name="intro_private_text">Everything stays on this phone, encrypted with your passphrase. Kladde has no internet access. Keep your recovery key safe: without the passphrase or the recovery key nobody can get your data back, not even the developer.</string>
 </resources>

@@ -68,4 +68,17 @@
     <string name="import_damaged">Die Datei ist beschädigt.</string>
     <string name="import_failed">Die Datei konnte nicht gelesen werden.</string>
     <string name="import_out_of_memory">Nicht genug Speicher, um die Datei zu öffnen.</string>
+    <string name="intro_menu">Einführung</string>
+    <string name="intro_skip">Überspringen</string>
+    <string name="intro_next">Weiter</string>
+    <string name="intro_start">Los geht’s</string>
+    <string name="intro_page">Seite %1$d von %2$d</string>
+    <string name="intro_day_title">Dein Tag an einem Ort</string>
+    <string name="intro_day_text">Kladde ist Tagebuch und Tracker in einem. Jeder Tag fragt „Wie war dein Tag?“ und hält deinen Text und die Werte fest, die du erfassen willst: Schlaf, Kaffee, Stimmung – alles, was eine Zahl, ein Ja oder Nein oder ein paar Worte ist. Unter „Einträge“ siehst du deine Tage als Karten.</string>
+    <string name="intro_routines_title">Routinen, die mitgehen</string>
+    <string name="intro_routines_text">Plane, was sich wiederholt: Sport um 18 Uhr außer mittwochs, ein Termin am 1. und 3. Montag im Monat. Hake ab, was erledigt oder ausgelassen ist, verschiebe oder streiche einen einzelnen Tag, pausiere alles im Urlaub. Erinnerungen kommen, wann du willst.</string>
+    <string name="intro_apps_title">Andere Apps können ergänzen</string>
+    <string name="intro_apps_text">Andere Apps, etwa ein Getränkezähler, können ihre Einträge an Kladde schicken – erst wenn du es erlaubst, App für App. Sie können schreiben, nie lesen. Deinen Schlaf kann Kladde aus Health Connect übernehmen, wenn du es einschaltest.</string>
+    <string name="intro_private_title">Privat von Grund auf</string>
+    <string name="intro_private_text">Alles bleibt auf diesem Telefon, verschlüsselt mit deiner Passphrase. Kladde hat keinen Internetzugang. Bewahre deinen Wiederherstellungsschlüssel gut auf: Ohne Passphrase oder Wiederherstellungsschlüssel kann niemand deine Daten zurückholen, auch der Entwickler nicht.</string>
 </resources>
