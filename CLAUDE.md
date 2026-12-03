@@ -625,6 +625,9 @@ every claim must match the shipped build. A **new language** has to be published
 (move its `graphics/` aside): the plugin uploads images in parallel and fails while the listing
 doesn't exist yet. Play Console: default language en-US.
 
+The debug build draws faint diagonal stripes behind every screen (`BuildMark` in `src/debug`, a no-op
+twin in `src/release`), so it can't be mistaken for the Play version.
+
 On the phone (see the `android-device-testing` skill), the debug build has a `cmd` extra,
 read only in `src/debug` (the `src/release` twin is a no-op). Logs use tag `Kladde`:
 

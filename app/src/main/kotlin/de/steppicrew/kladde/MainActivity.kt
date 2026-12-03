@@ -93,28 +93,31 @@ class MainActivity : ComponentActivity() {
             }
             MaterialTheme {
                 // Edge-to-edge is forced from SDK 35; keep content clear of the system bars.
-                Surface(Modifier.fillMaxSize().safeDrawingPadding()) {
-                    when {
-                        state == AppVault.State.NONE && !introSeen.seen -> IntroScreen(onOtherApps = null, onDone = introSeen::mark)
-                        state == AppVault.State.NONE ->
-                            SetupScreen(app.vault::create) {
-                                // The passphrase was just typed: no gate right after the restart.
-                                app.gate.pass()
-                                restart()
+                Surface(Modifier.fillMaxSize()) {
+                    // Debug builds: stripes behind everything (BuildMark in src/debug).
+                    Box(Modifier.fillMaxSize().buildMark().safeDrawingPadding()) {
+                        when {
+                            state == AppVault.State.NONE && !introSeen.seen -> IntroScreen(onOtherApps = null, onDone = introSeen::mark)
+                            state == AppVault.State.NONE ->
+                                SetupScreen(app.vault::create) {
+                                    // The passphrase was just typed: no gate right after the restart.
+                                    app.gate.pass()
+                                    restart()
+                                }
+                            state == AppVault.State.LOCKED -> UnlockScreen(app.vault, locked = true, deviceUnlock = null, onOpened = pass)
+                            needsNewPassphrase -> NewPassphraseScreen(app.vault)
+                            !gateOpen -> {
+                                val device = deviceUnlock(pass)
+                                // Straight to the fingerprint or screen lock; the passphrase stays below it.
+                                LaunchedEffect(Unit) { device?.invoke() }
+                                UnlockScreen(app.vault, locked = false, device, onOpened = pass)
                             }
-                        state == AppVault.State.LOCKED -> UnlockScreen(app.vault, locked = true, deviceUnlock = null, onOpened = pass)
-                        needsNewPassphrase -> NewPassphraseScreen(app.vault)
-                        !gateOpen -> {
-                            val device = deviceUnlock(pass)
-                            // Straight to the fingerprint or screen lock; the passphrase stays below it.
-                            LaunchedEffect(Unit) { device?.invoke() }
-                            UnlockScreen(app.vault, locked = false, device, onOpened = pass)
+                            else ->
+                                when (val screen = shown) {
+                                    null -> MainScreen(app) { shown = it }
+                                    else -> MenuScreenShown(app, screen, introSeen) { shown = it }
+                                }
                         }
-                        else ->
-                            when (val screen = shown) {
-                                null -> MainScreen(app) { shown = it }
-                                else -> MenuScreenShown(app, screen, introSeen) { shown = it }
-                            }
                     }
                 }
             }
