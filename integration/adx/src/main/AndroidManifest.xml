@@ -3,6 +3,11 @@
     <!-- Notifications about new entry types (docs/decisions/0002); asked for when a sender is allowed. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- "Andere Apps": whether a known sender is installed, to open it instead of its Play page. -->
+    <queries>
+        <package android:name="de.steppicrew.beercounter" />
+    </queries>
+
     <application>
         <!-- The ADX approval screen; senders discover Kladde through this filter. -->
         <activity

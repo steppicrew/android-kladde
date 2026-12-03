@@ -67,4 +67,18 @@
         <item quantity="one">%d new entry type</item>
         <item quantity="other">%d new entry types</item>
     </plurals>
+    <string name="adx_apps_title">Other apps</string>
+    <string name="adx_apps_text">Other apps on this phone can send their entries to Kladde, after you allow it. They can write, never read. Connecting starts in the other app.</string>
+    <string name="adx_apps_connected">Connected</string>
+    <string name="adx_apps_none">No app is connected yet.</string>
+    <string name="adx_apps_revoked">Disconnected. To send again, connect it from the app.</string>
+    <string name="adx_apps_revoke">Disconnect</string>
+    <string name="adx_apps_revoke_question">Disconnect %1$s? It can’t send anything any more. What it sent so far stays in Kladde.</string>
+    <string name="adx_apps_cancel">Cancel</string>
+    <string name="adx_apps_more">Apps that work with Kladde</string>
+    <string name="adx_apps_open">Open</string>
+    <string name="adx_apps_play">Google Play</string>
+    <string name="adx_apps_close">Close</string>
+    <string name="adx_app_beercounter">Steppi\'s Beer Counter</string>
+    <string name="adx_app_beercounter_text">Counts your drinks offline and sends them to Kladde, so they show up on your days.</string>
 </resources>

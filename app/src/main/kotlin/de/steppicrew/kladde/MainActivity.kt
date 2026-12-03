@@ -44,6 +44,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.steppicrew.kladde.adx.LabelsActivity
+import de.steppicrew.kladde.adx.OtherAppsScreen
 import de.steppicrew.kladde.adx.showSystemBars
 import de.steppicrew.kladde.diary.DayScreen
 import de.steppicrew.kladde.diary.EntriesScreen
@@ -84,11 +85,8 @@ class MainActivity : ComponentActivity() {
             val state by app.vault.state.collectAsStateWithLifecycle()
             val needsNewPassphrase by app.vault.needsNewPassphrase.collectAsStateWithLifecycle()
             var gateOpen by remember { mutableStateOf(app.gate.passed) }
-            var newRecoveryKey by rememberSaveable { mutableStateOf(false) }
-            var exporting by rememberSaveable { mutableStateOf(false) }
-            var importing by rememberSaveable { mutableStateOf(false) }
+            var shown by rememberSaveable { mutableStateOf<MenuScreen?>(null) }
             val introSeen = remember { IntroSeen(this) }
-            var intro by rememberSaveable { mutableStateOf(false) }
             val pass = {
                 app.gate.pass()
                 gateOpen = true
@@ -97,11 +95,7 @@ class MainActivity : ComponentActivity() {
                 // Edge-to-edge is forced from SDK 35; keep content clear of the system bars.
                 Surface(Modifier.fillMaxSize().safeDrawingPadding()) {
                     when {
-                        intro || (state == AppVault.State.NONE && !introSeen.seen) ->
-                            IntroScreen {
-                                introSeen.mark()
-                                intro = false
-                            }
+                        state == AppVault.State.NONE && !introSeen.seen -> IntroScreen(onOtherApps = null, onDone = introSeen::mark)
                         state == AppVault.State.NONE ->
                             SetupScreen(app.vault::create) {
                                 // The passphrase was just typed: no gate right after the restart.
@@ -116,22 +110,36 @@ class MainActivity : ComponentActivity() {
                             LaunchedEffect(Unit) { device?.invoke() }
                             UnlockScreen(app.vault, locked = false, device, onOpened = pass)
                         }
-                        newRecoveryKey -> NewRecoveryKeyScreen(app.vault) { newRecoveryKey = false }
-                        exporting -> ExportScreen(app.dataExport, app.sodium) { exporting = false }
-                        importing -> ImportScreen(app.dataImport, app.sodium) { importing = false }
                         else ->
-                            MainScreen(
-                                app,
-                                MenuActions(
-                                    onIntro = { intro = true },
-                                    onExport = { exporting = true },
-                                    onImport = { importing = true },
-                                    onNewRecoveryKey = { newRecoveryKey = true },
-                                ),
-                            )
+                            when (val screen = shown) {
+                                null -> MainScreen(app) { shown = it }
+                                else -> MenuScreenShown(app, screen, introSeen) { shown = it }
+                            }
                     }
                 }
             }
+        }
+    }
+
+    /** A screen from the menu; [onShow] switches to another one, or back to the tabs with null. */
+    @Composable
+    private fun MenuScreenShown(
+        app: KladdeApp,
+        screen: MenuScreen,
+        introSeen: IntroSeen,
+        onShow: (MenuScreen?) -> Unit,
+    ) {
+        val done = { onShow(null) }
+        when (screen) {
+            MenuScreen.INTRO ->
+                IntroScreen(onOtherApps = { onShow(MenuScreen.OTHER_APPS) }) {
+                    introSeen.mark()
+                    done()
+                }
+            MenuScreen.EXPORT -> ExportScreen(app.dataExport, app.sodium, done)
+            MenuScreen.IMPORT -> ImportScreen(app.dataImport, app.sodium, done)
+            MenuScreen.OTHER_APPS -> OtherAppsScreen(done)
+            MenuScreen.NEW_RECOVERY_KEY -> NewRecoveryKeyScreen(app.vault, done)
         }
     }
 
@@ -139,7 +147,7 @@ class MainActivity : ComponentActivity() {
     @Composable
     private fun MainScreen(
         app: KladdeApp,
-        menu: MenuActions,
+        onMenu: (MenuScreen) -> Unit,
     ) {
         val labels by app.subTypeLabelRepository.observeAll().collectAsStateWithLifecycle(emptyList())
         val open by app.subTypeLabelRepository.observeOpen().collectAsStateWithLifecycle(emptyList())
@@ -152,7 +160,7 @@ class MainActivity : ComponentActivity() {
         Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Tabs(tab, Modifier.weight(1f)) { tab = it }
-                MainMenu(menu)
+                MainMenu(onMenu)
             }
             when (tab) {
                 MainTab.ENTRIES -> {
@@ -237,34 +245,32 @@ private fun Tabs(
     }
 }
 
-/** What the menu beside the tabs opens. */
-private class MenuActions(
-    val onIntro: () -> Unit,
-    val onExport: () -> Unit,
-    val onImport: () -> Unit,
-    val onNewRecoveryKey: () -> Unit,
-)
+/** What the menu beside the tabs opens, in its order. */
+private enum class MenuScreen(
+    val label: Int,
+) {
+    INTRO(R.string.intro_menu),
+    EXPORT(R.string.export_menu),
+    IMPORT(R.string.import_menu),
+    OTHER_APPS(AdxR.string.adx_apps_title),
+    NEW_RECOVERY_KEY(R.string.vault_new_recovery_title),
+}
 
-/** The menu beside the tabs: the introduction, export, import, and a new recovery key. */
+/** The menu beside the tabs: the introduction, export, import, other apps, and a new recovery key. */
 @Composable
-private fun MainMenu(menu: MenuActions) {
+private fun MainMenu(onMenu: (MenuScreen) -> Unit) {
     var open by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { open = true }) {
             Icon(painterResource(R.drawable.ic_kladde_more), contentDescription = stringResource(R.string.menu))
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            listOf(
-                R.string.intro_menu to menu.onIntro,
-                R.string.export_menu to menu.onExport,
-                R.string.import_menu to menu.onImport,
-                R.string.vault_new_recovery_title to menu.onNewRecoveryKey,
-            ).forEach { (label, action) ->
+            MenuScreen.entries.forEach { screen ->
                 DropdownMenuItem(
-                    text = { Text(stringResource(label)) },
+                    text = { Text(stringResource(screen.label)) },
                     onClick = {
                         open = false
-                        action()
+                        onMenu(screen)
                     },
                 )
             }

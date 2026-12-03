@@ -67,4 +67,18 @@
         <item quantity="one">%d neue Eintragsart</item>
         <item quantity="other">%d neue Eintragsarten</item>
     </plurals>
+    <string name="adx_apps_title">Andere Apps</string>
+    <string name="adx_apps_text">Andere Apps auf diesem Telefon können ihre Einträge an Kladde schicken, wenn du es erlaubst. Sie können schreiben, nie lesen. Verbinden beginnt in der anderen App.</string>
+    <string name="adx_apps_connected">Verbunden</string>
+    <string name="adx_apps_none">Noch keine App verbunden.</string>
+    <string name="adx_apps_revoked">Getrennt. Um wieder zu senden, verbinde sie aus der App heraus.</string>
+    <string name="adx_apps_revoke">Trennen</string>
+    <string name="adx_apps_revoke_question">%1$s trennen? Die App kann dann nichts mehr schicken. Was sie bisher geschickt hat, bleibt in Kladde.</string>
+    <string name="adx_apps_cancel">Abbrechen</string>
+    <string name="adx_apps_more">Apps, die mit Kladde zusammenarbeiten</string>
+    <string name="adx_apps_open">Öffnen</string>
+    <string name="adx_apps_play">Google Play</string>
+    <string name="adx_apps_close">Schließen</string>
+    <string name="adx_app_beercounter">Steppis Bierzähler</string>
+    <string name="adx_app_beercounter_text">Zählt deine Getränke offline und schickt sie an Kladde, damit sie bei deinen Tagen stehen.</string>
 </resources>
