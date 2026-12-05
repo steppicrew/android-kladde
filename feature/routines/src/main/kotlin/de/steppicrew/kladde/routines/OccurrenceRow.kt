@@ -11,6 +11,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -24,11 +25,14 @@ import androidx.compose.ui.unit.dp
 import de.steppicrew.kladde.model.Occurrence
 import de.steppicrew.kladde.model.OccurrenceStatus
 import de.steppicrew.kladde.model.ShownTime
+import de.steppicrew.kladde.model.isOverdue
 import de.steppicrew.kladde.model.shownTime
+import kotlinx.coroutines.delay
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
+import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
@@ -86,13 +90,7 @@ internal fun OccurrenceRow(
                 .alpha(if (muted) MUTED else 1f),
         ) {
             val shown = occurrence.shownTime(ZoneId.systemDefault())
-            val time = shown?.let { shownTimeText(it) }
-            Text(
-                listOfNotNull(time, routine.title).joinToString("  "),
-                style = MaterialTheme.typography.bodyLarge,
-                color = if (muted) MaterialTheme.colorScheme.onSurfaceVariant else Color.Unspecified,
-                textDecoration = if (blocked) TextDecoration.LineThrough else null,
-            )
+            RowTitle(occurrence, shown, muted, blocked)
             RowDetails(occurrence, shown)
         }
         for (action in actions) {
@@ -117,6 +115,36 @@ internal fun OccurrenceRow(
                 pickDoneTime = false
             },
             onDismiss = { pickDoneTime = false },
+        )
+    }
+}
+
+/** "18:00  Sport": overdue in the error colour with a line saying so, muted when it doesn't take place. */
+@Composable
+private fun RowTitle(
+    occurrence: Occurrence,
+    shown: ShownTime?,
+    muted: Boolean,
+    blocked: Boolean,
+) {
+    val overdue = occurrence.isOverdue(rememberNow())
+    Text(
+        listOfNotNull(shown?.let { shownTimeText(it) }, occurrence.routine.title).joinToString("  "),
+        style = MaterialTheme.typography.bodyLarge,
+        color =
+            when {
+                overdue -> MaterialTheme.colorScheme.error
+                muted -> MaterialTheme.colorScheme.onSurfaceVariant
+                else -> Color.Unspecified
+            },
+        fontWeight = if (overdue) FontWeight.Bold else null,
+        textDecoration = if (blocked) TextDecoration.LineThrough else null,
+    )
+    if (overdue) {
+        Text(
+            stringResource(R.string.routines_status_overdue),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.error,
         )
     }
 }
@@ -211,3 +239,17 @@ private fun statusText(occurrence: Occurrence): String? =
 
 internal fun DayOfWeek.displayName(style: java.time.format.TextStyle = java.time.format.TextStyle.FULL): String =
     getDisplayName(style, java.util.Locale.getDefault())
+
+/** The time now, moving on every minute, so a row turns overdue while it is on screen. */
+@Composable
+private fun rememberNow(): ZonedDateTime {
+    val now by produceState(ZonedDateTime.now()) {
+        while (true) {
+            delay(NOW_TICK_MS)
+            value = ZonedDateTime.now()
+        }
+    }
+    return now
+}
+
+private const val NOW_TICK_MS = 60_000L

@@ -5,6 +5,7 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
+import java.time.ZonedDateTime
 import java.time.temporal.ChronoUnit
 
 /**
@@ -222,4 +223,14 @@ fun Occurrence.shownTime(here: ZoneId): ShownTime? {
     val zone = routine.timeZone?.takeIf { it != here }
     val there = zone?.let { date.atTime(time).atZone(it).withZoneSameInstant(here) }
     return if (there == null) ShownTime(time) else ShownTime(there.toLocalTime(), ChronoUnit.DAYS.between(date, there.toLocalDate()), zone)
+}
+
+/**
+ * Still open while its time has passed: due, not ticked off, and [now] is after its time (in the
+ * routine's own zone if it has one, else wherever [now] is). Untimed ones are never overdue on their day;
+ * once the day is over an open one counts as missed ([OccurrenceStatus.MISSED]) instead.
+ */
+fun Occurrence.isOverdue(now: ZonedDateTime): Boolean {
+    val time = time.takeIf { status == OccurrenceStatus.OPEN } ?: return false
+    return date.atTime(time).atZone(routine.timeZone ?: now.zone).isBefore(now)
 }

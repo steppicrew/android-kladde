@@ -142,4 +142,5 @@
     <string name="routines_day_page_same">その日</string>
     <string name="routines_day_page_before">前日</string>
     <string name="routines_day_title">ルーティン</string>
+    <string name="routines_status_overdue">期限切れ</string>
 </resources>

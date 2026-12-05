@@ -144,4 +144,5 @@
     <string name="routines_day_page_same">Questo giorno</string>
     <string name="routines_day_page_before">Il giorno prima</string>
     <string name="routines_day_title">Routine</string>
+    <string name="routines_status_overdue">In ritardo</string>
 </resources>

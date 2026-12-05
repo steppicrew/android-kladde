@@ -147,4 +147,5 @@
     <string name="routines_day_page_same">اليوم نفسه</string>
     <string name="routines_day_page_before">اليوم السابق</string>
     <string name="routines_day_title">الروتين</string>
+    <string name="routines_status_overdue">متأخر</string>
 </resources>
