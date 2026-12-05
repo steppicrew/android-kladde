@@ -35,18 +35,14 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import de.steppicrew.kladde.data.TrackerRepository
 import de.steppicrew.kladde.model.DataPoint
 import de.steppicrew.kladde.model.Ids
 import de.steppicrew.kladde.model.RATING_MAX
 import de.steppicrew.kladde.model.RATING_MIN
 import de.steppicrew.kladde.model.RatingStyle
-import de.steppicrew.kladde.model.SLEEP_ROLES
 import de.steppicrew.kladde.model.Tracker
 import de.steppicrew.kladde.model.TrackerRole
 import de.steppicrew.kladde.model.TrackerType
-import de.steppicrew.kladde.model.WEATHER_ROLES
-import de.steppicrew.kladde.model.WEATHER_SKIES
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -68,6 +64,8 @@ fun DayScreen(
     onRequestHandled: () -> Unit = {},
     /** The day's routines (feature/routines), shown under the date; on a future day the only content. */
     routines: @Composable (LocalDate) -> Unit = {},
+    /** "Felder verwalten" (in the menu), offered while the page has no fields of the user's own. */
+    onManageFields: () -> Unit = {},
 ) {
     val today = rememberToday()
     var picked by rememberSaveable { mutableStateOf<String?>(null) }
@@ -78,7 +76,6 @@ fun DayScreen(
         }
     }
     val date = picked?.let(LocalDate::parse) ?: today
-    var managing by rememberSaveable { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val io = { block: () -> Unit -> scope.launch(Dispatchers.IO) { block() } }
     val ratingName = stringResource(R.string.diary_rating_field)
@@ -100,29 +97,9 @@ fun DayScreen(
         }
     }
     val fields by stores.trackers.observeDayFields().collectAsStateWithLifecycle(emptyList())
-    if (managing) {
-        val weatherNames = WEATHER_ROLES.associateWith { stringResource(weatherName(it)) }
-        FieldsScreen(
-            fields,
-            sleep = {
-                SleepSection(
-                    stores.sleep,
-                    stores.trackers,
-                    onPage = fields.any { it.role in SLEEP_ROLES },
-                ) { block -> scope.launch { block() } }
-            },
-            onSave = { tracker -> io { stores.trackers.save(tracker) } },
-            onAddWeather =
-                {
-                    io { stores.trackers.addWeather(weatherNames) }
-                    Unit
-                }.takeIf { fields.none { it.role in WEATHER_ROLES } },
-        ) { managing = false }
-        return
-    }
-    DayContent(stores, date, today, fields, routines, onPick = { day ->
+    DayContent(stores, date, today, fields, routines, onManageFields) { day ->
         picked = day.takeIf { it != today }?.toString()
-    }) { managing = true }
+    }
 }
 
 /** The page of [date]: the strip, the day's weather and text, the user's fields and completing it. */
@@ -133,25 +110,16 @@ private fun DayContent(
     today: LocalDate,
     fields: List<Tracker>,
     routines: @Composable (LocalDate) -> Unit,
+    onManageFields: () -> Unit,
     onPick: (LocalDate) -> Unit,
-    onManage: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
     val io = { block: () -> Unit -> scope.launch(Dispatchers.IO) { block() } }
     val values by remember(date) { stores.points.observeDay(date) }.collectAsStateWithLifecycle(emptyList())
     val text by remember(date) { stores.diary.observe(date) }.collectAsStateWithLifecycle(null)
-    val states by remember(today) {
-        stores.diary.observeStates(today.minusDays(STRIP_DAYS.toLong()), today)
-    }.collectAsStateWithLifecycle(emptyMap())
     val byTracker = values.associateBy { it.trackerId }
-    val moods = rememberMoods(stores, today, fields.firstOrNull { it.role == TrackerRole.DAY_RATING }?.id)
     val sleep = SleepImport(stores.sleep, stores.points, date, fields)
-    val set = {
-        tracker: Tracker,
-        value: FieldValue?,
-        ->
-        io { stores.points.setDayValue(dayPoint(tracker, date, value), clear = value == null) }
-    }
+    val set = { tracker: Tracker, value: FieldValue? -> io { stores.points.setDayValue(dayPoint(tracker, date, value), value == null) } }
     // One thing open at a time; opening another, or tapping beside it, closes it.
     var open by rememberSaveable(date) { mutableStateOf<String?>(null) }
     val focus = LocalFocusManager.current
@@ -166,8 +134,7 @@ private fun DayContent(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        DayStrip(today, date, states, moods, onPick)
-        DayBar(date, today, onPick)
+        DayHead(stores, today, date, fields, onPick)
         routines(date)
         // A day still to come has only its plan: nothing to rate or write yet.
         if (date > today) return@Column
@@ -180,20 +147,26 @@ private fun DayContent(
                 TextQuote(stored) { open = Open.TEXT }
             }
         }
-        val note: @Composable (
-            Tracker,
-        ) -> String? = { tracker -> sleep?.takeIf { tracker.role == TrackerRole.SLEEP_QUALITY }?.let { ratingText(it.rating) } }
-        FieldTiles(tileGroups(fields), byTracker, date.toString(), open, note, { tracker, value -> set(tracker, value) }, { key ->
-            focus.clearFocus()
-            open = key
-        }, close)
+        FieldTiles(
+            tileGroups(fields),
+            byTracker,
+            date.toString(),
+            open,
+            { tracker -> sleep?.takeIf { tracker.role == TrackerRole.SLEEP_QUALITY }?.let { ratingText(it.rating) } },
+            onManageFields,
+            { tracker, value -> set(tracker, value) },
+            { key ->
+                focus.clearFocus()
+                open = key
+            },
+            close,
+        )
         Completion(text?.isCompleted == true) { completed ->
             scope.launch(Dispatchers.IO) {
                 stores.diary.setCompleted(date, completed, Instant.now())
                 if (completed) stores.onCompleted(date)
             }
         }
-        TextButton(onClick = onManage) { Text(stringResource(R.string.diary_manage_fields)) }
     }
 }
 
@@ -205,12 +178,14 @@ private fun FieldTiles(
     dayKey: String,
     open: String?,
     note: @Composable (Tracker) -> String?,
+    onManage: () -> Unit,
     onChange: (Tracker, FieldValue?) -> Unit,
     onOpen: (String?) -> Unit,
     onClose: () -> Unit,
 ) {
     if (groups.isEmpty()) {
         Text(stringResource(R.string.diary_no_fields), style = MaterialTheme.typography.bodyMedium)
+        TextButton(onClick = onManage) { Text(stringResource(R.string.diary_manage_fields)) }
         return
     }
     Tiles(groups, values, open, onOpen)
@@ -238,6 +213,23 @@ private fun DayText(
         )
         TextButton(onClick = onDone, Modifier.align(Alignment.End)) { Text(stringResource(R.string.diary_done)) }
     }
+}
+
+/** Above the day: the strip (states and moods of the days around) and the date with its arrows. */
+@Composable
+private fun DayHead(
+    stores: DiaryStores,
+    today: LocalDate,
+    date: LocalDate,
+    fields: List<Tracker>,
+    onPick: (LocalDate) -> Unit,
+) {
+    val states by remember(today) {
+        stores.diary.observeStates(today.minusDays(STRIP_DAYS.toLong()), today)
+    }.collectAsStateWithLifecycle(emptyMap())
+    val moods = rememberMoods(stores, today, fields.firstOrNull { it.role == TrackerRole.DAY_RATING }?.id)
+    DayStrip(today, date, states, moods, onPick)
+    DayBar(date, today, onPick)
 }
 
 /** "Tag abschließen", or that it is done with a way to open it again. */
@@ -273,35 +265,6 @@ private fun dayPoint(
     subType = (value as? FieldValue.Choice)?.option,
     day = date,
 )
-
-/** The weather fields, named [names]: made where missing, asked again where the user had stopped them. */
-private fun TrackerRepository.addWeather(names: Map<TrackerRole, String>) {
-    for (role in WEATHER_ROLES) {
-        val sky = role == TrackerRole.WEATHER_SKY
-        val tracker =
-            ensureRole(role) {
-                Tracker(
-                    Ids.newId(),
-                    names.getValue(role),
-                    if (sky) TrackerType.CHOICE else TrackerType.NUMBER,
-                    CELSIUS.takeUnless { sky },
-                    Instant.now(),
-                    subTypes = if (sky) WEATHER_SKIES else emptyList(),
-                    onDayPage = true,
-                )
-            }
-        if (!tracker.onDayPage) save(tracker.copy(onDayPage = true))
-    }
-}
-
-private fun weatherName(role: TrackerRole) =
-    when (role) {
-        TrackerRole.WEATHER_LOW -> R.string.diary_weather_low
-        TrackerRole.WEATHER_HIGH -> R.string.diary_weather_high
-        else -> R.string.diary_weather_sky
-    }
-
-private const val CELSIUS = "°C"
 
 /** "<  Heute, 1. Dez. 2026  >"; on another day "Heute" beside the date goes back to today. */
 @Composable

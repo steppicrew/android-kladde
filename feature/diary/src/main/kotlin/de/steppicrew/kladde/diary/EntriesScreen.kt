@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -108,7 +109,18 @@ private fun DayCard(
     routineTitles: Map<String, String>,
     onClick: () -> Unit,
 ) {
-    Card(onClick = onClick, Modifier.fillMaxWidth()) {
+    val mood =
+        day.fields
+            .firstOrNull { trackers[it.trackerId]?.role == TrackerRole.DAY_RATING }
+            ?.value
+            ?.toInt()
+    // Tinted by the day's mood, like the day page's mood card.
+    val colors = CardDefaults.cardColors()
+    Card(
+        onClick = onClick,
+        Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = moodColor(mood, colors.containerColor)),
+    ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Header(day, today, trackers)
             summary(day.fields, trackers).takeIf { it.isNotEmpty() }?.let {

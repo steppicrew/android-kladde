@@ -47,6 +47,7 @@ import de.steppicrew.kladde.adx.OtherAppsScreen
 import de.steppicrew.kladde.adx.showSystemBars
 import de.steppicrew.kladde.diary.DayScreen
 import de.steppicrew.kladde.diary.EntriesScreen
+import de.steppicrew.kladde.diary.ManageFields
 import de.steppicrew.kladde.export.ExportScreen
 import de.steppicrew.kladde.export.ImportScreen
 import de.steppicrew.kladde.intro.IntroScreen
@@ -61,6 +62,7 @@ import de.steppicrew.kladde.vault.SetupScreen
 import de.steppicrew.kladde.vault.UnlockScreen
 import java.time.LocalDate
 import de.steppicrew.kladde.adx.R as AdxR
+import de.steppicrew.kladde.diary.R as DiaryR
 
 /** The main screen's tabs. */
 enum class MainTab {
@@ -139,6 +141,7 @@ class MainActivity : ComponentActivity() {
                     introSeen.mark()
                     done()
                 }
+            MenuScreen.FIELDS -> ManageFields(app.diaryStores, done)
             MenuScreen.EXPORT -> ExportScreen(app.dataExport, app.sodium, done)
             MenuScreen.IMPORT -> ImportScreen(app.dataImport, app.sodium, done)
             MenuScreen.OTHER_APPS -> OtherAppsScreen(done)
@@ -183,12 +186,16 @@ class MainActivity : ComponentActivity() {
                     }
                 }
                 MainTab.DAY ->
-                    DayScreen(app.diaryStores, requestedDay.value, { requestedDay.value = null }) { date ->
+                    DayScreen(app.diaryStores, requestedDay.value, { requestedDay.value = null }, onManageFields = {
+                        onMenu(
+                            MenuScreen.FIELDS,
+                        )
+                    }, routines = { date ->
                         DayRoutines(date, app.routineRepository, app.routinePauseRepository, app.routineExtraRepository) { id, from ->
                             editRoutine = id to from
                             tab = MainTab.ROUTINES
                         }
-                    }
+                    })
                 MainTab.ROUTINES ->
                     RoutinesScreen(
                         app.routineRepository,
@@ -262,7 +269,7 @@ class MainActivity : ComponentActivity() {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
             OpenLabels(openLabels) { startActivity(LabelsActivity.intent(this@MainActivity)) }
             TopIcon(R.drawable.ic_kladde_history, R.string.tab_entries) { onShow(MainTab.ENTRIES) }
-            TopIcon(R.drawable.ic_kladde_calendar, R.string.tab_routines) { onShow(MainTab.ROUTINES) }
+            TopIcon(R.drawable.ic_kladde_routines, R.string.tab_routines) { onShow(MainTab.ROUTINES) }
             MainMenu(onMenu)
         }
     }
@@ -294,6 +301,7 @@ private fun TopIcon(
 private enum class MenuScreen(
     val label: Int,
 ) {
+    FIELDS(DiaryR.string.diary_manage_fields),
     INTRO(R.string.intro_menu),
     EXPORT(R.string.export_menu),
     IMPORT(R.string.import_menu),
