@@ -144,4 +144,5 @@
     <string name="routines_day_title">루틴</string>
     <string name="routines_status_overdue">기한 지남</string>
     <string name="routines_row_menu">%1$s 더보기</string>
+    <string name="routines_done_other_time">다른 시간에 완료</string>
 </resources>

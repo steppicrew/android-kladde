@@ -146,4 +146,5 @@
     <string name="routines_day_title">Rutinas</string>
     <string name="routines_status_overdue">Atrasada</string>
     <string name="routines_row_menu">Más sobre %1$s</string>
+    <string name="routines_done_other_time">Hecho a otra hora</string>
 </resources>

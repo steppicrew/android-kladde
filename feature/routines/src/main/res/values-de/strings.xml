@@ -145,4 +145,5 @@
     <string name="routines_day_title">Routinen</string>
     <string name="routines_status_overdue">Überfällig</string>
     <string name="routines_row_menu">Mehr zu %1$s</string>
+    <string name="routines_done_other_time">Zu anderer Zeit erledigt</string>
 </resources>

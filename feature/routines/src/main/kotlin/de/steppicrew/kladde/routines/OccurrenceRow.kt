@@ -9,7 +9,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -106,16 +105,19 @@ internal fun OccurrenceRow(
         // The buttons as one group, centred on each other whatever their kind.
         Row(verticalAlignment = Alignment.CenterVertically) {
             for (action in actions) {
-                if (action == RowAction.DONE) {
-                    // Tap: done now. Hold: done earlier, at a time to pick.
-                    LongPressTextButton(
+                IconButton(onClick = { if (action == RowAction.DONE_AT) pickDoneTime = true else onAction(occurrence, action) }) {
+                    Icon(
+                        painterResource(action.icon),
                         stringResource(action.label),
-                        onClick = { onAction(occurrence, action) },
-                        onLongClick = { pickDoneTime = true },
-                        onLongClickLabel = stringResource(R.string.routines_done_at_pick),
+                        tint =
+                            if (action ==
+                                RowAction.DONE
+                            ) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            },
                     )
-                } else {
-                    TextButton(onClick = { onAction(occurrence, action) }) { Text(stringResource(action.label)) }
                 }
             }
             IconButton(onClick = { onOpen(occurrence) }) {
@@ -125,7 +127,7 @@ internal fun OccurrenceRow(
     }
     if (pickDoneTime) {
         TimeDialog(
-            initial = LocalTime.now().withSecond(0).withNano(0),
+            initial = doneTimeToPick(occurrence),
             onPick = {
                 onDoneAt(occurrence, it)
                 pickDoneTime = false
@@ -168,21 +170,38 @@ private fun RowTitle(
 /** How strongly a row shows that doesn't take place: blocked, cancelled or paused. */
 private const val MUTED = 0.5f
 
-/** What a row's buttons do. */
+/** What a row's buttons do, each an icon named [label] for screen readers. */
 internal enum class RowAction(
     val label: Int,
+    val icon: Int,
 ) {
-    DONE(R.string.routines_done),
-    SKIP(R.string.routines_skip),
+    DONE(R.string.routines_done, R.drawable.ic_kladde_done),
+
+    /** Done at a time to pick: earlier today, on a past day, or a done one's time changed. */
+    DONE_AT(R.string.routines_done_other_time, R.drawable.ic_kladde_done_at),
+    SKIP(R.string.routines_skip, R.drawable.ic_kladde_skip),
 
     /** Takes back done or skipped. */
-    UNDO(R.string.routines_undo),
+    UNDO(R.string.routines_undo, R.drawable.ic_kladde_undo),
 
     /** "Auslassen" on a day still to come: the same as "Diesmal absagen". */
-    CANCEL_ONCE(R.string.routines_skip),
+    CANCEL_ONCE(R.string.routines_skip, R.drawable.ic_kladde_skip),
 
     /** Brings a cancelled one back. */
-    RESTORE(R.string.routines_undo),
+    RESTORE(R.string.routines_undo, R.drawable.ic_kladde_undo),
+}
+
+/** Where the time picker starts: the time it was done at, else its planned time on a past day, else now. */
+private fun doneTimeToPick(occurrence: Occurrence): LocalTime {
+    val zone = ZoneId.systemDefault()
+    val now = LocalTime.now().withSecond(0).withNano(0)
+    return occurrence.doneAt
+        ?.atZone(zone)
+        ?.toLocalTime()
+        ?.withSecond(0)
+        ?.withNano(0)
+        ?: occurrence.time?.takeIf { occurrence.date.isBefore(LocalDate.now()) }
+        ?: now
 }
 
 /**
@@ -198,16 +217,19 @@ internal fun rowActions(
     return when (occurrence.status) {
         OccurrenceStatus.OPEN ->
             when {
-                !future -> listOf(RowAction.DONE, RowAction.SKIP)
+                !future -> listOf(RowAction.DONE, RowAction.DONE_AT, RowAction.SKIP)
                 occurrence.isExtra -> emptyList()
                 else -> listOf(RowAction.CANCEL_ONCE)
             }
         // A past day not ticked off counts as skipped, and can still be done later; so can one
         // skipped on purpose once its day is over.
-        OccurrenceStatus.MISSED -> listOf(RowAction.DONE)
-        OccurrenceStatus.SKIPPED -> if (occurrence.date.isBefore(today)) listOf(RowAction.DONE) else listOf(RowAction.UNDO)
-        OccurrenceStatus.DONE -> listOf(RowAction.UNDO)
-        OccurrenceStatus.PAUSED -> if (occurrence.routine.checkable && !future) listOf(RowAction.DONE) else emptyList()
+        OccurrenceStatus.MISSED -> listOf(RowAction.DONE, RowAction.DONE_AT)
+        OccurrenceStatus.SKIPPED ->
+            if (occurrence.date.isBefore(today)) listOf(RowAction.DONE, RowAction.DONE_AT) else listOf(RowAction.UNDO)
+        // The clock changes when it was done.
+        OccurrenceStatus.DONE -> listOf(RowAction.DONE_AT, RowAction.UNDO)
+        OccurrenceStatus.PAUSED ->
+            if (occurrence.routine.checkable && !future) listOf(RowAction.DONE, RowAction.DONE_AT) else emptyList()
         OccurrenceStatus.CANCELLED -> listOf(RowAction.RESTORE)
         OccurrenceStatus.HAPPENS, OccurrenceStatus.BLOCKED -> emptyList()
     }

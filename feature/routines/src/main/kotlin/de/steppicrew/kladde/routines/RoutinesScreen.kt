@@ -249,6 +249,8 @@ internal fun RoutineRepository.act(
         RowAction.UNDO -> reopen(id, planned)
         RowAction.CANCEL_ONCE -> change(id, planned, null)
         RowAction.RESTORE -> restore(id, planned)
+        // Picked in the row's time dialog, which calls doneAt.
+        RowAction.DONE_AT -> Unit
     }
 }
 
