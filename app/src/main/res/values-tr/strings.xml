@@ -81,4 +81,5 @@
     <string name="intro_apps_text">Diğer uygulamalar, örneğin bir içecek sayacı, kayıtlarını Kladde’ye gönderebilir – ancak sen izin verdikten sonra, uygulama uygulama. Yazabilirler, asla okuyamazlar. Açarsan uykun Health Connect’ten gelebilir.</string>
     <string name="intro_private_title">Tasarımı gereği gizli</string>
     <string name="intro_private_text">Her şey bu telefonda, parola cümlenle şifrelenmiş olarak kalır. Kladde’nin internet erişimi yoktur. Kurtarma anahtarını güvenle sakla: parola cümlesi ya da kurtarma anahtarı olmadan kimse verilerini geri getiremez, geliştirici bile.</string>
+    <string name="back">Geri</string>
 </resources>

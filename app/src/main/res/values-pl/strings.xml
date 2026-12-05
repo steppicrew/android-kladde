@@ -81,4 +81,5 @@
     <string name="intro_apps_text">Inne aplikacje, na przykład licznik napojów, mogą wysyłać swoje wpisy do Kladde – dopiero gdy na to pozwolisz, aplikacja po aplikacji. Mogą zapisywać, nigdy odczytywać. Twój sen może pochodzić z Health Connect, jeśli to włączysz.</string>
     <string name="intro_private_title">Prywatne z założenia</string>
     <string name="intro_private_text">Wszystko zostaje na tym telefonie, zaszyfrowane Twoim hasłem frazowym. Kladde nie ma dostępu do internetu. Przechowuj bezpiecznie klucz odzyskiwania: bez hasła frazowego ani klucza odzyskiwania nikt nie odzyska Twoich danych, nawet twórca aplikacji.</string>
+    <string name="back">Wstecz</string>
 </resources>

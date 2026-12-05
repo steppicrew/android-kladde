@@ -9,6 +9,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.CancellationSignal
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,9 +26,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -147,7 +146,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    /** The entries and routines tabs, once the vault is open. */
+    /** The day, once the vault is open; history (day cards) and plan (routines) behind icons above it. */
     @Composable
     private fun MainScreen(
         app: KladdeApp,
@@ -156,7 +155,7 @@ class MainActivity : ComponentActivity() {
         val labels by app.subTypeLabelRepository.observeAll().collectAsStateWithLifecycle(emptyList())
         val open by app.subTypeLabelRepository.observeOpen().collectAsStateWithLifecycle(emptyList())
         val routines by app.routineRepository.observeAll().collectAsStateWithLifecycle(emptyList())
-        var tab by rememberSaveable { mutableStateOf(MainTab.ENTRIES) }
+        var tab by rememberSaveable { mutableStateOf(MainTab.DAY) }
         // A routine's form asked for from the day page's menu.
         var editRoutine by remember { mutableStateOf<Pair<String, LocalDate>?>(null) }
         requestedTab.value?.let {
@@ -164,13 +163,15 @@ class MainActivity : ComponentActivity() {
             requestedTab.value = null
         }
         Column {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Tabs(tab, Modifier.weight(1f)) { tab = it }
-                MainMenu(onMenu)
+            if (tab == MainTab.DAY) {
+                DayBar(open.size, onMenu) { tab = it }
+            } else {
+                // History and plan sit behind the day: Back returns to it.
+                BackHandler { tab = MainTab.DAY }
+                BackBar(if (tab == MainTab.ENTRIES) R.string.tab_entries else R.string.tab_routines) { tab = MainTab.DAY }
             }
             when (tab) {
                 MainTab.ENTRIES -> {
-                    OpenLabels(open.size) { startActivity(LabelsActivity.intent(this@MainActivity)) }
                     EntriesScreen(
                         app.diaryStores,
                         app.routineRepository::observeCompletions,
@@ -234,28 +235,55 @@ class MainActivity : ComponentActivity() {
         (DebugCommand.handle(application as KladdeApp, intent) ?: shownByReminder(intent))?.let { requestedTab.value = it }
     }
 
-    /** A tap on a reminder opens the routines, or the day page a linked one asks for; so does the shortcut. */
+    /** A tap on a reminder opens today (its routines are on it), or the day a linked one asks for; so does the shortcut. */
     private fun shownByReminder(intent: Intent?): MainTab? {
         val day = intent?.getStringExtra(Reminders.EXTRA_SHOW_DAY)
-        if (day != null) {
-            requestedDay.value = if (day == DayShortcut.TODAY) LocalDate.now() else runCatching { LocalDate.parse(day) }.getOrNull()
-            return MainTab.DAY
+        val routines = intent?.getBooleanExtra(Reminders.EXTRA_SHOW_ROUTINES, false) == true
+        if (day == null && !routines) return null
+        requestedDay.value =
+            when (day) {
+                null, DayShortcut.TODAY -> LocalDate.now()
+                else -> runCatching { LocalDate.parse(day) }.getOrNull()
+            }
+        return MainTab.DAY
+    }
+
+    /** Above the day: open labels, history, plan and the menu. */
+    @Composable
+    private fun DayBar(
+        openLabels: Int,
+        onMenu: (MenuScreen) -> Unit,
+        onShow: (MainTab) -> Unit,
+    ) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
+            OpenLabels(openLabels) { startActivity(LabelsActivity.intent(this@MainActivity)) }
+            TopIcon(R.drawable.ic_kladde_history, R.string.tab_entries) { onShow(MainTab.ENTRIES) }
+            TopIcon(R.drawable.ic_kladde_calendar, R.string.tab_routines) { onShow(MainTab.ROUTINES) }
+            MainMenu(onMenu)
         }
-        return MainTab.ROUTINES.takeIf { intent?.getBooleanExtra(Reminders.EXTRA_SHOW_ROUTINES, false) == true }
     }
 }
 
+/** Above history and plan: back to the day, and what is shown. */
 @Composable
-private fun Tabs(
-    tab: MainTab,
-    modifier: Modifier,
-    onSelect: (MainTab) -> Unit,
+private fun BackBar(
+    title: Int,
+    onBack: () -> Unit,
 ) {
-    PrimaryTabRow(selectedTabIndex = tab.ordinal, modifier) {
-        Tab(tab == MainTab.ENTRIES, onClick = { onSelect(MainTab.ENTRIES) }, text = { Text(stringResource(R.string.tab_entries)) })
-        Tab(tab == MainTab.DAY, onClick = { onSelect(MainTab.DAY) }, text = { Text(stringResource(R.string.tab_day)) })
-        Tab(tab == MainTab.ROUTINES, onClick = { onSelect(MainTab.ROUTINES) }, text = { Text(stringResource(R.string.tab_routines)) })
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        TopIcon(R.drawable.ic_kladde_back, R.string.back, onBack)
+        Text(stringResource(title), style = MaterialTheme.typography.titleLarge)
     }
+}
+
+/** An icon in the bar above the day, or the back arrow above history and plan. */
+@Composable
+private fun TopIcon(
+    icon: Int,
+    label: Int,
+    onClick: () -> Unit,
+) {
+    IconButton(onClick = onClick) { Icon(painterResource(icon), contentDescription = stringResource(label)) }
 }
 
 /** What the menu beside the tabs opens, in its order. */

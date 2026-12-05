@@ -81,4 +81,5 @@
     <string name="intro_apps_text">Aplikasi lain, misalnya penghitung minuman, dapat mengirim entrinya ke Kladde – hanya setelah Anda mengizinkan, satu per satu. Mereka bisa menulis, tidak pernah membaca. Tidur Anda bisa diambil dari Health Connect jika Anda menyalakannya.</string>
     <string name="intro_private_title">Pribadi sejak awal</string>
     <string name="intro_private_text">Semuanya tetap di ponsel ini, dienkripsi dengan frasa sandi Anda. Kladde tidak punya akses internet. Simpan kunci pemulihan Anda dengan aman: tanpa frasa sandi atau kunci pemulihan, tidak ada yang bisa mengembalikan data Anda, bahkan pengembangnya.</string>
+    <string name="back">Kembali</string>
 </resources>

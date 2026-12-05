@@ -81,4 +81,5 @@
     <string name="intro_apps_text">Andere Apps, etwa ein Getränkezähler, können ihre Einträge an Kladde schicken – erst wenn du es erlaubst, App für App. Sie können schreiben, nie lesen. Deinen Schlaf kann Kladde aus Health Connect übernehmen, wenn du es einschaltest.</string>
     <string name="intro_private_title">Privat von Grund auf</string>
     <string name="intro_private_text">Alles bleibt auf diesem Telefon, verschlüsselt mit deiner Passphrase. Kladde hat keinen Internetzugang. Bewahre deinen Wiederherstellungsschlüssel gut auf: Ohne Passphrase oder Wiederherstellungsschlüssel kann niemand deine Daten zurückholen, auch der Entwickler nicht.</string>
+    <string name="back">Zurück</string>
 </resources>

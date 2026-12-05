@@ -81,4 +81,5 @@
     <string name="intro_apps_text">飲み物カウンターなどのほかのアプリが Kladde に記録を送れます。ただし、アプリごとにあなたが許可した後だけです。書き込みのみで、読み取りはできません。オンにすれば、睡眠を Health Connect から取り込めます。</string>
     <string name="intro_private_title">最初からプライベート</string>
     <string name="intro_private_text">すべてはこのスマートフォンに保存され、あなたのパスフレーズで暗号化されます。Kladde はインターネットにアクセスしません。復元キーは大切に保管してください。パスフレーズも復元キーもなければ、開発者を含め誰もデータを取り戻せません。</string>
+    <string name="back">戻る</string>
 </resources>

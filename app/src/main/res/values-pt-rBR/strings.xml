@@ -81,4 +81,5 @@
     <string name="intro_apps_text">Outros apps, como um contador de bebidas, podem enviar seus registros ao Kladde – só depois que você permitir, app por app. Eles podem escrever, nunca ler. Seu sono pode vir do Health Connect, se você ativar.</string>
     <string name="intro_private_title">Privado por natureza</string>
     <string name="intro_private_text">Tudo fica neste telefone, criptografado com sua frase-senha. O Kladde não tem acesso à internet. Guarde bem sua chave de recuperação: sem a frase-senha ou a chave de recuperação ninguém consegue recuperar seus dados, nem o desenvolvedor.</string>
+    <string name="back">Voltar</string>
 </resources>

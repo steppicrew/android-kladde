@@ -81,4 +81,5 @@
     <string name="intro_apps_text">Andere apps, zoals een drankjesteller, kunnen hun items naar Kladde sturen – pas nadat je het toestaat, app voor app. Ze kunnen schrijven, nooit lezen. Je slaap kan uit Health Connect komen als je dat inschakelt.</string>
     <string name="intro_private_title">Privé van opzet</string>
     <string name="intro_private_text">Alles blijft op deze telefoon, versleuteld met je wachtzin. Kladde heeft geen internettoegang. Bewaar je herstelsleutel goed: zonder wachtzin of herstelsleutel kan niemand je gegevens terughalen, ook de ontwikkelaar niet.</string>
+    <string name="back">Terug</string>
 </resources>

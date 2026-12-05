@@ -81,4 +81,5 @@
     <string name="intro_apps_text">其他應用程式（例如飲品計數器）可以把項目傳送到 Kladde——但必須先經你逐一允許。它們只能寫入，永遠無法讀取。開啟後，你的睡眠可以來自 Health Connect。</string>
     <string name="intro_private_title">生來私密</string>
     <string name="intro_private_text">所有內容都留在這支手機上，並以你的密碼短語加密。Kladde 沒有網路存取權。請妥善保管復原金鑰：沒有密碼短語或復原金鑰，任何人都無法找回你的資料，開發者也不行。</string>
+    <string name="back">返回</string>
 </resources>

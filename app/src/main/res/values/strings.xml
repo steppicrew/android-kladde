@@ -82,4 +82,5 @@
     <string name="intro_apps_text">Other apps, such as a drink counter, can send their entries to Kladde – only after you allow it, app by app. They can write, never read. Your sleep can come from Health Connect if you turn it on.</string>
     <string name="intro_private_title">Private by design</string>
     <string name="intro_private_text">Everything stays on this phone, encrypted with your passphrase. Kladde has no internet access. Keep your recovery key safe: without the passphrase or the recovery key nobody can get your data back, not even the developer.</string>
+    <string name="back">Back</string>
 </resources>
