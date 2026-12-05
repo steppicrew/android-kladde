@@ -94,4 +94,5 @@
     <string name="diary_sleep_rating">Ocena z długości %1$s · sen głęboki %2$s · REM %3$s · czuwanie %4$s (każde 1 = słabo do 5 = dobrze, – = nie zapisano)</string>
     <string name="diary_sleep_usual">Długość w porównaniu z Twoim zwykłym snem %1$s h, medianą 30 wcześniejszych nocy.</string>
     <string name="diary_sleep_no_usual">Długość liczy się, gdy Health Connect ma 7 nocy z 30 wcześniejszych dni.</string>
+    <string name="diary_clear">Usuń</string>
 </resources>

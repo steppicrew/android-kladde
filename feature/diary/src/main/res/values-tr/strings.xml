@@ -94,4 +94,5 @@
     <string name="diary_sleep_rating">Puan: süre %1$s · derin uyku %2$s · REM %3$s · uyanık %4$s (her biri 1 = kötü ile 5 = iyi arası, – = kaydedilmedi)</string>
     <string name="diary_sleep_usual">Süre, olağan uykun olan %1$s sa ile, önceki 30 gecenin medyanıyla karşılaştırıldı.</string>
     <string name="diary_sleep_no_usual">Süre, Health Connect\'te önceki 30 günden 7 gece olunca sayılır.</string>
+    <string name="diary_clear">Kaldır</string>
 </resources>

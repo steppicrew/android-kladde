@@ -94,4 +94,5 @@
     <string name="diary_sleep_rating">Note à partir de durée %1$s · sommeil profond %2$s · paradoxal %3$s · éveil %4$s (chacun 1 = mauvais à 5 = bon, – = non enregistré)</string>
     <string name="diary_sleep_usual">Durée comparée à votre sommeil habituel de %1$s h, la médiane des 30 nuits précédentes.</string>
     <string name="diary_sleep_no_usual">La durée compte dès que Health Connect a 7 nuits sur les 30 jours précédents.</string>
+    <string name="diary_clear">Retirer</string>
 </resources>

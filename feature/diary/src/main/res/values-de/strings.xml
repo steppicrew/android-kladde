@@ -94,4 +94,5 @@
     <string name="diary_sleep_rating">Bewertung aus Dauer %1$s · Tiefschlaf %2$s · REM %3$s · Wachzeit %4$s (je 1 = schlecht bis 5 = gut, – = nicht erfasst)</string>
     <string name="diary_sleep_usual">Dauer verglichen mit deinem üblichen Schlaf von %1$s h, dem Median der 30 Nächte davor.</string>
     <string name="diary_sleep_no_usual">Die Dauer zählt, sobald Health Connect 7 Nächte aus den 30 Tagen davor hat.</string>
+    <string name="diary_clear">Entfernen</string>
 </resources>

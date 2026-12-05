@@ -94,4 +94,5 @@
     <string name="diary_sleep_rating">Penilaian dari durasi %1$s · tidur nyenyak %2$s · REM %3$s · terjaga %4$s (masing-masing 1 = buruk sampai 5 = baik, – = tidak dicatat)</string>
     <string name="diary_sleep_usual">Durasi dibandingkan dengan tidur Anda yang biasa %1$s jam, median 30 malam sebelumnya.</string>
     <string name="diary_sleep_no_usual">Durasi dihitung setelah Health Connect punya 7 malam dari 30 hari sebelumnya.</string>
+    <string name="diary_clear">Hapus</string>
 </resources>

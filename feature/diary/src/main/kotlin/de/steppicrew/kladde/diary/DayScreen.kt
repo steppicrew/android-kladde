@@ -1,5 +1,6 @@
 package de.steppicrew.kladde.diary
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -146,7 +147,7 @@ private fun DayContent(
         ->
         io { stores.points.setDayValue(dayPoint(tracker, date, value), clear = value == null) }
     }
-    Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         DayStrip(today, date, states, onPick)
         DayBar(date, today, onPick)
         routines(date)
@@ -154,14 +155,7 @@ private fun DayContent(
         if (date > today) return@Column
         val rating = fields.firstOrNull { it.role == TrackerRole.DAY_RATING }
         if (rating != null) DayField(rating, byTracker[rating.id], date.toString()) { set(rating, it) }
-        TypedField(
-            "$date/text",
-            text?.text.orEmpty(),
-            KeyboardType.Text,
-            unit = null,
-            label = stringResource(R.string.diary_text),
-            singleLine = false,
-        ) { typed -> io { stores.diary.saveText(date, typed, Instant.now()) } }
+        DayText(date, text?.text.orEmpty()) { typed -> io { stores.diary.saveText(date, typed, Instant.now()) } }
         for (field in fields.filter { it.role != TrackerRole.DAY_RATING }) {
             val note = sleep?.takeIf { field.role == TrackerRole.SLEEP_QUALITY }?.let { ratingText(it.rating) }
             DayField(field, byTracker[field.id], date.toString(), note) { set(field, it) }
@@ -180,6 +174,36 @@ private fun DayContent(
         }
         TextButton(onClick = onManage) { Text(stringResource(R.string.diary_manage_fields)) }
     }
+}
+
+/** The day's text: written, it reads as text and a tap opens it again; empty, the field to write in. */
+@Composable
+private fun DayText(
+    date: LocalDate,
+    stored: String,
+    onSave: (String) -> Unit,
+) {
+    var writing by rememberSaveable(date) { mutableStateOf(false) }
+    if (stored.isNotBlank() && !writing) {
+        Text(
+            stored,
+            Modifier.fillMaxWidth().clickable { writing = true }.padding(vertical = 8.dp),
+            style = MaterialTheme.typography.bodyLarge,
+        )
+        return
+    }
+    TypedField(
+        "$date/text",
+        stored,
+        KeyboardType.Text,
+        unit = null,
+        label = stringResource(R.string.diary_text),
+        singleLine = false,
+        onDone = { writing = false },
+        autoFocus = writing,
+        onFocus = { writing = true },
+        onSave = onSave,
+    )
 }
 
 /** "Tag abschließen", or that it is done with a way to open it again. */

@@ -94,4 +94,5 @@
     <string name="diary_sleep_rating">評価の内訳: 長さ %1$s · 深い睡眠 %2$s · レム %3$s · 覚醒 %4$s（各 1 = 悪い〜5 = 良い、– = 記録なし）</string>
     <string name="diary_sleep_usual">普段の睡眠 %1$s 時間（前 30 夜の中央値）と比べた長さです。</string>
     <string name="diary_sleep_no_usual">長さは、Health Connect に前 30 日間で 7 夜分の記録がそろうと評価に入ります。</string>
+    <string name="diary_clear">解除</string>
 </resources>

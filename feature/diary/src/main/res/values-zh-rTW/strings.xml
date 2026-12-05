@@ -94,4 +94,5 @@
     <string name="diary_sleep_rating">評分依據：時長 %1$s · 深層睡眠 %2$s · 快速動眼 %3$s · 清醒 %4$s（各項 1 = 差 到 5 = 好，– = 未記錄）</string>
     <string name="diary_sleep_usual">時長比較你平常的 %1$s 小時，即之前 30 夜的中位數。</string>
     <string name="diary_sleep_no_usual">當 Health Connect 有之前 30 天中的 7 夜紀錄後，時長才計入評分。</string>
+    <string name="diary_clear">清除</string>
 </resources>
