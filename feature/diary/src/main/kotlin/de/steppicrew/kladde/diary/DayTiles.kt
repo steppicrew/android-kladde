@@ -273,7 +273,10 @@ internal fun TilePanel(
     onClose: () -> Unit,
 ) {
     val single = group.fields.size == 1
-    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+    Card(
+        Modifier.fillMaxWidth().shownWhenOpened(group.key),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+    ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             for (tracker in group.fields) {
                 val point = values[tracker.id]

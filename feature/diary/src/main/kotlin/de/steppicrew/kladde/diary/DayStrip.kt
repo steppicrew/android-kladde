@@ -3,21 +3,16 @@ package de.steppicrew.kladde.diary
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -36,8 +31,7 @@ import java.time.temporal.ChronoUnit
 
 /**
  * A year back and a year ahead, scrolled so the chosen day is in the middle: completed (✓), started (●)
- * or nothing yet (○) up to today, nothing marked after it. Today stands out; "Heute" brings it back
- * when it is out of sight or another day is open. Tapping a day opens it.
+ * or nothing yet (○) up to today, nothing marked after it. Today stands out. Tapping a day opens it.
  */
 @Composable
 internal fun DayStrip(
@@ -55,20 +49,10 @@ internal fun DayStrip(
         val index = ChronoUnit.DAYS.between(first, selected) - (half.takeIf { it > 0 } ?: CENTER)
         list.animateScrollToItem(index.toInt().coerceIn(0, count - 1))
     }
-    val todayIndex = STRIP_DAYS
-    val todayShown by remember { derivedStateOf { list.layoutInfo.visibleItemsInfo.any { it.index == todayIndex } } }
-    Box {
-        LazyRow(state = list) {
-            items(count, key = { first.plusDays(it.toLong()).toString() }) { i ->
-                val day = first.plusDays(i.toLong())
-                StripDay(day, today, day == selected, if (day > today) null else states[day] ?: DayState.EMPTY) { onPick(day) }
-            }
-        }
-        if (!todayShown || selected != today) {
-            FilledTonalButton(
-                onClick = { onPick(today) },
-                Modifier.align(Alignment.CenterEnd),
-            ) { Text(stringResource(R.string.diary_go_today)) }
+    LazyRow(state = list) {
+        items(count, key = { first.plusDays(it.toLong()).toString() }) { i ->
+            val day = first.plusDays(i.toLong())
+            StripDay(day, today, day == selected, if (day > today) null else states[day] ?: DayState.EMPTY) { onPick(day) }
         }
     }
 }

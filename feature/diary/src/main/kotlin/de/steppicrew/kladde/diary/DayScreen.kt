@@ -222,7 +222,7 @@ private fun DayText(
     onDone: () -> Unit,
     onSave: (String) -> Unit,
 ) {
-    Column {
+    Column(Modifier.shownWhenOpened(date)) {
         TypedField(
             "$date/text",
             stored,
@@ -300,7 +300,7 @@ private fun weatherName(role: TrackerRole) =
 
 private const val CELSIUS = "°C"
 
-/** "<  Heute, 1. Dez. 2026  >": later days show their routines only. */
+/** "<  Heute, 1. Dez. 2026  >"; on another day "Heute" beside the date goes back to today. */
 @Composable
 private fun DayBar(
     date: LocalDate,
@@ -311,13 +311,17 @@ private fun DayBar(
         IconButton(onClick = { onPick(date.minusDays(1)) }) {
             Icon(painterResource(R.drawable.ic_kladde_day_left), stringResource(R.string.diary_day_before))
         }
-        val shown = date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))
-        Text(
-            if (date == today) stringResource(R.string.diary_today, shown) else shown,
-            Modifier.weight(1f),
-            style = MaterialTheme.typography.titleMedium,
-            textAlign = TextAlign.Center,
-        )
+        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+            val shown = date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))
+            Text(
+                if (date == today) stringResource(R.string.diary_today, shown) else shown,
+                style = MaterialTheme.typography.titleMedium,
+                textAlign = TextAlign.Center,
+            )
+            if (date != today) {
+                TextButton(onClick = { onPick(today) }) { Text(stringResource(R.string.diary_go_today)) }
+            }
+        }
         IconButton(onClick = { onPick(date.plusDays(1)) }) {
             Icon(painterResource(R.drawable.ic_kladde_day_right), stringResource(R.string.diary_day_after))
         }
