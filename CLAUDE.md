@@ -349,7 +349,12 @@ Locked vault + notification actions:
    menu; routines answered by the day page itself are left out), "Wie war dein Tag?", fields, text,
    "Tag abschließen". Days still to come can be opened and show only their routines. A routine still open
    after its time is overdue (`isOverdue`, red with "Überfällig", also in the routines tab). A reminder
-   opens today. Still to do: entries from other apps (sleep, beers ×3) on the day page, a month view to
+   opens today. Fields are compact (2026-12-05): a filled value is one line ("Schlaf  7:30 h"), an
+   empty number or text "–", and a tap opens the input with the value selected ("Fertig" or leaving
+   saves and closes); empty ratings, choices and yes/no stay open, and "Entfernen" clears a chosen one.
+   The written day text reads as text until tapped. The strip scrolls a year back and ahead and follows
+   the chosen day; today is framed, "Heute" brings it back. Routine rows: menu behind ⋮, a routine
+   linked to the day page opens that day when its title is tapped. Still to do: entries from other apps (sleep, beers ×3) on the day page, a month view to
    jump to a day from the date.
 6. **TODO, after the day page: a home-screen widget** (decided 2026-12-05, Jetpack Glance). Today's rating
    or "noch offen", progress ("Routinen 2/4 · Felder 3/5"), the next routine's time; a row of the last
