@@ -96,7 +96,8 @@ fun DayScreen(
             }
         }
     }
-    val fields by stores.trackers.observeDayFields().collectAsStateWithLifecycle(emptyList())
+    // Null until loaded, so the "no fields yet" hint doesn't flash up on opening.
+    val fields by stores.trackers.observeDayFields().collectAsStateWithLifecycle(null)
     DayContent(stores, date, today, fields, routines, onManageFields) { day ->
         picked = day.takeIf { it != today }?.toString()
     }
@@ -108,7 +109,7 @@ private fun DayContent(
     stores: DiaryStores,
     date: LocalDate,
     today: LocalDate,
-    fields: List<Tracker>,
+    loaded: List<Tracker>?,
     routines: @Composable (LocalDate) -> Unit,
     onManageFields: () -> Unit,
     onPick: (LocalDate) -> Unit,
@@ -118,6 +119,7 @@ private fun DayContent(
     val values by remember(date) { stores.points.observeDay(date) }.collectAsStateWithLifecycle(emptyList())
     val text by remember(date) { stores.diary.observe(date) }.collectAsStateWithLifecycle(null)
     val byTracker = values.associateBy { it.trackerId }
+    val fields = loaded.orEmpty()
     val sleep = SleepImport(stores.sleep, stores.points, date, fields)
     val set = { tracker: Tracker, value: FieldValue? -> io { stores.points.setDayValue(dayPoint(tracker, date, value), value == null) } }
     // One thing open at a time; opening another, or tapping beside it, closes it.
@@ -148,7 +150,7 @@ private fun DayContent(
             }
         }
         FieldTiles(
-            tileGroups(fields),
+            loaded?.let(::tileGroups),
             byTracker,
             date.toString(),
             open,
@@ -173,7 +175,8 @@ private fun DayContent(
 /** The fields as tiles, and under them the inputs of the open one; a hint while there are none. */
 @Composable
 private fun FieldTiles(
-    groups: List<TileGroup>,
+    /** Null while the fields are still loading: nothing shown yet. */
+    groups: List<TileGroup>?,
     values: Map<String, DataPoint>,
     dayKey: String,
     open: String?,
@@ -183,6 +186,7 @@ private fun FieldTiles(
     onOpen: (String?) -> Unit,
     onClose: () -> Unit,
 ) {
+    if (groups == null) return
     if (groups.isEmpty()) {
         Text(stringResource(R.string.diary_no_fields), style = MaterialTheme.typography.bodyMedium)
         TextButton(onClick = onManage) { Text(stringResource(R.string.diary_manage_fields)) }
