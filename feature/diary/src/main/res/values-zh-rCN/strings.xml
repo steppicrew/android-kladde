@@ -95,4 +95,5 @@
     <string name="diary_sleep_usual">时长对比你平常的 %1$s 小时，即之前 30 夜的中位数。</string>
     <string name="diary_sleep_no_usual">当 Health Connect 有之前 30 天中的 7 夜记录后，时长才计入评分。</string>
     <string name="diary_clear">清除</string>
+    <string name="diary_go_today">今天</string>
 </resources>

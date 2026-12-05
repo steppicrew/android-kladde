@@ -95,4 +95,5 @@
     <string name="diary_sleep_usual">المدة مقارنة بنومك المعتاد البالغ %1$s ساعة، وهو وسيط الليالي الثلاثين السابقة.</string>
     <string name="diary_sleep_no_usual">تُحتسب المدة عندما يكون في Health Connect سبع ليالٍ من الأيام الثلاثين السابقة.</string>
     <string name="diary_clear">إزالة</string>
+    <string name="diary_go_today">اليوم</string>
 </resources>

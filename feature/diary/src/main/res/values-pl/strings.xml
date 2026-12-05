@@ -95,4 +95,5 @@
     <string name="diary_sleep_usual">Długość w porównaniu z Twoim zwykłym snem %1$s h, medianą 30 wcześniejszych nocy.</string>
     <string name="diary_sleep_no_usual">Długość liczy się, gdy Health Connect ma 7 nocy z 30 wcześniejszych dni.</string>
     <string name="diary_clear">Usuń</string>
+    <string name="diary_go_today">Dziś</string>
 </resources>

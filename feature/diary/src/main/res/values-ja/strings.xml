@@ -95,4 +95,5 @@
     <string name="diary_sleep_usual">普段の睡眠 %1$s 時間（前 30 夜の中央値）と比べた長さです。</string>
     <string name="diary_sleep_no_usual">長さは、Health Connect に前 30 日間で 7 夜分の記録がそろうと評価に入ります。</string>
     <string name="diary_clear">解除</string>
+    <string name="diary_go_today">今日</string>
 </resources>

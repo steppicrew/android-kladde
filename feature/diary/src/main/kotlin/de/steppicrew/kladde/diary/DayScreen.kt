@@ -137,7 +137,7 @@ private fun DayContent(
     val values by remember(date) { stores.points.observeDay(date) }.collectAsStateWithLifecycle(emptyList())
     val text by remember(date) { stores.diary.observe(date) }.collectAsStateWithLifecycle(null)
     val states by remember(today) {
-        stores.diary.observeStates(today.minusDays(STRIP_DAYS - 1L), today)
+        stores.diary.observeStates(today.minusDays(STRIP_DAYS.toLong()), today)
     }.collectAsStateWithLifecycle(emptyMap())
     val byTracker = values.associateBy { it.trackerId }
     val sleep = SleepImport(stores.sleep, stores.points, date, fields)

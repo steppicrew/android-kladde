@@ -95,4 +95,5 @@
     <string name="diary_sleep_usual">Длительность в сравнении с вашим обычным сном %1$s ч — медианой 30 предыдущих ночей.</string>
     <string name="diary_sleep_no_usual">Длительность учитывается, когда в Health Connect будет 7 ночей за 30 предыдущих дней.</string>
     <string name="diary_clear">Убрать</string>
+    <string name="diary_go_today">Сегодня</string>
 </resources>

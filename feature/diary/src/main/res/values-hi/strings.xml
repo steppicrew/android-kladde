@@ -95,4 +95,5 @@
     <string name="diary_sleep_usual">अवधि की तुलना आपकी सामान्य नींद %1$s घंटे से, जो पिछली 30 रातों का माध्यिका है।</string>
     <string name="diary_sleep_no_usual">अवधि तब गिनी जाती है जब Health Connect में पिछले 30 दिनों की 7 रातें हों।</string>
     <string name="diary_clear">हटाएँ</string>
+    <string name="diary_go_today">आज</string>
 </resources>

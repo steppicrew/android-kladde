@@ -95,4 +95,5 @@
     <string name="diary_sleep_usual">Durasi dibandingkan dengan tidur Anda yang biasa %1$s jam, median 30 malam sebelumnya.</string>
     <string name="diary_sleep_no_usual">Durasi dihitung setelah Health Connect punya 7 malam dari 30 hari sebelumnya.</string>
     <string name="diary_clear">Hapus</string>
+    <string name="diary_go_today">Hari ini</string>
 </resources>

@@ -95,4 +95,5 @@
     <string name="diary_sleep_usual">Süre, olağan uykun olan %1$s sa ile, önceki 30 gecenin medyanıyla karşılaştırıldı.</string>
     <string name="diary_sleep_no_usual">Süre, Health Connect\'te önceki 30 günden 7 gece olunca sayılır.</string>
     <string name="diary_clear">Kaldır</string>
+    <string name="diary_go_today">Bugün</string>
 </resources>

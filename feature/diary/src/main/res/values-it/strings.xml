@@ -95,4 +95,5 @@
     <string name="diary_sleep_usual">Durata confrontata con il tuo sonno abituale di %1$s h, la mediana delle 30 notti precedenti.</string>
     <string name="diary_sleep_no_usual">La durata conta appena Health Connect ha 7 notti dei 30 giorni precedenti.</string>
     <string name="diary_clear">Rimuovi</string>
+    <string name="diary_go_today">Oggi</string>
 </resources>

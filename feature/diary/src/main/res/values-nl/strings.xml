@@ -95,4 +95,5 @@
     <string name="diary_sleep_usual">Duur vergeleken met je gebruikelijke slaap van %1$s u, de mediaan van de 30 nachten ervoor.</string>
     <string name="diary_sleep_no_usual">De duur telt mee zodra Health Connect 7 nachten uit de 30 dagen ervoor heeft.</string>
     <string name="diary_clear">Wissen</string>
+    <string name="diary_go_today">Vandaag</string>
 </resources>
