@@ -96,4 +96,6 @@
     <string name="diary_sleep_no_usual">길이는 Health Connect에 이전 30일 중 7일 밤의 기록이 있으면 반영됩니다.</string>
     <string name="diary_clear">지우기</string>
     <string name="diary_go_today">오늘</string>
+    <string name="diary_text_prompt">오늘 하루에 대해 몇 마디 …</string>
+    <string name="diary_done">완료</string>
 </resources>

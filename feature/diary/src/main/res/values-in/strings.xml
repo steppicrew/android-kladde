@@ -96,4 +96,6 @@
     <string name="diary_sleep_no_usual">Durasi dihitung setelah Health Connect punya 7 malam dari 30 hari sebelumnya.</string>
     <string name="diary_clear">Hapus</string>
     <string name="diary_go_today">Hari ini</string>
+    <string name="diary_text_prompt">Beberapa kata tentang hari Anda …</string>
+    <string name="diary_done">Selesai</string>
 </resources>

@@ -96,4 +96,6 @@
     <string name="diary_sleep_no_usual">長さは、Health Connect に前 30 日間で 7 夜分の記録がそろうと評価に入ります。</string>
     <string name="diary_clear">解除</string>
     <string name="diary_go_today">今日</string>
+    <string name="diary_text_prompt">今日のことを少しだけ …</string>
+    <string name="diary_done">完了</string>
 </resources>

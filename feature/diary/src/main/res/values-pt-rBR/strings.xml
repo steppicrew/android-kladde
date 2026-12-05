@@ -96,4 +96,6 @@
     <string name="diary_sleep_no_usual">A duração conta assim que o Health Connect tiver 7 noites dos 30 dias anteriores.</string>
     <string name="diary_clear">Remover</string>
     <string name="diary_go_today">Hoje</string>
+    <string name="diary_text_prompt">Algumas palavras sobre o seu dia …</string>
+    <string name="diary_done">Pronto</string>
 </resources>

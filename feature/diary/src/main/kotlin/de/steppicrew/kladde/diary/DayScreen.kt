@@ -1,6 +1,7 @@
 package de.steppicrew.kladde.diary
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -25,6 +26,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -147,25 +149,41 @@ private fun DayContent(
         ->
         io { stores.points.setDayValue(dayPoint(tracker, date, value), clear = value == null) }
     }
-    Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    // One thing open at a time; opening another, or tapping beside it, closes it.
+    var open by rememberSaveable(date) { mutableStateOf<String?>(null) }
+    val focus = LocalFocusManager.current
+    val close = {
+        focus.clearFocus()
+        open = null
+    }
+    Column(
+        Modifier
+            .verticalScroll(rememberScrollState())
+            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = close)
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
         DayStrip(today, date, states, onPick)
         DayBar(date, today, onPick)
         routines(date)
         // A day still to come has only its plan: nothing to rate or write yet.
         if (date > today) return@Column
         val rating = fields.firstOrNull { it.role == TrackerRole.DAY_RATING }
-        if (rating != null) DayField(rating, byTracker[rating.id], date.toString()) { set(rating, it) }
-        DayText(date, text?.text.orEmpty()) { typed -> io { stores.diary.saveText(date, typed, Instant.now()) } }
-        for (field in fields.filter { it.role != TrackerRole.DAY_RATING }) {
-            val note = sleep?.takeIf { field.role == TrackerRole.SLEEP_QUALITY }?.let { ratingText(it.rating) }
-            DayField(field, byTracker[field.id], date.toString(), note) { set(field, it) }
-        }
-        if (fields.none {
-                it.role != TrackerRole.DAY_RATING
+        MoodCard(rating, rating?.let { byTracker[it.id] }, open, { open = it }, { value -> rating?.let { set(it, value) } }) {
+            val stored = text?.text.orEmpty()
+            if (open == Open.TEXT) {
+                DayText(date, stored, onDone = close) { typed -> io { stores.diary.saveText(date, typed, Instant.now()) } }
+            } else {
+                TextQuote(stored) { open = Open.TEXT }
             }
-        ) {
-            Text(stringResource(R.string.diary_no_fields), style = MaterialTheme.typography.bodyMedium)
         }
+        val note: @Composable (
+            Tracker,
+        ) -> String? = { tracker -> sleep?.takeIf { tracker.role == TrackerRole.SLEEP_QUALITY }?.let { ratingText(it.rating) } }
+        FieldTiles(tileGroups(fields), byTracker, date.toString(), open, note, { tracker, value -> set(tracker, value) }, { key ->
+            focus.clearFocus()
+            open = key
+        }, close)
         Completion(text?.isCompleted == true) { completed ->
             scope.launch(Dispatchers.IO) {
                 stores.diary.setCompleted(date, completed, Instant.now())
@@ -176,34 +194,47 @@ private fun DayContent(
     }
 }
 
-/** The day's text: written, it reads as text and a tap opens it again; empty, the field to write in. */
+/** The fields as tiles, and under them the inputs of the open one; a hint while there are none. */
+@Composable
+private fun FieldTiles(
+    groups: List<TileGroup>,
+    values: Map<String, DataPoint>,
+    dayKey: String,
+    open: String?,
+    note: @Composable (Tracker) -> String?,
+    onChange: (Tracker, FieldValue?) -> Unit,
+    onOpen: (String?) -> Unit,
+    onClose: () -> Unit,
+) {
+    if (groups.isEmpty()) {
+        Text(stringResource(R.string.diary_no_fields), style = MaterialTheme.typography.bodyMedium)
+        return
+    }
+    Tiles(groups, values, open, onOpen)
+    groups.firstOrNull { it.key == open }?.let { TilePanel(it, values, dayKey, note, onChange, onClose) }
+}
+
+/** Writing the day's text: the field, focused; leaving it or "Fertig" saves and closes. */
 @Composable
 private fun DayText(
     date: LocalDate,
     stored: String,
+    onDone: () -> Unit,
     onSave: (String) -> Unit,
 ) {
-    var writing by rememberSaveable(date) { mutableStateOf(false) }
-    if (stored.isNotBlank() && !writing) {
-        Text(
+    Column {
+        TypedField(
+            "$date/text",
             stored,
-            Modifier.fillMaxWidth().clickable { writing = true }.padding(vertical = 8.dp),
-            style = MaterialTheme.typography.bodyLarge,
+            KeyboardType.Text,
+            unit = null,
+            label = stringResource(R.string.diary_text),
+            singleLine = false,
+            onDone = onDone,
+            onSave = onSave,
         )
-        return
+        TextButton(onClick = onDone, Modifier.align(Alignment.End)) { Text(stringResource(R.string.diary_done)) }
     }
-    TypedField(
-        "$date/text",
-        stored,
-        KeyboardType.Text,
-        unit = null,
-        label = stringResource(R.string.diary_text),
-        singleLine = false,
-        onDone = { writing = false },
-        autoFocus = writing,
-        onFocus = { writing = true },
-        onSave = onSave,
-    )
 }
 
 /** "Tag abschließen", or that it is done with a way to open it again. */

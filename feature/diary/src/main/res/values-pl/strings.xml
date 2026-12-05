@@ -96,4 +96,6 @@
     <string name="diary_sleep_no_usual">Długość liczy się, gdy Health Connect ma 7 nocy z 30 wcześniejszych dni.</string>
     <string name="diary_clear">Usuń</string>
     <string name="diary_go_today">Dziś</string>
+    <string name="diary_text_prompt">Kilka słów o Twoim dniu …</string>
+    <string name="diary_done">Gotowe</string>
 </resources>

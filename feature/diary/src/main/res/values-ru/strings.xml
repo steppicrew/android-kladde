@@ -96,4 +96,6 @@
     <string name="diary_sleep_no_usual">Длительность учитывается, когда в Health Connect будет 7 ночей за 30 предыдущих дней.</string>
     <string name="diary_clear">Убрать</string>
     <string name="diary_go_today">Сегодня</string>
+    <string name="diary_text_prompt">Пара слов о вашем дне …</string>
+    <string name="diary_done">Готово</string>
 </resources>

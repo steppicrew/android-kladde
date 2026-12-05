@@ -96,4 +96,6 @@
     <string name="diary_sleep_no_usual">تُحتسب المدة عندما يكون في Health Connect سبع ليالٍ من الأيام الثلاثين السابقة.</string>
     <string name="diary_clear">إزالة</string>
     <string name="diary_go_today">اليوم</string>
+    <string name="diary_text_prompt">بضع كلمات عن يومك …</string>
+    <string name="diary_done">تم</string>
 </resources>

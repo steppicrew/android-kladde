@@ -1,20 +1,16 @@
 package de.steppicrew.kladde.diary
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -22,7 +18,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -44,93 +39,50 @@ import de.steppicrew.kladde.model.TrackerType
 import de.steppicrew.kladde.model.WEATHER_SKIES
 import kotlinx.coroutines.delay
 
-/**
- * One field of the day page. A filled field is one line, "Schlaf  7:30 h"; tapping it opens its input.
- * An empty rating, choice or yes/no shows its buttons right away, an empty number or text a "–".
- * [onChange] gets null when the value is taken away.
- */
-@Composable
-internal fun DayField(
-    tracker: Tracker,
-    point: DataPoint?,
-    /** Tells the days apart, so typed text never carries over to another day. */
-    dayKey: String,
-    /** A line under the open field, such as how a sleep rating came about. */
-    note: String? = null,
-    onChange: (FieldValue?) -> Unit,
-) {
-    var editing by rememberSaveable(dayKey, tracker.id) { mutableStateOf(false) }
-    val filled = point?.hasValue() == true
-    val picks = tracker.type in PICKED
-    if (!editing && (filled || !picks)) {
-        ShownValue(isolated(tracker.name), point?.takeIf { filled }?.let { valueText(tracker, it) }) { editing = true }
-        return
-    }
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(isolated(tracker.name), style = MaterialTheme.typography.titleSmall)
-        FieldInput(tracker, point, dayKey, { editing = false }, onChange)
-        sourceText(point)?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
-        note?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-        if (picks && filled) {
-            TextButton(onClick = {
-                onChange(null)
-                editing = false
-            }) { Text(stringResource(R.string.diary_clear)) }
-        }
-    }
-}
-
 /** Fields chosen from buttons; open while empty, as there is nothing to type. */
-private val PICKED = setOf(TrackerType.SCALE, TrackerType.CHOICE, TrackerType.BOOLEAN)
+internal val PICKED = setOf(TrackerType.SCALE, TrackerType.CHOICE, TrackerType.BOOLEAN)
 
 /**
- * The input of an open field, by its type. A pick saves and closes ([onClose]); tapping the chosen one
- * again closes without a change ("Entfernen" clears it). A typed value closes on "Fertig".
+ * The input of an open field, by its type. With [closeOnPick] a pick saves and closes ([onClose]) and
+ * tapping the chosen one again closes without a change; otherwise picks toggle and stay open. A typed
+ * value saves as it is typed; alone ([closeOnPick]) it opens focused and closes on "Fertig".
  */
 @Composable
-private fun FieldInput(
+internal fun FieldInput(
     tracker: Tracker,
     point: DataPoint?,
     dayKey: String,
+    closeOnPick: Boolean,
     onClose: () -> Unit,
     onChange: (FieldValue?) -> Unit,
 ) {
     val pick = { value: FieldValue? ->
-        if (value != null) onChange(value)
-        onClose()
+        if (!closeOnPick) {
+            onChange(value)
+        } else {
+            if (value != null) onChange(value)
+            onClose()
+        }
     }
+    val done = onClose.takeIf { closeOnPick } ?: {}
     when (tracker.type) {
         TrackerType.SCALE -> Rating(tracker.ratingStyle, point?.value?.toInt()) { pick(it?.let { FieldValue.Number(it.toDouble()) }) }
         TrackerType.CHOICE -> Sky(point?.subType) { pick(it?.let(FieldValue::Choice)) }
         TrackerType.BOOLEAN -> YesNo(point?.value?.let { it == 1.0 }) { pick(it?.let { FieldValue.Number(if (it) 1.0 else 0.0) }) }
         TrackerType.SHORT_TEXT ->
-            TypedField("$dayKey/${tracker.id}", point?.note.orEmpty(), KeyboardType.Text, null, onDone = onClose) { text ->
+            TypedField(
+                "$dayKey/${tracker.id}",
+                point?.note.orEmpty(),
+                KeyboardType.Text,
+                null,
+                onDone = done,
+                autoFocus = closeOnPick,
+            ) { text ->
                 onChange(text.takeIf { it.isNotBlank() }?.let { FieldValue.Text(it.trim()) })
             }
-        else -> NumberField(tracker, point, dayKey, onClose, onChange)
+        else -> NumberField(tracker, point, dayKey, closeOnPick, done, onChange)
     }
 }
-
-/** A field as one line: its name, and its value or "–"; tapping it opens the input. */
-@Composable
-internal fun ShownValue(
-    name: String,
-    value: String?,
-    onOpen: () -> Unit,
-) {
-    Row(
-        Modifier.fillMaxWidth().clickable(onClick = onOpen).padding(vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(name, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-        Text(value ?: EMPTY, style = MaterialTheme.typography.titleMedium)
-    }
-}
-
-private const val EMPTY = "–"
-
-/** Holds something to show: a number, a text or a choice. */
-private fun DataPoint.hasValue(): Boolean = value != null || !note.isNullOrBlank() || subType != null
 
 /** A number with its unit; sleep as h:mm ("7:30"), which also takes plain hours ("7,5"). */
 @Composable
@@ -138,6 +90,7 @@ private fun NumberField(
     tracker: Tracker,
     point: DataPoint?,
     dayKey: String,
+    focused: Boolean,
     onDone: () -> Unit,
     onChange: (FieldValue?) -> Unit,
 ) {
@@ -151,6 +104,7 @@ private fun NumberField(
         tracker.unit,
         placeholder = HOURS_EXAMPLE.takeIf { hours },
         onDone = onDone,
+        autoFocus = focused,
     ) { text ->
         onChange((if (hours) parseHours(text) else parseNumber(text))?.let { FieldValue.Number(it) })
     }
@@ -303,3 +257,6 @@ private const val SAVE_AFTER_MS = 600L
  * "How was your day?" in an Arabic layout ends with its "?"), and the line keeps the layout's alignment.
  */
 internal fun isolated(text: String): String = "\u2068$text\u2069"
+
+/** Holds something to show: a number, a text or a choice. */
+internal fun DataPoint.hasValue(): Boolean = value != null || !note.isNullOrBlank() || subType != null

@@ -96,4 +96,6 @@
     <string name="diary_sleep_no_usual">De duur telt mee zodra Health Connect 7 nachten uit de 30 dagen ervoor heeft.</string>
     <string name="diary_clear">Wissen</string>
     <string name="diary_go_today">Vandaag</string>
+    <string name="diary_text_prompt">Een paar woorden over je dag …</string>
+    <string name="diary_done">Klaar</string>
 </resources>

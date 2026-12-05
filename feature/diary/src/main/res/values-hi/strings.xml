@@ -96,4 +96,6 @@
     <string name="diary_sleep_no_usual">अवधि तब गिनी जाती है जब Health Connect में पिछले 30 दिनों की 7 रातें हों।</string>
     <string name="diary_clear">हटाएँ</string>
     <string name="diary_go_today">आज</string>
+    <string name="diary_text_prompt">अपने दिन के बारे में कुछ शब्द …</string>
+    <string name="diary_done">हो गया</string>
 </resources>

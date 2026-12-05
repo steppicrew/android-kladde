@@ -96,4 +96,6 @@
     <string name="diary_sleep_no_usual">当 Health Connect 有之前 30 天中的 7 夜记录后，时长才计入评分。</string>
     <string name="diary_clear">清除</string>
     <string name="diary_go_today">今天</string>
+    <string name="diary_text_prompt">写几句关于今天的话 …</string>
+    <string name="diary_done">完成</string>
 </resources>

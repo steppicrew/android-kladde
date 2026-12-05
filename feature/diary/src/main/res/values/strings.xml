@@ -96,4 +96,6 @@
     <string name="diary_sleep_no_usual">Length counts once Health Connect has 7 nights from the 30 days before.</string>
     <string name="diary_clear">Remove</string>
     <string name="diary_go_today">Today</string>
+    <string name="diary_text_prompt">A few words about your day …</string>
+    <string name="diary_done">Done</string>
 </resources>
