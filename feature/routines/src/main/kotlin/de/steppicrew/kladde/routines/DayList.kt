@@ -65,7 +65,14 @@ internal fun LazyListScope.day(
     }
     // A routine can be on a day twice when one was moved there: the planned day tells them apart.
     items(occurrences, key = { "$date-${it.routine.id}-${it.originalDate}" }) { occurrence ->
-        OccurrenceRow(occurrence, rowActions(occurrence, today), callbacks.onAction, callbacks.onDoneAt, callbacks.onOpen)
+        OccurrenceRow(
+            occurrence,
+            rowActions(occurrence, today),
+            callbacks.onAction,
+            callbacks.onDoneAt,
+            callbacks.onOpen,
+            callbacks.onOpenDay,
+        )
     }
     item(key = "$date-divider") { HorizontalDivider(Modifier.padding(top = 8.dp)) }
 }

@@ -146,4 +146,5 @@
     <string name="routines_day_page_before">Предыдущий день</string>
     <string name="routines_day_title">Рутины</string>
     <string name="routines_status_overdue">Просрочено</string>
+    <string name="routines_row_menu">Ещё: %1$s</string>
 </resources>

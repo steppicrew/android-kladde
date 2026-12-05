@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -18,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
@@ -25,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import de.steppicrew.kladde.model.Occurrence
 import de.steppicrew.kladde.model.OccurrenceStatus
 import de.steppicrew.kladde.model.ShownTime
+import de.steppicrew.kladde.model.dayPage
 import de.steppicrew.kladde.model.isOverdue
 import de.steppicrew.kladde.model.shownTime
 import kotlinx.coroutines.delay
@@ -42,6 +46,8 @@ internal class RowCallbacks(
     /** Done at a time the user picked by holding "Erledigt". */
     val onDoneAt: (Occurrence, LocalTime) -> Unit,
     val onOpen: (Occurrence) -> Unit,
+    /** A routine linked to the day page: tapping its title opens the day it asks about. */
+    val onOpenDay: (LocalDate) -> Unit = {},
 )
 
 /** A day's heading: "Heute, 25.11.2026", or the weekday. */
@@ -67,7 +73,10 @@ internal fun DayHeader(
     )
 }
 
-/** One occurrence: its time and title, a tap opens its menu, and its buttons. */
+/**
+ * One occurrence: its time and title, its buttons, and ⋮ for its menu (move, cancel, change). The title
+ * of a routine linked to the day page opens that day ([onOpenDay]).
+ */
 @Composable
 internal fun OccurrenceRow(
     occurrence: Occurrence,
@@ -75,17 +84,18 @@ internal fun OccurrenceRow(
     onAction: (Occurrence, RowAction) -> Unit,
     onDoneAt: (Occurrence, LocalTime) -> Unit,
     onOpen: (Occurrence) -> Unit,
+    onOpenDay: (LocalDate) -> Unit = {},
 ) {
     var pickDoneTime by remember { mutableStateOf(false) }
     val routine = occurrence.routine
-    Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.Top) {
         val blocked = occurrence.status == OccurrenceStatus.BLOCKED || occurrence.status == OccurrenceStatus.CANCELLED
         val muted = blocked || occurrence.status == OccurrenceStatus.PAUSED
         // What doesn't take place stays readable but steps back.
         Column(
             Modifier
                 .weight(1f)
-                .clickable { onOpen(occurrence) }
+                .clickable(enabled = occurrence.dayPage != null) { occurrence.dayPage?.let(onOpenDay) }
                 .padding(vertical = 6.dp)
                 .alpha(if (muted) MUTED else 1f),
         ) {
@@ -105,6 +115,9 @@ internal fun OccurrenceRow(
             } else {
                 TextButton(onClick = { onAction(occurrence, action) }) { Text(stringResource(action.label)) }
             }
+        }
+        IconButton(onClick = { onOpen(occurrence) }) {
+            Icon(painterResource(R.drawable.ic_kladde_row_more), stringResource(R.string.routines_row_menu, occurrence.routine.title))
         }
     }
     if (pickDoneTime) {

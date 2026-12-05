@@ -143,4 +143,5 @@
     <string name="routines_day_page_before">前一天</string>
     <string name="routines_day_title">例行事项</string>
     <string name="routines_status_overdue">已逾期</string>
+    <string name="routines_row_menu">%1$s 的更多操作</string>
 </resources>

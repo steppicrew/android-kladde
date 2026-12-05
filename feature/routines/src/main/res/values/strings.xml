@@ -144,4 +144,5 @@
     <string name="routines_day_page_before">The day before</string>
     <string name="routines_day_title">Routines</string>
     <string name="routines_status_overdue">Overdue</string>
+    <string name="routines_row_menu">More for %1$s</string>
 </resources>

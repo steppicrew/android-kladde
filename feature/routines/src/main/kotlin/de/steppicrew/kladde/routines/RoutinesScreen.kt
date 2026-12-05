@@ -43,6 +43,8 @@ fun RoutinesScreen(
     /** A routine's form asked for from outside (the day page), from the given day; [onRequestHandled] once open. */
     requestedEdit: Pair<String, LocalDate>? = null,
     onRequestHandled: () -> Unit = {},
+    /** A routine linked to the day page was tapped: open the day it asks about. */
+    onOpenDay: (LocalDate) -> Unit = {},
 ) {
     val today = rememberToday()
     // Null until loaded, so "no routines yet" doesn't flash up on opening.
@@ -95,6 +97,7 @@ fun RoutinesScreen(
                 extraRepository,
                 hints = { ReminderHints(reminders, routines.any(Routine::reminds)) },
                 io = ::io,
+                onOpenDay = onOpenDay,
                 onPage = { page = it },
             ) { routine, from ->
                 editing = routine
@@ -117,6 +120,7 @@ private fun Views(
     extraRepository: RoutineExtraRepository,
     hints: @Composable () -> Unit,
     io: (() -> Unit) -> Unit,
+    onOpenDay: (LocalDate) -> Unit,
     onPage: (Page) -> Unit,
     onEdit: (routineId: String, from: String?) -> Unit,
 ) {
@@ -131,6 +135,7 @@ private fun Views(
                 onAction = { occurrence, action -> io { repository.act(occurrence, action) } },
                 onDoneAt = { occurrence, time -> io { repository.doneAt(occurrence, time) } },
                 onOpen = { menuFor = it },
+                onOpenDay = onOpenDay,
             ),
         onPauses = { onPage(Page.PAUSES) },
         onAll = { onPage(Page.ALL) },

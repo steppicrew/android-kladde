@@ -196,7 +196,11 @@ class MainActivity : ComponentActivity() {
                         app.routineExtraRepository,
                         app.reminders,
                         editRoutine,
-                    ) { editRoutine = null }
+                        onRequestHandled = { editRoutine = null },
+                    ) { day ->
+                        requestedDay.value = day
+                        tab = MainTab.DAY
+                    }
             }
         }
     }

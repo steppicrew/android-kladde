@@ -144,4 +144,5 @@
     <string name="routines_day_page_before">De dag ervoor</string>
     <string name="routines_day_title">Routines</string>
     <string name="routines_status_overdue">Te laat</string>
+    <string name="routines_row_menu">Meer voor %1$s</string>
 </resources>
