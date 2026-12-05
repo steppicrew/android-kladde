@@ -142,4 +142,5 @@
     <string name="routines_day_page_none">Geen</string>
     <string name="routines_day_page_same">Deze dag</string>
     <string name="routines_day_page_before">De dag ervoor</string>
+    <string name="routines_day_title">Routines</string>
 </resources>

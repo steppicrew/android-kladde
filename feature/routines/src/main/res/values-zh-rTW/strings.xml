@@ -141,4 +141,5 @@
     <string name="routines_day_page_none">無</string>
     <string name="routines_day_page_same">當天</string>
     <string name="routines_day_page_before">前一天</string>
+    <string name="routines_day_title">例行事項</string>
 </resources>

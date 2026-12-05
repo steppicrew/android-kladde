@@ -143,4 +143,5 @@
     <string name="routines_day_page_none">Ninguna</string>
     <string name="routines_day_page_same">Este día</string>
     <string name="routines_day_page_before">El día anterior</string>
+    <string name="routines_day_title">Rutinas</string>
 </resources>

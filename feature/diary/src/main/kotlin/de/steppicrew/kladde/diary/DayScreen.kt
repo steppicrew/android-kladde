@@ -61,6 +61,8 @@ fun DayScreen(
     /** A day asked for from outside (a reminder, the shortcut); [onRequestHandled] once it is shown. */
     requested: LocalDate? = null,
     onRequestHandled: () -> Unit = {},
+    /** The day's routines (feature/routines), shown under the date; on a future day the only content. */
+    routines: @Composable (LocalDate) -> Unit = {},
 ) {
     val today = rememberToday()
     var picked by rememberSaveable { mutableStateOf<String?>(null) }
@@ -113,7 +115,9 @@ fun DayScreen(
         ) { managing = false }
         return
     }
-    DayContent(stores, date, today, fields, onPick = { day -> picked = day.takeIf { it != today }?.toString() }) { managing = true }
+    DayContent(stores, date, today, fields, routines, onPick = { day ->
+        picked = day.takeIf { it != today }?.toString()
+    }) { managing = true }
 }
 
 /** The page of [date]: the strip, the day's weather and text, the user's fields and completing it. */
@@ -123,6 +127,7 @@ private fun DayContent(
     date: LocalDate,
     today: LocalDate,
     fields: List<Tracker>,
+    routines: @Composable (LocalDate) -> Unit,
     onPick: (LocalDate) -> Unit,
     onManage: () -> Unit,
 ) {
@@ -144,6 +149,9 @@ private fun DayContent(
     Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         DayStrip(today, date, states, onPick)
         DayBar(date, today, onPick)
+        routines(date)
+        // A day still to come has only its plan: nothing to rate or write yet.
+        if (date > today) return@Column
         val rating = fields.firstOrNull { it.role == TrackerRole.DAY_RATING }
         if (rating != null) DayField(rating, byTracker[rating.id], date.toString()) { set(rating, it) }
         TypedField(
@@ -237,7 +245,7 @@ private fun weatherName(role: TrackerRole) =
 
 private const val CELSIUS = "°C"
 
-/** "<  Heute, 1. Dez. 2026  >": no step past today. */
+/** "<  Heute, 1. Dez. 2026  >": later days show their routines only. */
 @Composable
 private fun DayBar(
     date: LocalDate,
@@ -255,7 +263,7 @@ private fun DayBar(
             style = MaterialTheme.typography.titleMedium,
             textAlign = TextAlign.Center,
         )
-        IconButton(onClick = { onPick(date.plusDays(1)) }, enabled = date < today) {
+        IconButton(onClick = { onPick(date.plusDays(1)) }) {
             Icon(painterResource(R.drawable.ic_kladde_day_right), stringResource(R.string.diary_day_after))
         }
     }

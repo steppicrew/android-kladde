@@ -1,6 +1,7 @@
 package de.steppicrew.kladde.routines
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -39,6 +40,9 @@ fun RoutinesScreen(
     pauseRepository: RoutinePauseRepository,
     extraRepository: RoutineExtraRepository,
     reminders: Reminders,
+    /** A routine's form asked for from outside (the day page), from the given day; [onRequestHandled] once open. */
+    requestedEdit: Pair<String, LocalDate>? = null,
+    onRequestHandled: () -> Unit = {},
 ) {
     val today = rememberToday()
     // Null until loaded, so "no routines yet" doesn't flash up on opening.
@@ -57,6 +61,13 @@ fun RoutinesScreen(
     // The event the form was opened at: a schedule change applies from its day on.
     var editingFrom by rememberSaveable { mutableStateOf<String?>(null) }
     var page by rememberSaveable { mutableStateOf(Page.VIEWS) }
+    LaunchedEffect(requestedEdit) {
+        requestedEdit?.let { (id, from) ->
+            editing = id
+            editingFrom = from.toString()
+            onRequestHandled()
+        }
+    }
     val current = editing
     when {
         current != null ->
@@ -134,7 +145,7 @@ private fun Views(
 
 /** The menu for one occurrence, its changes saved through [io] on the screen's scope. */
 @Composable
-private fun ChangeOccurrence(
+internal fun ChangeOccurrence(
     occurrence: Occurrence,
     repository: RoutineRepository,
     extraRepository: RoutineExtraRepository,
@@ -168,7 +179,7 @@ private fun ChangeOccurrence(
  * through months asks once.
  */
 @Composable
-private fun rememberPlan(
+internal fun rememberPlan(
     repository: RoutineRepository,
     range: ClosedRange<LocalDate>,
     routines: List<Routine>,
@@ -196,7 +207,7 @@ private const val MINUTE_MS = 60_000L
 
 /** Today, moving on to the next day at midnight while the screen is open. */
 @Composable
-private fun rememberToday(): LocalDate {
+internal fun rememberToday(): LocalDate {
     val today by produceState(LocalDate.now()) {
         while (true) {
             delay(MINUTE_MS)
@@ -207,7 +218,7 @@ private fun rememberToday(): LocalDate {
 }
 
 /** Records done at [time] on the occurrence's day, e.g. earlier than "Erledigt" was tapped. */
-private fun RoutineRepository.doneAt(
+internal fun RoutineRepository.doneAt(
     occurrence: Occurrence,
     time: LocalTime,
 ) {
@@ -221,7 +232,7 @@ private fun RoutineRepository.doneAt(
 }
 
 /** Does what a row's button says; answers and changes are kept under the day it was planned for. */
-private fun RoutineRepository.act(
+internal fun RoutineRepository.act(
     occurrence: Occurrence,
     action: RowAction,
 ) {

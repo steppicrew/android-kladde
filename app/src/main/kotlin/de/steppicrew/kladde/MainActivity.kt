@@ -52,6 +52,7 @@ import de.steppicrew.kladde.export.ExportScreen
 import de.steppicrew.kladde.export.ImportScreen
 import de.steppicrew.kladde.intro.IntroScreen
 import de.steppicrew.kladde.intro.IntroSeen
+import de.steppicrew.kladde.routines.DayRoutines
 import de.steppicrew.kladde.routines.Reminders
 import de.steppicrew.kladde.routines.RoutinesScreen
 import de.steppicrew.kladde.vault.AppVault
@@ -156,6 +157,8 @@ class MainActivity : ComponentActivity() {
         val open by app.subTypeLabelRepository.observeOpen().collectAsStateWithLifecycle(emptyList())
         val routines by app.routineRepository.observeAll().collectAsStateWithLifecycle(emptyList())
         var tab by rememberSaveable { mutableStateOf(MainTab.ENTRIES) }
+        // A routine's form asked for from the day page's menu.
+        var editRoutine by remember { mutableStateOf<Pair<String, LocalDate>?>(null) }
         requestedTab.value?.let {
             tab = it
             requestedTab.value = null
@@ -178,14 +181,21 @@ class MainActivity : ComponentActivity() {
                         tab = MainTab.DAY
                     }
                 }
-                MainTab.DAY -> DayScreen(app.diaryStores, requestedDay.value) { requestedDay.value = null }
+                MainTab.DAY ->
+                    DayScreen(app.diaryStores, requestedDay.value, { requestedDay.value = null }) { date ->
+                        DayRoutines(date, app.routineRepository, app.routinePauseRepository, app.routineExtraRepository) { id, from ->
+                            editRoutine = id to from
+                            tab = MainTab.ROUTINES
+                        }
+                    }
                 MainTab.ROUTINES ->
                     RoutinesScreen(
                         app.routineRepository,
                         app.routinePauseRepository,
                         app.routineExtraRepository,
                         app.reminders,
-                    )
+                        editRoutine,
+                    ) { editRoutine = null }
             }
         }
     }

@@ -146,4 +146,5 @@
     <string name="routines_day_page_none">لا شيء</string>
     <string name="routines_day_page_same">اليوم نفسه</string>
     <string name="routines_day_page_before">اليوم السابق</string>
+    <string name="routines_day_title">الروتين</string>
 </resources>
