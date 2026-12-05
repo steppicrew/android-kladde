@@ -54,6 +54,9 @@
     <string name="diary_state_completed">zakończony</string>
     <string name="diary_state_started">rozpoczęty</string>
     <string name="diary_state_empty">jeszcze nic</string>
+    <string name="diary_type_count">Liczba</string>
+    <string name="diary_count_less">%1$s: o jeden mniej</string>
+    <string name="diary_count_more">%1$s: o jeden więcej</string>
     <string name="diary_field_up">Przenieś w górę</string>
     <string name="diary_field_down">Przenieś w dół</string>
     <string name="diary_weather_add">Dodaj pogodę dnia</string>

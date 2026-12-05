@@ -54,6 +54,9 @@
     <string name="diary_state_completed">완료</string>
     <string name="diary_state_started">작성 중</string>
     <string name="diary_state_empty">아직 없음</string>
+    <string name="diary_type_count">횟수</string>
+    <string name="diary_count_less">%1$s: 하나 줄이기</string>
+    <string name="diary_count_more">%1$s: 하나 늘리기</string>
     <string name="diary_field_up">위로 이동</string>
     <string name="diary_field_down">아래로 이동</string>
     <string name="diary_weather_add">그날 날씨 추가</string>

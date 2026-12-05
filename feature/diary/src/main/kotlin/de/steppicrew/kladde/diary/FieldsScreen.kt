@@ -170,13 +170,7 @@ private fun FieldEditor(
         OutlinedTextField(name, {
             name = it
         }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.diary_field_name)) }, singleLine = true)
-        if (field == null) {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                for (choice in DAY_FIELD_TYPES) FilterChip(type == choice, onClick = { type = choice }, label = { Text(typeName(choice)) })
-            }
-        } else {
-            Text(typeName(field.type), style = MaterialTheme.typography.bodyMedium)
-        }
+        TypeChoice(field, type) { type = it }
         if (type == TrackerType.SCALE) {
             // Only the look changes: the values stay 1 to 5.
             Text(stringResource(R.string.diary_field_look), style = MaterialTheme.typography.titleSmall)
@@ -187,7 +181,7 @@ private fun FieldEditor(
                 }
             }
         }
-        if (type == TrackerType.NUMBER) {
+        if (type in WITH_UNIT) {
             OutlinedTextField(unit, {
                 unit = it
             }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.diary_field_unit)) }, singleLine = true)
@@ -199,7 +193,8 @@ private fun FieldEditor(
                 onSave(
                     base.copy(
                         name = name.trim(),
-                        unit = unit.trim().takeIf { it.isNotEmpty() && type == TrackerType.NUMBER },
+                        unit = unit.trim().takeIf { it.isNotEmpty() && type in WITH_UNIT },
+                        type = type,
                         scaleMin = RATING_MIN.takeIf { rating },
                         scaleMax = RATING_MAX.takeIf { rating },
                         ratingStyle = style,
@@ -215,6 +210,35 @@ private fun FieldEditor(
     }
 }
 
+/**
+ * A new field's type, any of them; an existing one keeps its type, except that a number and a
+ * count both keep one number a day, so either can become the other.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun TypeChoice(
+    field: Tracker?,
+    type: TrackerType,
+    onPick: (TrackerType) -> Unit,
+) {
+    val choices =
+        when {
+            field == null -> DAY_FIELD_TYPES
+            field.type in WITH_UNIT -> WITH_UNIT
+            else -> emptyList()
+        }
+    if (choices.isEmpty()) {
+        Text(typeName(type), style = MaterialTheme.typography.bodyMedium)
+        return
+    }
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        for (choice in choices) FilterChip(type == choice, onClick = { onPick(choice) }, label = { Text(typeName(choice)) })
+    }
+}
+
+/** The types that carry a unit: a number, a count. */
+internal val WITH_UNIT = listOf(TrackerType.NUMBER, TrackerType.COUNTER)
+
 @Composable
 private fun typeName(type: TrackerType): String =
     stringResource(
@@ -223,6 +247,7 @@ private fun typeName(type: TrackerType): String =
             TrackerType.BOOLEAN -> R.string.diary_type_yes_no
             TrackerType.SHORT_TEXT -> R.string.diary_type_text
             TrackerType.CHOICE -> R.string.diary_type_sky
+            TrackerType.COUNTER -> R.string.diary_type_count
             else -> R.string.diary_type_number
         },
     )

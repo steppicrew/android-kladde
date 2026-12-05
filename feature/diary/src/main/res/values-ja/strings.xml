@@ -54,6 +54,9 @@
     <string name="diary_state_completed">完了</string>
     <string name="diary_state_started">記入中</string>
     <string name="diary_state_empty">まだなし</string>
+    <string name="diary_type_count">回数</string>
+    <string name="diary_count_less">%1$s: 1つ減らす</string>
+    <string name="diary_count_more">%1$s: 1つ増やす</string>
     <string name="diary_field_up">上へ移動</string>
     <string name="diary_field_down">下へ移動</string>
     <string name="diary_weather_add">その日の天気を追加</string>

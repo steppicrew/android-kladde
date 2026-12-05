@@ -174,6 +174,8 @@ internal fun Tiles(
     values: Map<String, DataPoint>,
     open: String?,
     onOpen: (String?) -> Unit,
+    /** A count's − or + ([CountTile]), saved right away. */
+    onCount: (Tracker, FieldValue) -> Unit,
 ) {
     FlowRow(
         Modifier.fillMaxWidth(),
@@ -182,6 +184,11 @@ internal fun Tiles(
         maxItemsInEachRow = 2,
     ) {
         for (group in groups) {
+            val counter = group.fields.singleOrNull()?.takeIf { it.type == TrackerType.COUNTER }
+            if (counter != null) {
+                CountTile(counter, values[counter.id], Modifier.weight(1f)) { onCount(counter, it) }
+                continue
+            }
             val (label, emoji, value) = tileContent(group, values)
             Tile(label, emoji, value, group.key == open, Modifier.weight(1f)) { onOpen(group.key.takeIf { it != open }) }
         }

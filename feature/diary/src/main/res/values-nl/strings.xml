@@ -54,6 +54,9 @@
     <string name="diary_state_completed">afgerond</string>
     <string name="diary_state_started">begonnen</string>
     <string name="diary_state_empty">nog niets</string>
+    <string name="diary_type_count">Aantal</string>
+    <string name="diary_count_less">%1$s: één minder</string>
+    <string name="diary_count_more">%1$s: één meer</string>
     <string name="diary_field_up">Omhoog</string>
     <string name="diary_field_down">Omlaag</string>
     <string name="diary_weather_add">Het weer van de dag toevoegen</string>

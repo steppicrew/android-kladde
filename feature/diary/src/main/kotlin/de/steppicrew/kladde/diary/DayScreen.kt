@@ -192,7 +192,7 @@ private fun FieldTiles(
         TextButton(onClick = onManage) { Text(stringResource(R.string.diary_manage_fields)) }
         return
     }
-    Tiles(groups, values, open, onOpen)
+    Tiles(groups, values, open, onOpen, onChange)
     groups.firstOrNull { it.key == open }?.let { TilePanel(it, values, dayKey, note, onChange, onClose) }
 }
 
@@ -264,7 +264,7 @@ private fun dayPoint(
     at = Instant.now(),
     zone = ZoneId.systemDefault(),
     value = (value as? FieldValue.Number)?.value,
-    unit = tracker.unit.takeIf { tracker.type == TrackerType.NUMBER },
+    unit = tracker.unit.takeIf { tracker.type in WITH_UNIT },
     note = (value as? FieldValue.Text)?.text,
     subType = (value as? FieldValue.Choice)?.option,
     day = date,

@@ -308,7 +308,8 @@ Locked vault + notification actions:
    `TrackerRole.DAY_RATING`), values are data points with `day` set, one per tracker and day
    (DB 18), saved as they change. A field's type is fixed once made; "Nicht mehr abfragen" keeps
    its values. The order is set with up/down under "Felder verwalten" (weather and sleep move as one
-   tile; `trackers.day_order`, DB 22; never ordered = after, as added). All data stays one kind (trackers + data points with day and zone), so drinks from
+   tile; `trackers.day_order`, DB 22; never ordered = after, as added). Field type "Anzahl" (`COUNTER`, with unit):
+   − / + right on the tile (`CountTile`), never below 0; Zahl and Anzahl can be switched both ways. All data stays one kind (trackers + data points with day and zone), so drinks from
    Beer Counter and day fields can be correlated later ("bad sleep on days after beer").
    Ratings have a look per field (`RatingStyle`: numbers, weather, faces; DB 19), the values stay
    1–5. A strip of the last 28 days shows ✓ completed / ● started / ○ nothing. "Tag abschließen"

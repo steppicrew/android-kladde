@@ -54,6 +54,9 @@
     <string name="diary_state_completed">已完成</string>
     <string name="diary_state_started">已開始</string>
     <string name="diary_state_empty">還沒有內容</string>
+    <string name="diary_type_count">計數</string>
+    <string name="diary_count_less">%1$s：減一</string>
+    <string name="diary_count_more">%1$s：加一</string>
     <string name="diary_field_up">上移</string>
     <string name="diary_field_down">下移</string>
     <string name="diary_weather_add">新增當天天氣</string>

@@ -84,7 +84,7 @@ enum class RatingStyle {
 }
 
 /** What the user can pick for a field of their own on the day page. */
-val DAY_FIELD_TYPES = listOf(TrackerType.SCALE, TrackerType.NUMBER, TrackerType.BOOLEAN, TrackerType.SHORT_TEXT)
+val DAY_FIELD_TYPES = listOf(TrackerType.SCALE, TrackerType.NUMBER, TrackerType.COUNTER, TrackerType.BOOLEAN, TrackerType.SHORT_TEXT)
 
 /** The range of a rating on the day page. */
 const val RATING_MIN = 1L

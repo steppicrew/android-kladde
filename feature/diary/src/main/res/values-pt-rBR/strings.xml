@@ -54,6 +54,9 @@
     <string name="diary_state_completed">concluído</string>
     <string name="diary_state_started">iniciado</string>
     <string name="diary_state_empty">nada ainda</string>
+    <string name="diary_type_count">Contagem</string>
+    <string name="diary_count_less">%1$s: um a menos</string>
+    <string name="diary_count_more">%1$s: um a mais</string>
     <string name="diary_field_up">Mover para cima</string>
     <string name="diary_field_down">Mover para baixo</string>
     <string name="diary_weather_add">Adicionar o tempo do dia</string>
