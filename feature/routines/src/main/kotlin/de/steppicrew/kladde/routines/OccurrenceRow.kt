@@ -103,21 +103,24 @@ internal fun OccurrenceRow(
             RowTitle(occurrence, shown, muted, blocked)
             RowDetails(occurrence, shown)
         }
-        for (action in actions) {
-            if (action == RowAction.DONE) {
-                // Tap: done now. Hold: done earlier, at a time to pick.
-                LongPressTextButton(
-                    stringResource(action.label),
-                    onClick = { onAction(occurrence, action) },
-                    onLongClick = { pickDoneTime = true },
-                    onLongClickLabel = stringResource(R.string.routines_done_at_pick),
-                )
-            } else {
-                TextButton(onClick = { onAction(occurrence, action) }) { Text(stringResource(action.label)) }
+        // The buttons as one group, centred on each other whatever their kind.
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            for (action in actions) {
+                if (action == RowAction.DONE) {
+                    // Tap: done now. Hold: done earlier, at a time to pick.
+                    LongPressTextButton(
+                        stringResource(action.label),
+                        onClick = { onAction(occurrence, action) },
+                        onLongClick = { pickDoneTime = true },
+                        onLongClickLabel = stringResource(R.string.routines_done_at_pick),
+                    )
+                } else {
+                    TextButton(onClick = { onAction(occurrence, action) }) { Text(stringResource(action.label)) }
+                }
             }
-        }
-        IconButton(onClick = { onOpen(occurrence) }) {
-            Icon(painterResource(R.drawable.ic_kladde_row_more), stringResource(R.string.routines_row_menu, occurrence.routine.title))
+            IconButton(onClick = { onOpen(occurrence) }) {
+                Icon(painterResource(R.drawable.ic_kladde_row_more), stringResource(R.string.routines_row_menu, occurrence.routine.title))
+            }
         }
     }
     if (pickDoneTime) {
