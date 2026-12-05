@@ -1,2 +1,3 @@
-• Nuevo: una breve introducción a lo que hace Kladde, también en el menú
-• Nuevo: «Otras apps» en el menú: ve y desconecta las apps conectadas y encuentra apps que funcionan con Kladde
+• Novedad: Kladde se abre con tu día: rutinas, ánimo, campos y texto en una página
+• Marca las rutinas ahí mismo; las atrasadas destacan
+• Campos como mosaicos en tu propio orden y un nuevo tipo «Cantidad» con − y +

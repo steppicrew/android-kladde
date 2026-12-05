@@ -1,2 +1,3 @@
-• New: a short introduction to what Kladde does, also in the menu
-• New: “Other apps” in the menu: see and disconnect connected apps, and find apps that work with Kladde
+• New: Kladde opens on your day: routines, mood, fields and text on one page
+• Tick off routines right there; overdue ones stand out
+• Fields as tiles in your own order, and a new type “Count” with − and +

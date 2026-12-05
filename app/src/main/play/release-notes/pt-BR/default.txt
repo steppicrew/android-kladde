@@ -1,2 +1,3 @@
-• Novo: uma breve introdução ao que o Kladde faz, também no menu
-• Novo: “Outros apps” no menu: veja e desconecte apps conectados e encontre apps que funcionam com o Kladde
+• Novo: o Kladde abre no seu dia: rotinas, humor, campos e texto em uma página
+• Marque as rotinas ali mesmo; as atrasadas se destacam
+• Campos como blocos na sua própria ordem e um novo tipo “Contagem” com − e +

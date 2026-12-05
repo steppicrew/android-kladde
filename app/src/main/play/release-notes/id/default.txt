@@ -1,2 +1,3 @@
-• Baru: pengenalan singkat tentang apa yang dilakukan Kladde, juga di menu
-• Baru: “Aplikasi lain” di menu: lihat dan putuskan aplikasi yang tersambung, serta temukan aplikasi yang bekerja dengan Kladde
+• Baru: Kladde terbuka di hari Anda: rutinitas, suasana hati, kolom, dan teks dalam satu halaman
+• Centang rutinitas langsung di sana; yang terlambat menonjol
+• Kolom sebagai ubin dalam urutan Anda sendiri, dan tipe baru “Jumlah” dengan − dan +

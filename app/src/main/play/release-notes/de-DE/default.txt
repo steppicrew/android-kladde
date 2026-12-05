@@ -1,2 +1,3 @@
-• Neu: eine kurze Einführung, was Kladde kann, auch im Menü
-• Neu: „Andere Apps“ im Menü: verbundene Apps sehen und trennen, und Apps finden, die mit Kladde zusammenarbeiten
+• Neu: Kladde öffnet mit deinem Tag: Routinen, Stimmung, Felder und Text auf einer Seite
+• Routinen direkt dort abhaken; überfällige fallen auf
+• Felder als Kacheln in deiner eigenen Reihenfolge, und ein neuer Typ „Anzahl“ mit − und +

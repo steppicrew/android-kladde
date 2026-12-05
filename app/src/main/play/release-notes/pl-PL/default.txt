@@ -1,2 +1,3 @@
-• Nowość: krótkie wprowadzenie do tego, co robi Kladde, także w menu
-• Nowość: „Inne aplikacje” w menu: zobacz i rozłącz połączone aplikacje oraz znajdź aplikacje współpracujące z Kladde
+• Nowość: Kladde otwiera się na Twoim dniu: rutyny, nastrój, pola i tekst na jednej stronie
+• Odhaczaj rutyny od razu tam; zaległe się wyróżniają
+• Pola jako kafelki we własnej kolejności i nowy typ „Liczba” z − i +

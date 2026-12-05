@@ -1,2 +1,3 @@
-• Yeni: Kladde’nin neler yaptığına kısa bir tanıtım, menüde de
-• Yeni: Menüde “Diğer uygulamalar”: bağlı uygulamaları gör ve bağlantılarını kes, Kladde ile çalışan uygulamaları bul
+• Yeni: Kladde gününüzle açılır: rutinler, ruh hali, alanlar ve metin tek sayfada
+• Rutinleri orada işaretleyin; gecikenler öne çıkar
+• Kendi sıranızda kutucuk olarak alanlar ve − ile + içeren yeni “Adet” türü
