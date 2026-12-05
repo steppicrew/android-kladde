@@ -46,7 +46,7 @@ internal fun FieldsScreen(
     /** The sleep section ([SleepSection]). */
     sleep: @Composable () -> Unit,
     onSave: (Tracker) -> Unit,
-    /** Adds the day's weather fields; null while they are on the page. */
+    /** Adds the day's weather fields that are missing; null while all of them are on the page. */
     onAddWeather: (() -> Unit)?,
     onBack: () -> Unit,
 ) {

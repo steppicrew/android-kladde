@@ -34,7 +34,7 @@ fun ManageFields(
             SleepSection(
                 stores.sleep,
                 stores.trackers,
-                onPage = fields.any { it.role in SLEEP_ROLES },
+                onPage = fields.map { it.role }.containsAll(SLEEP_ROLES),
             ) { block -> scope.launch { block() } }
         },
         onSave = { tracker -> io { stores.trackers.save(tracker) } },
@@ -42,7 +42,7 @@ fun ManageFields(
             {
                 io { stores.trackers.addWeather(weatherNames) }
                 Unit
-            }.takeIf { fields.none { it.role in WEATHER_ROLES } },
+            }.takeUnless { fields.map { it.role }.containsAll(WEATHER_ROLES) },
     ) { onDone() }
 }
 
