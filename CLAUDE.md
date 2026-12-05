@@ -342,8 +342,23 @@ Locked vault + notification actions:
    other apps and routines done by time, repeats of one tracker + sub-type counted ("×3"), skipped
    routines greyed at the end. Tapping a card opens that day. Grouping in `entriesByDay`
    (`core/model`), screen in `feature/diary/EntriesScreen.kt`. Next step: a month view.
-5. Later: correlations ("Auswertungen").
-6. **Later: full-text search** (owner's wish 2026-12-02; how is open). Over diary texts, `SHORT_TEXT`
+5. **The day as the main screen** (decided 2026-12-05). **Built** so far: Kladde opens on the day page
+   (no tabs); the day cards ("Einträge", history icon) and the routines (calendar icon) open from icons
+   above it, Back returns. The day page shows, top to bottom: date, the day's routines (`DayRoutines` in
+   `feature/routines`, slotted into `DayScreen`; ticking off, and a tap opens the move / cancel / change
+   menu; routines answered by the day page itself are left out), "Wie war dein Tag?", fields, text,
+   "Tag abschließen". Days still to come can be opened and show only their routines. A routine still open
+   after its time is overdue (`isOverdue`, red with "Überfällig", also in the routines tab). A reminder
+   opens today. Still to do: entries from other apps (sleep, beers ×3) on the day page, a month view to
+   jump to a day from the date.
+6. **TODO, after the day page: a home-screen widget** (decided 2026-12-05, Jetpack Glance). Today's rating
+   or "noch offen", progress ("Routinen 2/4 · Felder 3/5"), the next routine's time; a row of the last
+   days (rating emoji, ✓ completed), about 3 when narrow and 7 when wide. Tapping opens that day. Emoji
+   and counts only, never text or values; the next routine's **name only if the user turns it on**
+   (opt-in). Locked vault: "Kladde" without data. Updated on every change, at midnight and on completing
+   a day. Needs a sentence in the privacy policy.
+7. Later: correlations ("Auswertungen").
+8. **Later: full-text search** (owner's wish 2026-12-02; how is open). Over diary texts, `SHORT_TEXT`
    values, notes, tracker/routine names and label names; a hit opens that day. Notes for deciding:
    - Data is small (a few thousand rows after years), so a plain `LIKE` scan in SQL may be fast
      enough for a first version; measure before adding an index.
