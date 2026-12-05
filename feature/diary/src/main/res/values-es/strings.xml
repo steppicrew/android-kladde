@@ -54,6 +54,8 @@
     <string name="diary_state_completed">completado</string>
     <string name="diary_state_started">empezado</string>
     <string name="diary_state_empty">nada todavía</string>
+    <string name="diary_field_up">Subir</string>
+    <string name="diary_field_down">Bajar</string>
     <string name="diary_weather_add">Añadir el tiempo del día</string>
     <string name="diary_weather_add_hint">Tres campos: el cielo, la temperatura mínima y la máxima, introducidos a mano.</string>
     <string name="diary_weather_sky">Tiempo</string>

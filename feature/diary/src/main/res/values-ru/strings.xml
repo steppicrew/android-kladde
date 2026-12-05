@@ -54,6 +54,8 @@
     <string name="diary_state_completed">завершён</string>
     <string name="diary_state_started">начат</string>
     <string name="diary_state_empty">пока пусто</string>
+    <string name="diary_field_up">Переместить вверх</string>
+    <string name="diary_field_down">Переместить вниз</string>
     <string name="diary_weather_add">Добавить погоду дня</string>
     <string name="diary_weather_add_hint">Три поля: небо, самая низкая и самая высокая температура, вводятся вручную.</string>
     <string name="diary_weather_sky">Погода</string>

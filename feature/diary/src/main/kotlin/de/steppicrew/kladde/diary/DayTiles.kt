@@ -49,16 +49,23 @@ internal class TileGroup(
     val fields: List<Tracker>,
 )
 
-/** The day's fields as tiles: weather and sleep first, then the user's own in their order. */
+/** The day's fields as tiles in the user's order, weather and sleep each as one. */
 internal fun tileGroups(fields: List<Tracker>): List<TileGroup> {
-    val weather = fields.filter { it.role in WEATHER_ROLES }.sortedBy { WEATHER_ROLES.indexOf(it.role) }
-    val sleep = fields.filter { it.role in SLEEP_ROLES }.sortedBy { SLEEP_ROLES.indexOf(it.role) }
-    val own = fields.filter { it.role != TrackerRole.DAY_RATING && it.role !in WEATHER_ROLES && it.role !in SLEEP_ROLES }
-    return listOfNotNull(
-        weather.takeIf { it.isNotEmpty() }?.let { TileGroup(Open.WEATHER, it) },
-        sleep.takeIf { it.isNotEmpty() }?.let { TileGroup(Open.SLEEP, it) },
-    ) + own.map { TileGroup(it.id, listOf(it)) }
+    // In the fields' order, a group where its first field is; inside it, in the roles' order.
+    val groups = LinkedHashMap<String, MutableList<Tracker>>()
+    for (field in fields.filter { it.role != TrackerRole.DAY_RATING }) {
+        val key =
+            when (field.role) {
+                in WEATHER_ROLES -> Open.WEATHER
+                in SLEEP_ROLES -> Open.SLEEP
+                else -> field.id
+            }
+        groups.getOrPut(key) { mutableListOf() } += field
+    }
+    return groups.map { (key, members) -> TileGroup(key, members.sortedBy { GROUPED_ROLES.indexOf(it.role) }) }
 }
+
+private val GROUPED_ROLES = WEATHER_ROLES + SLEEP_ROLES
 
 /**
  * The top of the day: how it was as a large face on a card tinted by the mood, and the day's text

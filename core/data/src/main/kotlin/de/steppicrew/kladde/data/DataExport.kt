@@ -77,6 +77,7 @@ private fun TrackerEntity.json() =
         "onDayPage" to onDayPage,
         "role" to role,
         "ratingStyle" to ratingStyle,
+        "dayOrder" to dayOrder,
     )
 
 private fun DataPointEntity.json() =

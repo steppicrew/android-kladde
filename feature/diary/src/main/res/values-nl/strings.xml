@@ -54,6 +54,8 @@
     <string name="diary_state_completed">afgerond</string>
     <string name="diary_state_started">begonnen</string>
     <string name="diary_state_empty">nog niets</string>
+    <string name="diary_field_up">Omhoog</string>
+    <string name="diary_field_down">Omlaag</string>
     <string name="diary_weather_add">Het weer van de dag toevoegen</string>
     <string name="diary_weather_add_hint">Drie velden: de lucht, de laagste en de hoogste temperatuur, met de hand ingevuld.</string>
     <string name="diary_weather_sky">Weer</string>

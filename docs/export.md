@@ -35,7 +35,7 @@ Every field is always present; absent values are `null`. Times are ISO-8601 inst
 
 | Key | One entry per | Fields |
 |---|---|---|
-| `trackers` | tracker or day field | `id`, `name`, `type` (`NUMBER`, `COUNTER`, `SCALE`, …), `unit`, `createdAt`, `subTypes` (list), `scaleMin`, `scaleMax`, `source` (`package`, `stream`: the ADX sender that made it), `onDayPage`, `role` (e.g. `DAY_RATING`, `WEATHER_SKY`, `SLEEP_HOURS`), `ratingStyle` |
+| `trackers` | tracker or day field | `id`, `name`, `type` (`NUMBER`, `COUNTER`, `SCALE`, …), `unit`, `createdAt`, `subTypes` (list), `scaleMin`, `scaleMax`, `source` (`package`, `stream`: the ADX sender that made it), `onDayPage`, `role` (e.g. `DAY_RATING`, `WEATHER_SKY`, `SLEEP_HOURS`), `ratingStyle`, `dayOrder` (place on the day page, null if never ordered) |
 | `dataPoints` | value or event | `id`, `trackerId`, `at`, `zone`, `day` (set for day-page values), `value`, `high`, `end`, `unit`, `subType` (for the weather sky: `sunny`, `partly_cloudy`, `cloudy`, `fog`, `rain`, `snow`, `storm`), `note`, `deleted`, `source` (`package`, `stream`, `id`, `rev`, `raw`: the sender's full op), `imported` (`system`, `app`, `value`: what Health Connect gave before any change by hand) |
 | `diaryDays` | day with text or completed | `date`, `text` (Markdown), `updatedAt`, `completedAt` |
 | `labels` | entry type another app sent | `id`, `trackerId`, `key`, `status`, `createdAt`, `displayName`, `defaults`, `attrKeys`, `source`, `senderLabel`, `senderDefaults` |

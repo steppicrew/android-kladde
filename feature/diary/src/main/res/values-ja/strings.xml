@@ -54,6 +54,8 @@
     <string name="diary_state_completed">完了</string>
     <string name="diary_state_started">記入中</string>
     <string name="diary_state_empty">まだなし</string>
+    <string name="diary_field_up">上へ移動</string>
+    <string name="diary_field_down">下へ移動</string>
     <string name="diary_weather_add">その日の天気を追加</string>
     <string name="diary_weather_add_hint">3 つの項目: 空模様、最低気温、最高気温を手入力します。</string>
     <string name="diary_weather_sky">天気</string>

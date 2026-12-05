@@ -54,6 +54,8 @@
     <string name="diary_state_completed">已完成</string>
     <string name="diary_state_started">已開始</string>
     <string name="diary_state_empty">還沒有內容</string>
+    <string name="diary_field_up">上移</string>
+    <string name="diary_field_down">下移</string>
     <string name="diary_weather_add">新增當天天氣</string>
     <string name="diary_weather_add_hint">三個項目：天空、最低氣溫和最高氣溫，手動填寫。</string>
     <string name="diary_weather_sky">天氣</string>

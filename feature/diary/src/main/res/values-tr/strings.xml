@@ -54,6 +54,8 @@
     <string name="diary_state_completed">tamamlandı</string>
     <string name="diary_state_started">başlandı</string>
     <string name="diary_state_empty">henüz bir şey yok</string>
+    <string name="diary_field_up">Yukarı taşı</string>
+    <string name="diary_field_down">Aşağı taşı</string>
     <string name="diary_weather_add">Günün havasını ekle</string>
     <string name="diary_weather_add_hint">Üç alan: gökyüzü, en düşük ve en yüksek sıcaklık, elle girilir.</string>
     <string name="diary_weather_sky">Hava</string>

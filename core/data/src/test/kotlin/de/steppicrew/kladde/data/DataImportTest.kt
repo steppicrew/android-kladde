@@ -57,6 +57,7 @@ class DataImportTest {
             scaleMin = 1,
             scaleMax = 5,
             onDayPage = true,
+            dayOrder = 0,
             role = TrackerRole.DAY_RATING,
         )
 

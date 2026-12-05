@@ -41,6 +41,12 @@ class TrackerRepository(
 
     fun observeDayFields(): Flow<List<Tracker>> = db.trackers().observeDayFields().map { list -> list.map { it.toModel() } }
 
+    /** Puts the day page's fields in the order of [ids]. */
+    fun orderDayFields(ids: List<String>) =
+        db.runInTransaction {
+            ids.forEachIndexed { order, id -> db.trackers().setDayOrder(id, order) }
+        }
+
     /** The tracker with [role], made from [create] the first time it is asked for. */
     fun ensureRole(
         role: TrackerRole,

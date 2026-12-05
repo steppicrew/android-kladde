@@ -54,6 +54,8 @@
     <string name="diary_state_completed">مكتمل</string>
     <string name="diary_state_started">بدأ</string>
     <string name="diary_state_empty">لا شيء بعد</string>
+    <string name="diary_field_up">نقل لأعلى</string>
+    <string name="diary_field_down">نقل لأسفل</string>
     <string name="diary_weather_add">إضافة طقس اليوم</string>
     <string name="diary_weather_add_hint">ثلاثة حقول: السماء ودرجة الحرارة الصغرى والعظمى، تُملأ يدويًا.</string>
     <string name="diary_weather_sky">الطقس</string>

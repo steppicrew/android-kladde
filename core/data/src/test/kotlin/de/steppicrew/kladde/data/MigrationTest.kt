@@ -361,6 +361,19 @@ class MigrationTest {
         }
     }
 
+    @Test
+    fun `21 to 22 keeps trackers, none of them ordered yet`() {
+        helper.createDatabase(DB, 21).use { db ->
+            db.execSQL(
+                "INSERT INTO trackers (id, name, type, created_at, sub_types, on_day_page) VALUES ('t1', 'Kaffee', 'NUMBER', 0, '', 1)",
+            )
+        }
+
+        helper.runMigrationsAndValidate(DB, 22, true).use { db ->
+            assertEquals(listOf("Kaffee|null"), db.rows("SELECT name, day_order FROM trackers"))
+        }
+    }
+
     private fun androidx.sqlite.db.SupportSQLiteDatabase.rows(sql: String): List<String> =
         query(sql).use { cursor ->
             generateSequence {

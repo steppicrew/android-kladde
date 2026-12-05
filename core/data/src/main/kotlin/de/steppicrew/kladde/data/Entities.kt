@@ -26,6 +26,8 @@ internal data class TrackerEntity(
     val role: String? = null,
     /** A [de.steppicrew.kladde.model.RatingStyle] name; null for weather, the first look. */
     @ColumnInfo(name = "rating_style") val ratingStyle: String? = null,
+    /** Its place on the day page; null for fields never ordered, shown after the others. */
+    @ColumnInfo(name = "day_order") val dayOrder: Int? = null,
 )
 
 /**

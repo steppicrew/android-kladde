@@ -54,6 +54,8 @@
     <string name="diary_state_completed">Selesai</string>
     <string name="diary_state_started">Dimulai</string>
     <string name="diary_state_empty">Belum ada</string>
+    <string name="diary_field_up">Pindahkan ke atas</string>
+    <string name="diary_field_down">Pindahkan ke bawah</string>
     <string name="diary_weather_add">Tambah cuaca hari ini</string>
     <string name="diary_weather_add_hint">Tiga kolom: langit, suhu terendah dan tertinggi, diisi manual.</string>
     <string name="diary_weather_sky">Cuaca</string>

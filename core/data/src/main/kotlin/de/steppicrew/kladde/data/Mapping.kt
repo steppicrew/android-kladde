@@ -30,6 +30,7 @@ internal fun TrackerEntity.toModel() =
         onDayPage = onDayPage,
         role = role?.let { name -> TrackerRole.entries.firstOrNull { it.name == name } },
         ratingStyle = RatingStyle.entries.firstOrNull { it.name == ratingStyle } ?: RatingStyle.WEATHER,
+        dayOrder = dayOrder,
     )
 
 internal fun Tracker.toEntity() =
@@ -47,6 +48,7 @@ internal fun Tracker.toEntity() =
         onDayPage = onDayPage,
         role = role?.name,
         ratingStyle = ratingStyle.name.takeIf { ratingStyle != RatingStyle.WEATHER },
+        dayOrder = dayOrder,
     )
 
 internal fun DataPointEntity.toModel() =

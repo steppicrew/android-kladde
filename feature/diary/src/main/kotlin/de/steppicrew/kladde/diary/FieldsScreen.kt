@@ -14,6 +14,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -24,7 +26,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import de.steppicrew.kladde.model.DAY_FIELD_TYPES
@@ -33,6 +37,7 @@ import de.steppicrew.kladde.model.RATING_MAX
 import de.steppicrew.kladde.model.RATING_MIN
 import de.steppicrew.kladde.model.RatingStyle
 import de.steppicrew.kladde.model.Tracker
+import de.steppicrew.kladde.model.TrackerRole
 import de.steppicrew.kladde.model.TrackerType
 import java.time.Instant
 
@@ -46,6 +51,8 @@ internal fun FieldsScreen(
     /** The sleep section ([SleepSection]). */
     sleep: @Composable () -> Unit,
     onSave: (Tracker) -> Unit,
+    /** The fields' new order on the day page, as tracker ids. */
+    onOrder: (List<String>) -> Unit,
     /** Adds the day's weather fields that are missing; null while all of them are on the page. */
     onAddWeather: (() -> Unit)?,
     onBack: () -> Unit,
@@ -64,13 +71,7 @@ internal fun FieldsScreen(
     Column(Modifier.verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(R.string.diary_fields), style = MaterialTheme.typography.headlineSmall)
         Text(stringResource(R.string.diary_fields_hint), style = MaterialTheme.typography.bodyMedium)
-        for (field in fields) {
-            Column(Modifier.fillMaxWidth().clickable { editing = field.id }.padding(vertical = 12.dp)) {
-                Text(field.name, style = MaterialTheme.typography.bodyLarge)
-                Text(listOfNotNull(typeName(field.type), field.unit).joinToString(" · "), style = MaterialTheme.typography.bodySmall)
-            }
-            HorizontalDivider()
-        }
+        FieldList(fields, onOrder) { editing = it }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Button(onClick = { editing = "" }) { Text(stringResource(R.string.diary_field_add)) }
             OutlinedButton(onClick = onBack) { Text(stringResource(R.string.diary_back)) }
@@ -81,6 +82,71 @@ internal fun FieldsScreen(
         }
         HorizontalDivider()
         sleep()
+    }
+}
+
+/**
+ * The fields in their order on the day page: the day's rating on top, then each tile, weather and
+ * sleep with their fields under them, moved up or down as a whole.
+ */
+@Composable
+private fun FieldList(
+    fields: List<Tracker>,
+    onOrder: (List<String>) -> Unit,
+    onEdit: (String) -> Unit,
+) {
+    val rating = fields.firstOrNull { it.role == TrackerRole.DAY_RATING }
+    val groups = tileGroups(fields)
+    rating?.let {
+        FieldRow(it, Modifier.fillMaxWidth()) { onEdit(it.id) }
+        HorizontalDivider()
+    }
+    groups.forEachIndexed { index, group ->
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                val title = groupTitle(group.key)
+                if (title != null) Text(stringResource(title), style = MaterialTheme.typography.titleSmall)
+                for (field in group.fields) {
+                    FieldRow(field, Modifier.fillMaxWidth().padding(start = if (title != null) 16.dp else 0.dp)) { onEdit(field.id) }
+                }
+            }
+
+            fun move(by: Int) = onOrder(listOfNotNull(rating?.id) + moved(groups, index, by).flatMap { g -> g.fields.map { it.id } })
+            IconButton(onClick = { move(-1) }, enabled = index > 0) {
+                Icon(painterResource(R.drawable.ic_kladde_move_up), stringResource(R.string.diary_field_up))
+            }
+            IconButton(onClick = { move(1) }, enabled = index < groups.lastIndex) {
+                Icon(painterResource(R.drawable.ic_kladde_move_down), stringResource(R.string.diary_field_down))
+            }
+        }
+        HorizontalDivider()
+    }
+}
+
+/** [list] with the item at [index] moved [by] places. */
+private fun <T> moved(
+    list: List<T>,
+    index: Int,
+    by: Int,
+): List<T> = list.toMutableList().apply { add(index + by, removeAt(index)) }
+
+private fun groupTitle(key: String) =
+    when (key) {
+        Open.WEATHER -> R.string.diary_weather_sky
+        Open.SLEEP -> R.string.diary_sleep
+        else -> null
+    }
+
+/** A field's name and type; a tap opens it. */
+@Composable
+private fun FieldRow(
+    field: Tracker,
+    modifier: Modifier,
+    onClick: () -> Unit,
+) {
+    Column(modifier.clickable(onClick = onClick).padding(vertical = 12.dp)) {
+        Text(field.name, style = MaterialTheme.typography.bodyLarge)
+        Text(listOfNotNull(typeName(field.type), field.unit).joinToString(" · "), style = MaterialTheme.typography.bodySmall)
     }
 }
 

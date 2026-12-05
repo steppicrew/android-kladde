@@ -54,6 +54,8 @@
     <string name="diary_state_completed">abgeschlossen</string>
     <string name="diary_state_started">angefangen</string>
     <string name="diary_state_empty">noch nichts</string>
+    <string name="diary_field_up">Nach oben</string>
+    <string name="diary_field_down">Nach unten</string>
     <string name="diary_weather_add">Wetter des Tages hinzufügen</string>
     <string name="diary_weather_add_hint">Drei Felder: der Himmel, die tiefste und die höchste Temperatur, von Hand eingetragen.</string>
     <string name="diary_weather_sky">Wetter</string>

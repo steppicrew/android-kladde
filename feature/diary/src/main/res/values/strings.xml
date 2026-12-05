@@ -54,6 +54,8 @@
     <string name="diary_state_completed">completed</string>
     <string name="diary_state_started">started</string>
     <string name="diary_state_empty">nothing yet</string>
+    <string name="diary_field_up">Move up</string>
+    <string name="diary_field_down">Move down</string>
     <string name="diary_weather_add">Add the day\'s weather</string>
     <string name="diary_weather_add_hint">Three fields: the sky, the lowest and the highest temperature, entered by hand.</string>
     <string name="diary_weather_sky">Weather</string>

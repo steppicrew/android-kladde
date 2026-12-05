@@ -54,6 +54,8 @@
     <string name="diary_state_completed">पूरा</string>
     <string name="diary_state_started">शुरू</string>
     <string name="diary_state_empty">अभी कुछ नहीं</string>
+    <string name="diary_field_up">ऊपर ले जाएँ</string>
+    <string name="diary_field_down">नीचे ले जाएँ</string>
     <string name="diary_weather_add">दिन का मौसम जोड़ें</string>
     <string name="diary_weather_add_hint">तीन फ़ील्ड: आसमान, सबसे कम और सबसे ज़्यादा तापमान, हाथ से भरे जाते हैं।</string>
     <string name="diary_weather_sky">मौसम</string>

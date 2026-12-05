@@ -159,6 +159,7 @@ private fun JSONObject.tracker(): TrackerEntity {
         onDayPage = optBoolean("onDayPage"),
         role = text("role"),
         ratingStyle = text("ratingStyle"),
+        dayOrder = long("dayOrder")?.toInt(),
     )
 }
 

@@ -38,6 +38,7 @@ fun ManageFields(
             ) { block -> scope.launch { block() } }
         },
         onSave = { tracker -> io { stores.trackers.save(tracker) } },
+        onOrder = { ids -> io { stores.trackers.orderDayFields(ids) } },
         onAddWeather =
             {
                 io { stores.trackers.addWeather(weatherNames) }

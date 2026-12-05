@@ -26,9 +26,18 @@ internal interface TrackerDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun save(tracker: TrackerEntity)
 
-    /** The day page's fields: the day's rating first, then the user's own as they were added. */
-    @Query("SELECT * FROM trackers WHERE on_day_page = 1 ORDER BY role IS NULL, created_at")
+    /**
+     * The day page's fields in the user's order; fields never ordered after them, Kladde's own
+     * (the day's rating, weather, sleep) first, then the user's as they were added.
+     */
+    @Query("SELECT * FROM trackers WHERE on_day_page = 1 ORDER BY day_order IS NULL, day_order, role IS NULL, created_at")
     fun observeDayFields(): Flow<List<TrackerEntity>>
+
+    @Query("UPDATE trackers SET day_order = :order WHERE id = :id")
+    fun setDayOrder(
+        id: String,
+        order: Int,
+    )
 
     @Query("SELECT * FROM trackers WHERE role = :role LIMIT 1")
     fun findByRole(role: String): TrackerEntity?

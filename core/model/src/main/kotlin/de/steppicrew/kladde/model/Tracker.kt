@@ -33,6 +33,8 @@ data class Tracker(
     val role: TrackerRole? = null,
     /** How a rating ([TrackerType.SCALE]) is shown; the value is 1 to 5 whatever the look. */
     val ratingStyle: RatingStyle = RatingStyle.WEATHER,
+    /** Its place on the day page, set when the user orders the fields; null comes after, as added. */
+    val dayOrder: Int? = null,
 ) {
     /** This tracker with [subType] added at the end, or unchanged when it is null or known. */
     fun withSubType(subType: String?): Tracker = if (subType == null || subType in subTypes) this else copy(subTypes = subTypes + subType)
