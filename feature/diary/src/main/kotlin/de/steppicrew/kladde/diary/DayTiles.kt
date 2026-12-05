@@ -129,10 +129,13 @@ private fun ratingWord(
 
 /** A soft tint by mood over the card colour: grey-blue for a bad day, warm yellow for a good one. */
 @Composable
-private fun moodColor(value: Int?): Color {
-    val base = MaterialTheme.colorScheme.surfaceContainerLow
+internal fun moodColor(
+    value: Int?,
+    base: Color = MaterialTheme.colorScheme.surfaceContainerLow,
+    alpha: Float = MOOD_ALPHA,
+): Color {
     val tint = MOOD_TINTS.getOrNull((value ?: 0) - 1) ?: return base
-    return tint.copy(alpha = MOOD_ALPHA).compositeOver(base)
+    return tint.copy(alpha = alpha).compositeOver(base)
 }
 
 private val MOOD_TINTS =

@@ -144,6 +144,7 @@ private fun DayContent(
         stores.diary.observeStates(today.minusDays(STRIP_DAYS.toLong()), today)
     }.collectAsStateWithLifecycle(emptyMap())
     val byTracker = values.associateBy { it.trackerId }
+    val moods = rememberMoods(stores, today, fields.firstOrNull { it.role == TrackerRole.DAY_RATING }?.id)
     val sleep = SleepImport(stores.sleep, stores.points, date, fields)
     val set = {
         tracker: Tracker,
@@ -165,7 +166,7 @@ private fun DayContent(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        DayStrip(today, date, states, onPick)
+        DayStrip(today, date, states, moods, onPick)
         DayBar(date, today, onPick)
         routines(date)
         // A day still to come has only its plan: nothing to rate or write yet.

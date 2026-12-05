@@ -137,7 +137,7 @@ internal fun OccurrenceRow(
     }
 }
 
-/** "18:00  Sport": overdue in the error colour with a line saying so, muted when it doesn't take place. */
+/** "18:00" small above "Sport": overdue in the error colour with a line saying so, muted when it doesn't take place. */
 @Composable
 private fun RowTitle(
     occurrence: Occurrence,
@@ -146,15 +146,18 @@ private fun RowTitle(
     blocked: Boolean,
 ) {
     val overdue = occurrence.isOverdue(rememberNow())
+    val color =
+        when {
+            overdue -> MaterialTheme.colorScheme.error
+            muted -> MaterialTheme.colorScheme.onSurfaceVariant
+            else -> Color.Unspecified
+        }
+    // The time small above the name, so the name has the row's width beside the buttons.
+    shown?.let { Text(shownTimeText(it), style = MaterialTheme.typography.labelLarge, color = color) }
     Text(
-        listOfNotNull(shown?.let { shownTimeText(it) }, occurrence.routine.title).joinToString("  "),
+        occurrence.routine.title,
         style = MaterialTheme.typography.bodyLarge,
-        color =
-            when {
-                overdue -> MaterialTheme.colorScheme.error
-                muted -> MaterialTheme.colorScheme.onSurfaceVariant
-                else -> Color.Unspecified
-            },
+        color = color,
         fontWeight = if (overdue) FontWeight.Bold else null,
         textDecoration = if (blocked) TextDecoration.LineThrough else null,
     )
